@@ -1,6 +1,6 @@
 ---
 name: 3d-style-atlas
-description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 124 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
+description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 149 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, snow globe, lava lamp, soap film, aurora, model railway, claw machine, peg lights, bioluminescence, orrery, topo stack, frost crystals, sandcastle, pneumatic tubes, ticker tape, holo foil, iron filings, sky lanterns, plasma globe, oscilloscope, gummy, marquetry, coin relief, wind tunnel, kaleidoscope, radar sweep, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
 ---
 
 # 3D Style Atlas
@@ -33,7 +33,7 @@ first). The scripts find the kit and the pilot folder relative to themselves, so
 
 ## Making a clip
 
-1. **Pick the style.** Read `references/STYLES.md` (all 124, with good-for / avoid-for). Match on "good for", not on taste alone.
+1. **Pick the style.** Read `references/STYLES.md` (all 149, with good-for / avoid-for). Match on "good for", not on taste alone.
    Rough map (one style can sit in several rows; read its `STYLE.md` before writing anything):
 
    | Good for | Styles |
@@ -193,7 +193,23 @@ orange in stills; step order staged for the read, not faithful; caption clipped 
 (muddy brown backlit beats before the sunset colour) · ct-scan (later slices flash past in the hero view; slightly jagged gear teeth; not
 X-ray physics). Strongest of the twelve: guilloche, linocut, risograph, strange-attractor, caustics, cyanotype.
 
-## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24 on the same kit)
+Styles 125–149 (added 2026-12-05, phenomena, toys and craft looks built by Opus 5.5 builders from `STYLE-PLANS-125-149.md` on the Mac
+mini; stills reviewed, never watched in motion, audio never heard; each `STYLE.md` has a `Motion type:` line): snow-globe (globe about
+half the frame width in the shake shot) · lava-lamp (final wide uses a quarter of the width; flat wax shading) · soap-film (plain grey
+film in beat 1; colour is real thin-film optics, flow is art-directed) · aurora (soft corona with a dark centre; reds more vivid than
+real) · model-railway (unequal blocks; the labelled signal is red again in the final wide) · claw-machine (claw shadow is a planned
+disc) · peg-lights (small caption; hazy lights-off hero) · bioluminescence (sparse plankton macro; beat 5 opens dark) · orrery (moon
+orbits 4× a year, not ~12) · topo-stack (plain box for a laser head) · frost-crystals (lace of six-armed stars, not curved plumes) ·
+sandcastle (towers flatten into discs mid-slump) · pneumatic-tubes (plain walls; diverter tubes overlap) · ticker-tape (captions scroll
+in like tape; heap loops interpenetrate) · holo-foil (beat 4 is sparkle on a few facets) · iron-filings (10.9 MB at CRF 26, locked
+camera; MP4 audio about 5 dB under its sfx.wav, cause not found; the like-pole wall is art-directed) · sky-lanterns (one fix round;
+slack lantern reads as a cushion) · plasma-globe (globe about 60 % of the width; thin bundled arc) · oscilloscope (ratio changes are
+blends, so in-between shapes tangle) · gummy (jelly shaded opaque; moderate backlight glow) · marquetry (mid-move frames mostly bench) ·
+coin-relief (one fix round; relief now lit by a grazing light) · wind-tunnel (potential-flow lines with an art-directed wake, not CFD;
+small caption) · kaleidoscope (chips read as flat candy shapes; mirrors reflect only the studio) · radar-sweep (soft pulse arcs; plain
+grey console). Strongest of the twenty-five: oscilloscope, wind-tunnel, plasma-globe, model-railway, soap-film, aurora, topo-stack.
+
+## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24, 125–149 added 2026-12-05 on the same kit)
 
 - The Blender side has never been run — Blender isn't installed on the machine this was built on. The export and the conversion
   maths were checked; the bpy script was not executed.

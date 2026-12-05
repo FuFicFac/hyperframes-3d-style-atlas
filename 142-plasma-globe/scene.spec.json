@@ -1,0 +1,915 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "plasma-globe",
+    "name": "Plasma Globe",
+    "description": "Lightning you can touch: a clear glass plasma globe on a glossy black base on a dark desk. A dark core first, then the electrode lights and violet-pink streamers with blue-white cores reach out, wander and fork across the inside of the glass. A metal-tipped probe touches the glass and every streamer swings into one fat twisted arc that follows it; with two probes the arc splits, then jumps to the one still touching. Streamers are analytic glows in the glass shader from a seeded closed-form plan. Plasma buzz, crackle ticks, a zap at each touch.",
+    "palette": {
+      "bg": "#0c0716",
+      "wall": "#1a1030",
+      "desk": "#120c1c",
+      "base": "#0b0b10",
+      "halo": "#a63dff",
+      "haloPink": "#ff4fcf",
+      "coreWhite": "#d9e4ff",
+      "tip": "#ff5ad0",
+      "haze": "#5a1fa8",
+      "electrode": "#e8eeff",
+      "rim": "#b9b3ff",
+      "caption": "#170b2b",
+      "captionEdge": "#c27bff",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#0c0716",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.35,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "base": {
+        "type": "physical",
+        "baseColor": "#121218",
+        "roughness": 0.28,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.12
+      },
+      "collar": {
+        "type": "physical",
+        "baseColor": "#2a2a33",
+        "roughness": 0.3,
+        "metalness": 0.85
+      },
+      "desk": {
+        "type": "physical",
+        "baseColor": "#1a1226",
+        "roughness": 0.42,
+        "metalness": 0,
+        "clearcoat": 0.6,
+        "clearcoatRoughness": 0.2
+      },
+      "wall": {
+        "type": "standard",
+        "baseColor": "#241640",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "chrome": {
+        "type": "physical",
+        "baseColor": "#e9e9f2",
+        "roughness": 0.12,
+        "metalness": 1
+      },
+      "handle": {
+        "type": "physical",
+        "baseColor": "#17171c",
+        "roughness": 0.45,
+        "metalness": 0,
+        "clearcoat": 0.5,
+        "clearcoatRoughness": 0.3
+      },
+      "band": {
+        "type": "standard",
+        "baseColor": "#c8a24a",
+        "roughness": 0.35,
+        "metalness": 0.9
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#8f86c9",
+        "groundColor": "#1a1030",
+        "intensity": 0.55
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#d8d2ff",
+        "intensity": 1.3,
+        "position": [
+          -1.2,
+          1.6,
+          1.4
+        ],
+        "target": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      {
+        "id": "rim",
+        "type": "directional",
+        "color": "#b48cff",
+        "intensity": 2.2,
+        "position": [
+          1.4,
+          1,
+          -1.2
+        ],
+        "target": [
+          0,
+          0.3,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.7,
+        "radius": 0.42,
+        "threshold": 0.62
+      },
+      "vignette": {
+        "darkness": 0.3,
+        "offset": 1.1
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.05,
+      "far": 20,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "room": {
+      "wallZ": -0.9,
+      "wallW": 6,
+      "wallH": 3.2,
+      "deskW": 4,
+      "deskD": 2.4,
+      "glow": {
+        "size": 1.7,
+        "level": 0.55,
+        "y": 0.36
+      },
+      "pool": {
+        "size": 0.9,
+        "level": 0.5
+      }
+    },
+    "globe": {
+      "width": 0.0024,
+      "halo": 0.011,
+      "coreLevel": 2.6,
+      "haloLevel": 0.6,
+      "tipLevel": 1.6,
+      "tipSize": 0.012,
+      "forkLevel": 0.6,
+      "electrode": 3,
+      "electrodeGlow": 0.7,
+      "haze": 0.05,
+      "contact": 3.2,
+      "glassF0": 0.04,
+      "rimLevel": 0.55,
+      "softbox": {
+        "az": -0.75,
+        "el": 0.55,
+        "w": 0.3,
+        "h": 0.22,
+        "level": 2.4,
+        "color": "#efeaff"
+      },
+      "strip": {
+        "az": 1.95,
+        "el": 0.15,
+        "w": 0.08,
+        "h": 0.8,
+        "level": 1.4,
+        "color": "#a99cff"
+      },
+      "point": {
+        "color": "#b05cff",
+        "intensity": 0.9
+      }
+    },
+    "probe": {
+      "shaft": 0.0035,
+      "shaftLen": 0.045,
+      "handle": 0.0085,
+      "handleLen": 0.9,
+      "glow": "#ffd4f4"
+    },
+    "caption": {
+      "x": 52,
+      "y": 866,
+      "w": 560,
+      "h": 160,
+      "cap": 40,
+      "capRatio": 0.71,
+      "lineGap": 1.2,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#170b2b",
+      "edge": "#c27bff",
+      "ink": "#ffffff",
+      "spark": "#ff5ad0",
+      "spark2": "#d9e4ff",
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 55,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "brightness": 520,
+        "attack": 1.2,
+        "release": 2
+      },
+      "buzz": {
+        "gain": 0.16
+      },
+      "tick": {
+        "gain": 0.3
+      },
+      "zap": {
+        "gain": 0.7
+      }
+    },
+    "sfx": {
+      "enter": "buzz",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "clack",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "The core electrode clicks on with a short table-driven flicker; the thin gas starts to glow with it.",
+      "Streamers grow out from the core one after another, then wander: each free end drifts by smooth sums of sines around a seeded direction, leaning upward.",
+      "Each streamer wiggles sideways along its length (sums of sines of arc length and t) and forks from its middle; forks come and go.",
+      "A probe touch eases every streamer's end (staggered) onto the contact point and tightens the wiggle into a twisted rope: one fat arc that follows the probe.",
+      "Two probes split the streamers half and half; when one lifts its half jumps to the other; when the last leaves they spread again."
+    ]
+  },
+  "scene": {
+    "id": "142-plasma-globe",
+    "style": "plasma-globe",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "gas",
+        "t": 0,
+        "dur": 3,
+        "label": "A glass ball of thin gas",
+        "lines": [
+          "A glass ball",
+          "of thin gas"
+        ]
+      },
+      {
+        "id": "core",
+        "t": 3,
+        "dur": 3,
+        "label": "High voltage at the core",
+        "lines": [
+          "High voltage",
+          "at the core"
+        ]
+      },
+      {
+        "id": "wander",
+        "t": 6,
+        "dur": 3,
+        "label": "Streamers wander the glass",
+        "lines": [
+          "Streamers wander",
+          "the glass"
+        ]
+      },
+      {
+        "id": "touch",
+        "t": 9,
+        "dur": 3,
+        "label": "Touch: they all find you",
+        "lines": [
+          "Touch: they all",
+          "find you"
+        ]
+      },
+      {
+        "id": "path",
+        "t": 12,
+        "dur": 3,
+        "label": "The easiest path wins",
+        "lines": [
+          "The easiest",
+          "path wins"
+        ]
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.03917,
+          0.51092,
+          0.9281
+        ],
+        "target": [
+          -0.08906,
+          0.32464,
+          0.01815
+        ],
+        "fov": 30
+      },
+      {
+        "t": 2.8,
+        "pos": [
+          0.00012,
+          0.47889,
+          0.90392
+        ],
+        "target": [
+          -0.08939,
+          0.33421,
+          0.01185
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.6,
+        "pos": [
+          0.00012,
+          0.47889,
+          0.90392
+        ],
+        "target": [
+          -0.08939,
+          0.33421,
+          0.01185
+        ],
+        "fov": 30
+      },
+      {
+        "t": 6.6,
+        "pos": [
+          -0.11517,
+          0.43994,
+          0.79173
+        ],
+        "target": [
+          -0.08339,
+          0.34411,
+          -0.00239
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.2,
+        "pos": [
+          -0.11517,
+          0.43994,
+          0.79173
+        ],
+        "target": [
+          -0.08339,
+          0.34411,
+          -0.00239
+        ],
+        "fov": 30
+      },
+      {
+        "t": 9.4,
+        "pos": [
+          -0.02086,
+          0.42306,
+          0.71222
+        ],
+        "target": [
+          -0.07746,
+          0.352,
+          0.00621
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 11.8,
+        "pos": [
+          -0.02086,
+          0.42306,
+          0.71222
+        ],
+        "target": [
+          -0.07746,
+          0.352,
+          0.00621
+        ],
+        "fov": 30
+      },
+      {
+        "t": 12.6,
+        "pos": [
+          -0.07413,
+          0.42473,
+          0.74348
+        ],
+        "target": [
+          -0.07413,
+          0.35016,
+          0.00019
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 15,
+        "pos": [
+          -0.07413,
+          0.42473,
+          0.74348
+        ],
+        "target": [
+          -0.07413,
+          0.35016,
+          0.00019
+        ],
+        "fov": 30
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 55,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "brightness": 520,
+        "attack": 1.2,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 0.7,
+        "gain": 0.8,
+        "t": 3,
+        "pan": 0,
+        "seed": 142
+      },
+      {
+        "type": "buzz",
+        "dur": 0.5,
+        "hz": 120,
+        "flicker": 0.8,
+        "gain": 0.35,
+        "t": 3,
+        "pan": 0,
+        "seed": 143
+      },
+      {
+        "type": "buzz",
+        "dur": 12,
+        "hz": 120,
+        "flicker": 0.25,
+        "gain": 0.16,
+        "t": 3,
+        "pan": 0,
+        "seed": 149
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1,
+        "gain": 0.3,
+        "t": 3.35,
+        "pan": -0.3,
+        "seed": 156
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 3.35,
+        "pan": -0.3,
+        "seed": 157
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.2000000000000002,
+        "gain": 0.3,
+        "t": 3.6,
+        "pan": 0.3,
+        "seed": 170
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 3.6,
+        "pan": 0.3,
+        "seed": 171
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1,
+        "gain": 0.3,
+        "t": 3.85,
+        "pan": 0,
+        "seed": 184
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 3.85,
+        "pan": 0,
+        "seed": 185
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.2000000000000002,
+        "gain": 0.3,
+        "t": 4.1,
+        "pan": -0.3,
+        "seed": 198
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 4.1,
+        "pan": -0.3,
+        "seed": 199
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1,
+        "gain": 0.3,
+        "t": 4.35,
+        "pan": 0.3,
+        "seed": 212
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 4.35,
+        "pan": 0.3,
+        "seed": 213
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.2000000000000002,
+        "gain": 0.3,
+        "t": 4.6,
+        "pan": 0,
+        "seed": 226
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 4.6,
+        "pan": 0,
+        "seed": 227
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1500000000000001,
+        "gain": 0.3,
+        "t": 6.05,
+        "pan": 0,
+        "seed": 163
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.05,
+        "pan": 0,
+        "seed": 164
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.25,
+        "gain": 0.3,
+        "t": 6.17,
+        "pan": -0.3,
+        "seed": 177
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.17,
+        "pan": -0.3,
+        "seed": 178
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.5,
+        "gain": 0.21,
+        "t": 6.2,
+        "pan": 0,
+        "seed": 240
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1500000000000001,
+        "gain": 0.3,
+        "t": 6.29,
+        "pan": 0.3,
+        "seed": 191
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.29,
+        "pan": 0.3,
+        "seed": 192
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.25,
+        "gain": 0.3,
+        "t": 6.41,
+        "pan": 0,
+        "seed": 205
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.41,
+        "pan": 0,
+        "seed": 206
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.8,
+        "gain": 0.21,
+        "t": 6.44,
+        "pan": 0,
+        "seed": 247
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.1500000000000001,
+        "gain": 0.3,
+        "t": 6.53,
+        "pan": -0.3,
+        "seed": 219
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.53,
+        "pan": -0.3,
+        "seed": 220
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.25,
+        "gain": 0.3,
+        "t": 6.65,
+        "pan": 0.3,
+        "seed": 233
+      },
+      {
+        "type": "buzz",
+        "dur": 0.18,
+        "hz": 240,
+        "flicker": 0.9,
+        "gain": 0.12,
+        "t": 6.65,
+        "pan": 0.3,
+        "seed": 234
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 2.1,
+        "gain": 0.21,
+        "t": 6.68,
+        "pan": 0,
+        "seed": 254
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 2.4,
+        "gain": 0.21,
+        "t": 6.92,
+        "pan": 0,
+        "seed": 261
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.8499999999999996,
+        "pitch": 0.7,
+        "q": 1.1,
+        "gain": 0.2,
+        "t": 8.3,
+        "pan": 0,
+        "seed": 268
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.4,
+        "gain": 0.45,
+        "t": 9.15,
+        "pan": 0,
+        "seed": 275
+      },
+      {
+        "type": "buzz",
+        "dur": 0.7,
+        "hz": 240,
+        "flicker": 0.7,
+        "gain": 0.42,
+        "t": 9.15,
+        "pan": 0,
+        "seed": 276
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 1,
+        "notes": 4,
+        "gain": 0.28,
+        "t": 9.15,
+        "pan": 0,
+        "seed": 277
+      },
+      {
+        "type": "buzz",
+        "dur": 3.9000000000000004,
+        "hz": 180,
+        "flicker": 0.45,
+        "gain": 0.12,
+        "t": 9.15,
+        "pan": 0,
+        "seed": 282
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.6500000000000004,
+        "pitch": 0.7,
+        "q": 1.1,
+        "gain": 0.2,
+        "t": 11.75,
+        "pan": 0,
+        "seed": 289
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.4,
+        "gain": 0.45,
+        "t": 12.4,
+        "pan": 0,
+        "seed": 296
+      },
+      {
+        "type": "buzz",
+        "dur": 0.7,
+        "hz": 240,
+        "flicker": 0.7,
+        "gain": 0.315,
+        "t": 12.4,
+        "pan": 0,
+        "seed": 297
+      },
+      {
+        "type": "pop",
+        "dur": 0.12,
+        "pitch": 1.3,
+        "gain": 0.5,
+        "t": 13.09,
+        "pan": 0,
+        "seed": 303
+      },
+      {
+        "type": "buzz",
+        "dur": 0.4,
+        "hz": 300,
+        "flicker": 0.8,
+        "gain": 0.3,
+        "t": 13.09,
+        "pan": 0,
+        "seed": 304
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.7,
+        "gain": 0.18,
+        "t": 13.95,
+        "pan": 0,
+        "seed": 310
+      },
+      {
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.75,
+        "notes": 5,
+        "sparkle": 0.6,
+        "gain": 0.22,
+        "t": 14.049999999999999,
+        "pan": 0,
+        "seed": 317
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "arcs.js: an art-directed closed-form plan — 12 seeded streamers (9-point polylines + 4-point forks) whose free ends wander by sums of sines; probe engagement (table times, staggered) eases ends onto the contact point and tightens the wiggle into a rope; drawn as analytic ray-to-segment glows in the glass shader.",
+      "planHash": "b052cbc9",
+      "framing": "ok (globe never under the caption plate)",
+      "captionRect": {
+        "x0": -0.9458333333333333,
+        "x1": -0.35,
+        "y0": -0.9259259259259258,
+        "y1": -0.6037037037037036
+      }
+    }
+  }
+}

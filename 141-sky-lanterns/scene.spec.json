@@ -1,0 +1,1151 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "sky-lanterns",
+    "name": "Sky Lanterns",
+    "description": "Warm air wants up: dusk by a still lake, a deep blue sky over a pink-orange horizon, a wooden jetty. A plain cream paper sky lantern sits slack on a little wire stand; its flame catches, a cutaway shows warm air curling up inside as the paper fills out, small arrows show warm air rising inside and cool air sinking outside, and when a planned buoyancy passes its weight the lantern lifts off, rises past the camera and drifts out over the water. Then the camera tilts up and back: several hundred instanced lanterns rise from the shores on an analytic wind field, all mirrored in the lake. Soft flame crackle, paper rustles, a riser at lift-off, a warm pad and chimes.",
+    "palette": {
+      "bg": "#1b2a66",
+      "skyZenith": "#13235f",
+      "skyMid": "#3a4c9e",
+      "skyLow": "#b5679a",
+      "skyHorizon": "#ffa45a",
+      "sun": "#ffc27a",
+      "hills": "#2b2856",
+      "land": "#1c1d3c",
+      "water": "#0d1638",
+      "paper": "#f6ead2",
+      "paperWarm": "#ffb35c",
+      "paperHot": "#ff7a2a",
+      "flame": "#ffd27a",
+      "flameCore": "#fff4d6",
+      "wire": "#2c2a2e",
+      "wood": "#6e4a33",
+      "warmAir": "#ffb347",
+      "coolAir": "#8fd8ff",
+      "caption": "#121b46",
+      "captionEdge": "#ffae52",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#1b2a66",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "wood": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.82,
+        "metalness": 0
+      },
+      "woodDark": {
+        "type": "standard",
+        "baseColor": "#3c281c",
+        "roughness": 0.85,
+        "metalness": 0
+      },
+      "wire": {
+        "type": "standard",
+        "baseColor": "#2c2a2e",
+        "roughness": 0.45,
+        "metalness": 0.7
+      },
+      "fuel": {
+        "type": "standard",
+        "baseColor": "#efe6d2",
+        "roughness": 0.6,
+        "metalness": 0,
+        "emission": {
+          "color": "#ffb35c",
+          "strength": 0.4
+        }
+      },
+      "land": {
+        "type": "standard",
+        "baseColor": "#1c1d3c",
+        "roughness": 0.95,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#8ea2ff",
+        "groundColor": "#3a2a4a",
+        "intensity": 1.25
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#ffb27a",
+        "intensity": 1.6,
+        "position": [
+          -30,
+          8,
+          -80
+        ],
+        "target": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#9fb0ff",
+        "intensity": 0.5,
+        "position": [
+          6,
+          6,
+          10
+        ],
+        "target": [
+          0,
+          0.5,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.48,
+        "radius": 0.5,
+        "threshold": 1.05
+      },
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 36,
+      "near": 0.05,
+      "far": 2000,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "sky": {
+      "radius": 900,
+      "sunAz": -0.32,
+      "sunGlow": 1.25,
+      "stars": 140,
+      "starSeed": 141
+    },
+    "lake": {
+      "c": [
+        0,
+        -62
+      ],
+      "rx": 84,
+      "rz": 74,
+      "ripple": 0.012,
+      "alpha": 0.38
+    },
+    "hills": {
+      "r0": 300,
+      "r1": 360,
+      "h": [
+        6,
+        30
+      ],
+      "seed": 1410,
+      "segs": 160
+    },
+    "jetty": {
+      "w": 1.7,
+      "z0": 16,
+      "z1": -1.4,
+      "top": 0.5,
+      "plank": 0.16,
+      "gap": 0.018,
+      "posts": 1.6
+    },
+    "stand": {
+      "h": 0.16,
+      "r": 0.12,
+      "leg": 0.006
+    },
+    "lantern": {
+      "glow": 2.7,
+      "glowCold": 1.6,
+      "falloff": 7,
+      "transmit": 0.8,
+      "seam": 0.12,
+      "wrinkle": 0.022,
+      "cutDir": 0.32,
+      "cutHalf": 0.78,
+      "rim": "#f3dcb4",
+      "halo": 0.55,
+      "light": {
+        "color": "#ffa04a",
+        "intensity": 2.2,
+        "distance": 0
+      },
+      "flameSize": [
+        0.026,
+        0.07
+      ],
+      "air": {
+        "n": 150,
+        "trail": 14,
+        "rate": 0.36,
+        "size": 0.04,
+        "level": 0.75
+      }
+    },
+    "crowd": {
+      "glow": 1.45,
+      "halo": 0.42,
+      "haloSize": 3.4,
+      "mirrorLevel": 0.85,
+      "segs": 10,
+      "rings": 8
+    },
+    "arrows": {
+      "size": 0.16,
+      "warm": "#ff4a12",
+      "cool": "#8fd8ff",
+      "outline": "#10183c"
+    },
+    "caption": {
+      "x": 88,
+      "y": 836,
+      "w": 610,
+      "h": 168,
+      "cap": 42,
+      "capRatio": 0.71,
+      "lineGap": 1.2,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#121b46",
+      "edge": "#ffae52",
+      "ink": "#ffffff",
+      "icon": "#ffb35c",
+      "iconGlow": "#ffdf9e",
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.32,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.6,
+        "release": 2.2
+      },
+      "burn": {
+        "gain": 0.07
+      },
+      "ignite": {
+        "gain": 0.5
+      },
+      "rustle": {
+        "gain": 0.36
+      },
+      "tug": {
+        "gain": 0.34
+      },
+      "lift": {
+        "gain": 0.42
+      },
+      "launch": {
+        "gain": 0.16
+      },
+      "chime": {
+        "gain": 0.3
+      }
+    },
+    "sfx": {
+      "enter": "paper",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "fold",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "The flame catches with a short planned stutter, then flickers (sum of sines) inside the fuel cell.",
+      "An inflate parameter lifts the slack, wrinkled bag to a taut dome; the interior glow warms from cream to amber.",
+      "A cutaway window opens in the front of the paper: warm-air streaks rise from the flame, curl under the dome and slide down the walls.",
+      "Lift-off is planned: the first time inflate * (b0 + b1 * warmth) passes the weight; before that the lantern tugs.",
+      "Ascent is constant acceleration up to a terminal climb; drift is the exact integral of a wind that grows with height."
+    ]
+  },
+  "scene": {
+    "id": "141-sky-lanterns",
+    "style": "sky-lanterns",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "flame",
+        "t": 0,
+        "dur": 3,
+        "label": "Paper, a frame, a flame",
+        "lines": [
+          "Paper, a frame,",
+          "a flame"
+        ]
+      },
+      {
+        "id": "heat",
+        "t": 3,
+        "dur": 3,
+        "label": "The flame heats the air",
+        "lines": [
+          "The flame",
+          "heats the air"
+        ]
+      },
+      {
+        "id": "lighter",
+        "t": 6,
+        "dur": 3,
+        "label": "Warm air is lighter air",
+        "lines": [
+          "Warm air is",
+          "lighter air"
+        ]
+      },
+      {
+        "id": "lift",
+        "t": 9,
+        "dur": 3,
+        "label": "So the lantern lifts off",
+        "lines": [
+          "So the lantern",
+          "lifts off"
+        ]
+      },
+      {
+        "id": "crowd",
+        "t": 12,
+        "dur": 3,
+        "label": "Hundreds rise on the wind",
+        "lines": [
+          "Hundreds rise",
+          "on the wind"
+        ]
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.25012,
+          1.07026,
+          1.49073
+        ],
+        "target": [
+          -0.24637,
+          0.83,
+          0.08715
+        ],
+        "fov": 36
+      },
+      {
+        "t": 2.7,
+        "pos": [
+          0.19906,
+          1.04897,
+          1.34668
+        ],
+        "target": [
+          -0.22275,
+          0.86,
+          0.07382
+        ],
+        "fov": 36,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          0.19906,
+          1.04897,
+          1.34668
+        ],
+        "target": [
+          -0.22275,
+          0.86,
+          0.07382
+        ],
+        "fov": 36
+      },
+      {
+        "t": 4.9,
+        "pos": [
+          0.34208,
+          1.25987,
+          1.98738
+        ],
+        "target": [
+          -0.28519,
+          1.1,
+          0.09451
+        ],
+        "fov": 36,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.8,
+        "pos": [
+          0.34208,
+          1.25987,
+          1.98738
+        ],
+        "target": [
+          -0.28519,
+          1.1,
+          0.09451
+        ],
+        "fov": 36
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          0.35519,
+          1.25103,
+          2.17333
+        ],
+        "target": [
+          -0.2894,
+          1.12,
+          0.08952
+        ],
+        "fov": 36,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0.35519,
+          1.25103,
+          2.17333
+        ],
+        "target": [
+          -0.2894,
+          1.12,
+          0.08952
+        ],
+        "fov": 36
+      },
+      {
+        "t": 9.25,
+        "pos": [
+          0.35519,
+          1.25103,
+          2.17333
+        ],
+        "target": [
+          -0.22926,
+          1.07863,
+          -0.04328
+        ],
+        "fov": 36.13974455296769,
+        "ease": "linear"
+      },
+      {
+        "t": 9.5,
+        "pos": [
+          0.35519,
+          1.25103,
+          2.17333
+        ],
+        "target": [
+          -0.04843,
+          1.14759,
+          -0.60914
+        ],
+        "fov": 36.5229151014275,
+        "ease": "linear"
+      },
+      {
+        "t": 9.75,
+        "pos": [
+          0.44563,
+          1.18143,
+          2.14662
+        ],
+        "target": [
+          0.07611,
+          1.36146,
+          -1.0873
+        ],
+        "fov": 37.0954169797145,
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "pos": [
+          0.69358,
+          1.08095,
+          1.99262
+        ],
+        "target": [
+          0.16042,
+          1.64499,
+          -1.42371
+        ],
+        "fov": 37.803155522163784,
+        "ease": "linear"
+      },
+      {
+        "t": 10.25,
+        "pos": [
+          1.04868,
+          1.10066,
+          1.65239
+        ],
+        "target": [
+          0.24217,
+          2.00029,
+          -1.76854
+        ],
+        "fov": 38.59203606311044,
+        "ease": "linear"
+      },
+      {
+        "t": 10.5,
+        "pos": [
+          1.43776,
+          1.3153,
+          1.13682
+        ],
+        "target": [
+          0.31666,
+          2.38779,
+          -2.12596
+        ],
+        "fov": 39.40796393688956,
+        "ease": "linear"
+      },
+      {
+        "t": 10.75,
+        "pos": [
+          1.77099,
+          1.69016,
+          0.53743
+        ],
+        "target": [
+          0.38425,
+          2.77529,
+          -2.49345
+        ],
+        "fov": 40.196844477836216,
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "pos": [
+          1.95105,
+          2.11279,
+          0.03009
+        ],
+        "target": [
+          0.45105,
+          3.16279,
+          -2.86991
+        ],
+        "fov": 40.9045830202855,
+        "ease": "linear"
+      },
+      {
+        "t": 11.25,
+        "pos": [
+          2.01808,
+          2.50029,
+          -0.35497
+        ],
+        "target": [
+          0.51808,
+          3.55029,
+          -3.25497
+        ],
+        "fov": 41.4770848985725,
+        "ease": "linear"
+      },
+      {
+        "t": 11.5,
+        "pos": [
+          2.08656,
+          2.88779,
+          -0.74828
+        ],
+        "target": [
+          0.58656,
+          3.93779,
+          -3.64828
+        ],
+        "fov": 41.86025544703231,
+        "ease": "linear"
+      },
+      {
+        "t": 11.75,
+        "pos": [
+          2.1577,
+          3.27529,
+          -1.14957
+        ],
+        "target": [
+          0.6577,
+          4.32529,
+          -4.04957
+        ],
+        "fov": 42,
+        "ease": "linear"
+      },
+      {
+        "t": 14.1,
+        "pos": [
+          0,
+          4.6,
+          27
+        ],
+        "target": [
+          0,
+          15.5,
+          -30
+        ],
+        "fov": 56,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          4.6,
+          27
+        ],
+        "target": [
+          0,
+          15.5,
+          -30
+        ],
+        "fov": 56
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.32,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.6,
+        "release": 2.2,
+        "seed": 7
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.4,
+        "gain": 0.3,
+        "t": 0.3,
+        "pan": 0,
+        "seed": 141
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.45,
+        "pitch": 1.6,
+        "q": 1.2,
+        "gain": 0.5,
+        "t": 0.32,
+        "pan": 0,
+        "seed": 142
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 0.36666666666666664,
+        "pan": 0,
+        "seed": 148
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 0.43333333333333335,
+        "pan": 0,
+        "seed": 155
+      },
+      {
+        "type": "rumble",
+        "dur": 9,
+        "pitch": 1.6,
+        "gain": 0.07,
+        "t": 0.5,
+        "pan": 0,
+        "seed": 162
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 0.5,
+        "pan": 0,
+        "seed": 169
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 0.5666666666666667,
+        "pan": 0,
+        "seed": 176
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.4,
+        "gain": 0.07,
+        "t": 0.7,
+        "pan": 0,
+        "seed": 183
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.6,
+        "gain": 0.07,
+        "t": 1.413,
+        "pan": 0,
+        "seed": 190
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.3,
+        "gain": 0.07,
+        "t": 1.879,
+        "pan": 0,
+        "seed": 197
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 2.307,
+        "pan": 0,
+        "seed": 204
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5,
+        "pitch": 1.2,
+        "q": 1.4,
+        "gain": 0.14,
+        "t": 2.7,
+        "pan": 0,
+        "seed": 211
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.4,
+        "gain": 0.07,
+        "t": 2.703,
+        "pan": 0,
+        "seed": 218
+      },
+      {
+        "type": "paper",
+        "dur": 0.55,
+        "density": 0.4,
+        "gain": 0.36,
+        "t": 3.15,
+        "pan": 0,
+        "seed": 225
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.3,
+        "gain": 0.07,
+        "t": 3.382,
+        "pan": 0,
+        "seed": 232
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 3.927,
+        "pan": 0,
+        "seed": 239
+      },
+      {
+        "type": "paper",
+        "dur": 0.55,
+        "density": 0.4,
+        "gain": 0.36,
+        "t": 4.05,
+        "pan": 0,
+        "seed": 246
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.4,
+        "gain": 0.07,
+        "t": 4.369,
+        "pan": 0,
+        "seed": 253
+      },
+      {
+        "type": "paper",
+        "dur": 0.55,
+        "density": 0.4,
+        "gain": 0.36,
+        "t": 4.95,
+        "pan": 0,
+        "seed": 260
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.3,
+        "gain": 0.07,
+        "t": 5.142,
+        "pan": 0,
+        "seed": 267
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 5.542,
+        "pan": 0,
+        "seed": 274
+      },
+      {
+        "type": "blip",
+        "dur": 0.07,
+        "notes": [
+          0,
+          4
+        ],
+        "pitch": 1,
+        "gain": 0.12,
+        "t": 5.85,
+        "pan": 0,
+        "seed": 281
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.4,
+        "gain": 0.07,
+        "t": 6.181,
+        "pan": 0,
+        "seed": 288
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.6,
+        "gain": 0.07,
+        "t": 6.821,
+        "pan": 0,
+        "seed": 295
+      },
+      {
+        "type": "fold",
+        "dur": 0.36,
+        "fold": 0.6,
+        "gain": 0.2788,
+        "t": 7.15,
+        "pan": 0.15,
+        "seed": 302
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 7.347,
+        "pan": 0,
+        "seed": 309
+      },
+      {
+        "type": "riser",
+        "dur": 1.4,
+        "pitch": 0.8,
+        "gain": 0.252,
+        "t": 7.5888,
+        "pan": 0,
+        "seed": 351
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.2,
+        "gain": 0.07,
+        "t": 7.708,
+        "pan": 0,
+        "seed": 316
+      },
+      {
+        "type": "fold",
+        "dur": 0.36,
+        "fold": 0.6,
+        "gain": 0.306,
+        "t": 7.8,
+        "pan": -0.15,
+        "seed": 323
+      },
+      {
+        "type": "fold",
+        "dur": 0.36,
+        "fold": 0.6,
+        "gain": 0.34680000000000005,
+        "t": 8.38,
+        "pan": 0.15,
+        "seed": 330
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.3,
+        "gain": 0.07,
+        "t": 8.456,
+        "pan": 0,
+        "seed": 337
+      },
+      {
+        "type": "tick",
+        "dur": 0.015,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 8.814,
+        "pan": 0,
+        "seed": 344
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.3,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.42,
+        "t": 8.8888,
+        "pan": 0,
+        "seed": 352
+      },
+      {
+        "type": "paper",
+        "dur": 0.45,
+        "density": 0.3,
+        "gain": 0.22,
+        "t": 8.9088,
+        "pan": 0,
+        "seed": 353
+      },
+      {
+        "type": "pluck",
+        "dur": 1.4,
+        "hz": 220,
+        "decay": 1.2,
+        "bright": 0.45,
+        "notes": [
+          0,
+          7
+        ],
+        "step": 0.12,
+        "gain": 0.5,
+        "t": 12,
+        "pan": 0,
+        "seed": 358
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2.3,
+        "pitch": 0.55,
+        "q": 0.8,
+        "gain": 0.2,
+        "t": 12,
+        "pan": 0,
+        "seed": 365
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.031,
+        "pan": 0.07510867193341256,
+        "seed": 372
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.107,
+        "pan": -0.592301843734458,
+        "seed": 379
+      },
+      {
+        "type": "chime",
+        "dur": 2.4,
+        "pitch": 0.9,
+        "notes": 6,
+        "gain": 0.3,
+        "t": 12.15,
+        "pan": 0,
+        "seed": 386
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.161,
+        "pan": -0.6,
+        "seed": 393
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.213,
+        "pan": 0.6,
+        "seed": 400
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.238,
+        "pan": -0.3076363569125533,
+        "seed": 407
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.274,
+        "pan": 0.6,
+        "seed": 414
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.309,
+        "pan": 0.6,
+        "seed": 421
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.354,
+        "pan": 0.6,
+        "seed": 428
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.7,
+        "pitch": 0.9,
+        "q": 1,
+        "gain": 0.16,
+        "t": 12.397,
+        "pan": -0.6,
+        "seed": 435
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "lift.js: an art-directed closed-form plan — flame stutter table, polynomial inflate/warm curves, lift-off where inflate*(b0+b1*warm) first passes the weight (bisection), constant-acceleration ascent to a terminal climb, drift = exact integral of a wind w(y) = w0 + w1*y, 520 seeded crowd lanterns on the same laws.",
+      "planHash": "a9214a2c",
+      "liftOff": 8.8888,
+      "framing": "ok (hero bag in frame and never under the caption plate, 0–11.4 s)",
+      "captionRect": {
+        "x0": -0.9083333333333333,
+        "x1": -0.26041666666666663,
+        "y0": -0.8851851851851851,
+        "y1": -0.548148148148148
+      }
+    }
+  }
+}

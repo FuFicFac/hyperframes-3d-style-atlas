@@ -26,6 +26,13 @@ const CATEGORY_RULES = [
   ["mechanical / kinetic", /^(guilloche)\b/i],
   ["technical / diagrammatic", /^(ct-scan|strange-attractor)\b/i],
   ["handmade / tactile", /^(pointillism)\b/i],
+  // run 6 (125–149): set by id, because several descriptions trip the wrong keyword (soap-film "pixel", radar-sweep "toy")
+  ["material / abstract", /^(lava-lamp|soap-film|plasma-globe|gummy|frost-crystals|bioluminescence|aurora|holo-foil|kaleidoscope|iron-filings)\b/i],
+  ["mechanical / kinetic", /^(claw-machine|orrery|pneumatic-tubes|ticker-tape|coin-relief)\b/i],
+  ["miniature / world-building", /^(snow-globe|model-railway|sky-lanterns|sandcastle)\b/i],
+  ["handmade / tactile", /^(peg-lights|topo-stack|marquetry)\b/i],
+  ["technical / diagrammatic", /^(wind-tunnel)\b/i],
+  ["screen / UI / sci-fi", /^(oscilloscope|radar-sweep)\b/i],
   ["reference / neutral", /\bneutral\b|reference/i],
   ["brand / channel", /\bhouse\b|brand|channel ident/i],
   ["material / abstract", /glass|chrome|liquid|optic|refract/i],

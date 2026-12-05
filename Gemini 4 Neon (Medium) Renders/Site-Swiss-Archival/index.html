@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D STYLE ATLAS — Swiss Archival Edition · Gemini 4 Neon</title>
+  <style>
+    :root {
+      --paper: #f3eee3;
+      --paper-dark: #eae3d4;
+      --ink: #141416;
+      --ink-muted: #52525b;
+      --vermilion: #e85d35;
+      --line: #18181b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    body.scroll-mode { height: 420vh; }
+
+    .page-grid {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+    }
+
+    /* Left Millimeter Timecode Ruler (00:00 – 15:00) */
+    .ruler {
+      position: relative;
+      border-right: 1px solid var(--line);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0;
+      user-select: none;
+      cursor: ns-resize;
+    }
+    .ruler-ticks {
+      position: absolute;
+      inset: 16px 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--line) 0,
+        var(--line) 1px,
+        transparent 1px,
+        transparent 7px
+      );
+      width: 14px;
+      opacity: 0.65;
+    }
+    .ruler-mark {
+      position: relative;
+      padding-left: 22px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .ruler-needle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 16px;
+      height: 2px;
+      background: var(--vermilion);
+      pointer-events: none;
+      transition: top 0.08s linear;
+    }
+    .ruler-needle::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--vermilion);
+    }
+
+    /* Main Right Editorial Area */
+    .editorial {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Header Row */
+    .top-header {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-cell {
+      padding: 18px 28px;
+      border-right: 1px solid var(--line);
+      font-size: clamp(28px, 3.6vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .vol-cell {
+      padding: 18px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .badge-cell {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .vermilion-pill {
+      background: var(--vermilion);
+      color: #141416;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .switch-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .switch-link:hover { background: var(--ink); color: var(--paper); }
+
+    /* Hero Asymmetric Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-left {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-copy {
+      padding: 34px 32px 26px;
+    }
+    .hero-h1 {
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+    .active-specimen {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(24, 24, 27, 0.25);
+    }
+    .spec-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+    .spec-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 4px;
+    }
+    .spec-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      max-width: 46ch;
+    }
+
+    /* Tactile Swiss Switches Row */
+    .controls-strip {
+      border-top: 1px solid var(--line);
+      padding: 18px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .switch-track {
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--ink);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--paper);
+      transition: transform 0.2s ease;
+    }
+    .toggle-btn.on .switch-track { background: var(--vermilion); }
+    .toggle-btn.on .switch-knob { transform: translateX(24px); }
+
+    /* Hero Right: Thick Black Museum Plate Frame */
+    .hero-right {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .plate-frame {
+      border: 8px solid var(--ink);
+      background: #111;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+    }
+    .plate-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cmp-grid {
+      display: none;
+      position: absolute;
+      inset: 0;
+      grid-template-columns: 1fr 1fr;
+      background: #111;
+      gap: 4px;
+    }
+    .cmp-grid.active { display: grid; }
+    .cmp-pane { position: relative; overflow: hidden; }
+    .cmp-pane video { width: 100%; height: 100%; object-fit: contain; }
+    .cmp-lbl {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 4px 10px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .plate-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .plate-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .plate-btn:hover { background: var(--ink); color: var(--paper); }
+    .plate-scrub { flex: 1; accent-color: var(--vermilion); cursor: pointer; }
+    .plate-time {
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      min-width: 90px;
+      text-align: right;
+    }
+
+    /* Specimen Plates Grid (All 10 Styles) */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .specimen-card {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 18px 20px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .specimen-card:nth-child(5n) { border-right: none; }
+    .specimen-card:hover { background: var(--paper-dark); }
+    .specimen-card.active {
+      background: #141416;
+      color: var(--paper);
+    }
+    .specimen-card.active .card-topic { color: rgba(243, 238, 227, 0.72); }
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--line);
+      background: #18181b;
+    }
+    .card-title {
+      margin-top: 10px;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .card-topic {
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 1100px) {
+      .top-header { grid-template-columns: 1fr; }
+      .brand-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 1px solid var(--line); }
+      .plates-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Left Vertical Millimeter Timecode Ruler -->
+    <aside class="ruler" id="ruler" title="Click or drag along the ruler to scrub 00:00–15:00">
+      <div class="ruler-ticks"></div>
+      <div class="ruler-needle" id="ruler-needle"></div>
+      <div class="ruler-mark">00:00</div>
+      <div class="ruler-mark">02:00</div>
+      <div class="ruler-mark">04:00</div>
+      <div class="ruler-mark">06:00</div>
+      <div class="ruler-mark">08:00</div>
+      <div class="ruler-mark">10:00</div>
+      <div class="ruler-mark">12:00</div>
+      <div class="ruler-mark">14:00</div>
+      <div class="ruler-mark">15:00</div>
+    </aside>
+
+    <!-- Main Swiss Editorial Canvas -->
+    <div class="editorial">
+      <header class="top-header">
+        <div class="brand-cell">3D STYLE ATLAS</div>
+        <div class="vol-cell">VOL. 01–10 / CLEAN-ROOM EDITION</div>
+        <div class="badge-cell">
+          <span class="vermilion-pill">GEMINI 4 NEON</span>
+          <a class="switch-link" href="../Site-Luminous-Cinema/index.html">Cinema Edition →</a>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-copy">
+            <h1 class="hero-h1">Procedural<br />3D, Crafted<br />From Scratch</h1>
+            <div class="active-specimen">
+              <div class="spec-meta" id="spec-meta">PLATE 02 / 10 · A SHORT HISTORY OF AI</div>
+              <div class="spec-title" id="spec-title">Paper Pop-Up</div>
+              <p class="spec-desc" id="spec-desc"></p>
+            </div>
+          </div>
+          <div class="controls-strip">
+            <button class="toggle-btn" id="compare-toggle">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+              <span>Compare Mode</span>
+            </button>
+            <button class="toggle-btn" id="scroll-toggle">
+              <span class="switch-track"><span class="switch-knob"></span></span>
+              <span>Scroll-Scrub</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="plate-frame">
+            <video id="main-vid" playsinline loop preload="metadata"></video>
+            <div class="cmp-grid" id="cmp-grid">
+              <div class="cmp-pane">
+                <video id="cmp-neon" playsinline loop muted preload="metadata"></video>
+                <span class="cmp-lbl">Gemini 4 Neon</span>
+              </div>
+              <div class="cmp-pane">
+                <video id="cmp-orig" playsinline loop muted preload="metadata"></video>
+                <span class="cmp-lbl">Original Atlas</span>
+              </div>
+            </div>
+          </div>
+          <div class="plate-toolbar">
+            <button class="plate-btn" id="play-btn">PAUSE</button>
+            <input type="range" class="plate-scrub" id="scrub" min="0" max="15" step="0.033" value="0" />
+            <span class="plate-time" id="time-read">00.00 / 15.00</span>
+            <button class="plate-btn" id="mute-btn">SOUND ON</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="plates-grid" id="plates-grid"></section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { STYLES, mediaPaths } from '../shared/catalog.js';
+
+    let currentIdx = 1; // Open on 02 Paper Pop-Up just like Mockup 2!
+    let compareMode = false;
+    let scrollMode = false;
+
+    const mainVid = document.getElementById('main-vid');
+    const cmpNeon = document.getElementById('cmp-neon');
+    const cmpOrig = document.getElementById('cmp-orig');
+    const cmpGrid = document.getElementById('cmp-grid');
+    const scrub = document.getElementById('scrub');
+    const timeRead = document.getElementById('time-read');
+    const playBtn = document.getElementById('play-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const ruler = document.getElementById('ruler');
+    const needle = document.getElementById('ruler-needle');
+    const platesGrid = document.getElementById('plates-grid');
+    const compareToggle = document.getElementById('compare-toggle');
+    const scrollToggle = document.getElementById('scroll-toggle');
+
+    function activeVid() { return compareMode ? cmpNeon : mainVid; }
+
+    function updateReadout(t) {
+      scrub.value = t;
+      timeRead.textContent = `${t.toFixed(2).padStart(5, '0')} / 15.00`;
+      const pct = Math.max(0, Math.min(1, t / 15));
+      needle.style.top = `calc(16px + ${pct * 100}% - ${pct * 32}px)`;
+    }
+
+    function setTime(t) {
+      const c = Math.max(0, Math.min(15, t));
+      mainVid.currentTime = c;
+      cmpNeon.currentTime = c;
+      if (cmpOrig.readyState >= 1) cmpOrig.currentTime = c;
+      updateReadout(c);
+    }
+
+    function selectPlate(idx) {
+      currentIdx = idx;
+      const st = STYLES[idx];
+      const mp = mediaPaths(st.id);
+      document.getElementById('spec-meta').textContent = `PLATE ${st.num} / 10 · ${st.topic.toUpperCase()}`;
+      document.getElementById('spec-title').textContent = st.name;
+      document.getElementById('spec-desc').textContent = st.desc;
+
+      mainVid.poster = mp.neonPoster;
+      mainVid.src = mp.neonVideo;
+      cmpNeon.poster = mp.neonPoster;
+      cmpNeon.src = mp.neonVideo;
+      cmpOrig.src = mp.origVideo;
+
+      platesGrid.querySelectorAll('.specimen-card').forEach((c, i) => {
+        c.classList.toggle('active', i === idx);
+      });
+
+      if (!scrollMode) {
+        if (compareMode) { cmpNeon.play().catch(() => {}); cmpOrig.play().catch(() => {}); }
+        else mainVid.play().catch(() => {});
+        playBtn.textContent = 'PAUSE';
+      }
+      updateReadout(0);
+    }
+
+    STYLES.forEach((st, idx) => {
+      const mp = mediaPaths(st.id);
+      const card = document.createElement('article');
+      card.className = 'specimen-card';
+      card.innerHTML = `
+        <img class="card-thumb" src="${mp.neonPoster}" alt="${st.name}" loading="lazy" />
+        <div class="card-title">${st.num} ${st.name}</div>
+        <div class="card-topic">${st.topic}</div>
+      `;
+      card.onclick = () => selectPlate(idx);
+      platesGrid.appendChild(card);
+    });
+
+    compareToggle.onclick = () => {
+      compareMode = !compareMode;
+      compareToggle.classList.toggle('on', compareMode);
+      cmpGrid.classList.toggle('active', compareMode);
+      if (compareMode) {
+        mainVid.pause();
+        cmpNeon.currentTime = mainVid.currentTime;
+        if (cmpOrig.readyState >= 1) cmpOrig.currentTime = mainVid.currentTime;
+        if (!scrollMode) { cmpNeon.play().catch(() => {}); cmpOrig.play().catch(() => {}); }
+      } else {
+        cmpNeon.pause(); cmpOrig.pause();
+        if (!scrollMode) mainVid.play().catch(() => {});
+      }
+    };
+
+    scrollToggle.onclick = () => {
+      scrollMode = !scrollMode;
+      scrollToggle.classList.toggle('on', scrollMode);
+      document.body.classList.toggle('scroll-mode', scrollMode);
+      if (scrollMode) {
+        mainVid.pause(); cmpNeon.pause(); cmpOrig.pause();
+        playBtn.textContent = 'PLAY';
+      }
+      window.scrollTo({ top: 0 });
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!scrollMode) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setTime((window.scrollY / max) * 15);
+    }, { passive: true });
+
+    playBtn.onclick = () => {
+      const v = activeVid();
+      if (v.paused) {
+        if (compareMode) { cmpNeon.play().catch(() => {}); cmpOrig.play().catch(() => {}); }
+        else mainVid.play().catch(() => {});
+        playBtn.textContent = 'PAUSE';
+      } else {
+        mainVid.pause(); cmpNeon.pause(); cmpOrig.pause();
+        playBtn.textContent = 'PLAY';
+      }
+    };
+
+    muteBtn.onclick = () => {
+      mainVid.muted = !mainVid.muted;
+      muteBtn.textContent = mainVid.muted ? 'MUTED' : 'SOUND ON';
+    };
+
+    scrub.addEventListener('input', () => setTime(parseFloat(scrub.value)));
+    const tick = () => {
+      const v = activeVid();
+      if (!scrollMode && !v.paused) updateReadout(v.currentTime);
+    };
+    mainVid.addEventListener('timeupdate', tick);
+    cmpNeon.addEventListener('timeupdate', tick);
+
+    // Click or drag directly on the left millimeter ruler to scrub
+    let draggingRuler = false;
+    const scrubFromRuler = (e) => {
+      const r = ruler.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientY - r.top - 16) / Math.max(1, r.height - 32)));
+      setTime(frac * 15);
+    };
+    ruler.addEventListener('pointerdown', (e) => { draggingRuler = true; scrubFromRuler(e); });
+    window.addEventListener('pointermove', (e) => { if (draggingRuler) scrubFromRuler(e); });
+    window.addEventListener('pointerup', () => { draggingRuler = false; });
+
+    selectPlate(currentIdx);
+  </script>
+</body>
+</html>

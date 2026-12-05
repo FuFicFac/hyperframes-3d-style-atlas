@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMINI 4 NEON · 3D Style Atlas — Luminous Cinema Stage</title>
+  <style>
+    :root {
+      --bg-deep: #070b1a;
+      --bg-mid: #101938;
+      --glass: rgba(18, 28, 56, 0.52);
+      --glass-strong: rgba(15, 23, 46, 0.78);
+      --border: rgba(148, 197, 255, 0.22);
+      --border-bright: rgba(56, 189, 248, 0.72);
+      --cyan: #38bdf8;
+      --magenta: #ec4899;
+      --text: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.68);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient luminous studio backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(62% 58% at 18% 18%, rgba(56, 189, 248, 0.24), transparent 62%),
+        radial-gradient(54% 50% at 86% 84%, rgba(236, 72, 153, 0.20), transparent 64%),
+        linear-gradient(155deg, #070b1a 0%, #0d1633 48%, #0a1026 100%);
+      pointer-events: none;
+    }
+
+    /* Scroll-craft runway wrapper (only expands when Scroll-Scrub is enabled) */
+    body.scroll-mode { height: 420vh; }
+    .app-shell {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 32px 24px;
+      gap: 18px;
+    }
+
+    /* Top floating frosted-glass navigation pill */
+    .top-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .nav-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .nav-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.82);
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .nav-tab:hover { color: #fff; }
+    .nav-tab.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--border-bright);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .right-actions {
+      position: absolute;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      transition: all 0.2s ease;
+    }
+    .mini-pill:hover, .mini-pill.on {
+      color: #fff;
+      border-color: var(--border-bright);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #64748b;
+    }
+    .mini-pill.on .dot {
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Main Stage Grid: Left Beat Pills + Center Frosted Cinema Viewport */
+    .stage-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 220px;
+      align-items: center;
+      gap: 28px;
+      max-width: 1580px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Left floating beat timeline pills */
+    .beat-rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 18px;
+    }
+    .beat-rail::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 99px;
+    }
+    .beat-progress-line {
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 4px;
+      height: 0%;
+      background: linear-gradient(180deg, var(--cyan), #818cf8);
+      border-radius: 99px;
+      box-shadow: 0 0 14px var(--cyan);
+      transition: height 0.12s linear;
+    }
+    .beat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 46, 0.56);
+      border: 1px solid rgba(148, 197, 255, 0.18);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+      text-align: left;
+    }
+    .beat-pill:hover {
+      color: #fff;
+      transform: translateX(4px);
+      border-color: rgba(148, 197, 255, 0.45);
+    }
+    .beat-pill.active {
+      color: #fff;
+      transform: translateX(8px);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.34), rgba(30, 58, 138, 0.45));
+      border-color: var(--border-bright);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .beat-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      opacity: 0.72;
+      margin-right: 6px;
+    }
+
+    /* Center Edge-Lit Frosted Glass Theater Viewport */
+    .theater-frame {
+      position: relative;
+      border-radius: 26px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(148, 197, 255, 0.16), rgba(15, 23, 46, 0.55));
+      border: 1px solid rgba(186, 230, 253, 0.26);
+      backdrop-filter: blur(22px);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.6),
+        0 0 80px rgba(56, 189, 248, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #050811;
+    }
+    .viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Compare Mode Overlay */
+    .compare-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #050811;
+    }
+    .compare-wrap.active { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px; }
+    .compare-pane {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #080c18;
+      border: 1px solid rgba(148, 197, 255, 0.18);
+    }
+    .compare-pane video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .compare-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(7, 11, 26, 0.8);
+      border: 1px solid var(--border-bright);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+    .compare-tag.orig { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
+    .compare-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: rgba(7, 11, 26, 0.88);
+    }
+    .compare-fallback.show { display: flex; }
+
+    /* Player Control Bar inside Theater Frame */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 10px 4px;
+    }
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-bright);
+      background: rgba(56, 189, 248, 0.22);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .play-btn:hover { background: rgba(56, 189, 248, 0.42); }
+    .scrubber {
+      flex: 1;
+      accent-color: var(--cyan);
+      height: 5px;
+      cursor: pointer;
+    }
+    .timecode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 92px;
+      text-align: right;
+    }
+
+    /* Right Info Panel */
+    .meta-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(15, 23, 46, 0.46);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .meta-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+    }
+    .meta-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .meta-topic {
+      font-size: 13px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+    .meta-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Grid View Mode */
+    .grid-view {
+      display: none;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      padding: 8px 0;
+    }
+    .grid-view.active { display: grid; }
+    .grid-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .grid-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      box-shadow: 0 18px 42px rgba(56, 189, 248, 0.2);
+    }
+    .grid-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #050811;
+    }
+    .grid-card-body { padding: 12px 14px; }
+    .grid-card-num { font-family: ui-monospace, monospace; font-size: 11px; color: var(--cyan); }
+    .grid-card-name { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .grid-card-topic { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Bottom Floating Glass Filmstrip Dock (01–10) */
+    .dock-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .filmstrip-dock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .thumb-btn {
+      position: relative;
+      width: 112px;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 2px solid rgba(148, 197, 255, 0.18);
+      background: #0a1020;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .thumb-btn:hover { transform: translateY(-3px); border-color: rgba(148, 197, 255, 0.55); }
+    .thumb-btn.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+      transform: translateY(-4px) scale(1.04);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-num {
+      position: absolute;
+      left: 6px;
+      bottom: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    @media (max-width: 1100px) {
+      .stage-row { grid-template-columns: 1fr; }
+      .beat-rail { flex-direction: row; flex-wrap: wrap; padding-left: 0; }
+      .beat-rail::before, .beat-progress-line { display: none; }
+      .right-actions { position: static; margin-top: 8px; }
+      .top-nav-wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="app-shell">
+    <!-- Top Floating Glass Navigation -->
+    <header class="top-nav-wrap">
+      <div class="nav-pill">
+        <div class="nav-eyebrow">GEMINI 4 NEON · 3D STYLE ATLAS</div>
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-mode="cinema">Cinema</button>
+          <button class="nav-tab" data-mode="compare">Compare</button>
+          <button class="nav-tab" data-mode="grid">Grid</button>
+        </div>
+      </div>
+      <div class="right-actions">
+        <button class="mini-pill" id="scroll-toggle" title="Map page scroll to video timeline">
+          <span class="dot"></span><span>Scroll Craft</span>
+        </button>
+        <a class="mini-pill" href="../Site-Swiss-Archival/index.html">Swiss Edition →</a>
+      </div>
+    </header>
+
+    <!-- Cinema / Compare Stage -->
+    <main class="stage-row" id="stage-row">
+      <aside class="beat-rail" id="beat-rail">
+        <div class="beat-progress-line" id="beat-progress"></div>
+      </aside>
+
+      <section class="theater-frame">
+        <div class="viewport" id="cinema-viewport">
+          <video id="main-video" playsinline loop preload="metadata"></video>
+        </div>
+        <div class="compare-wrap" id="compare-wrap">
+          <div class="compare-pane">
+            <span class="compare-tag">Gemini 4 Neon</span>
+            <video id="cmp-neon" playsinline loop muted preload="metadata"></video>
+          </div>
+          <div class="compare-pane">
+            <span class="compare-tag orig">Original 3D Style Atlas</span>
+            <video id="cmp-orig" playsinline loop muted preload="metadata"></video>
+            <div class="compare-fallback" id="orig-fallback">
+              Run <code>node serve.mjs</code> inside Gemini 4 Neon Renders to serve both Panther folders side by side.
+            </div>
+          </div>
+        </div>
+        <div class="controls-bar">
+          <button class="play-btn" id="play-btn" aria-label="Play or Pause">▶</button>
+          <input type="range" class="scrubber" id="scrubber" min="0" max="15" step="0.033" value="0" />
+          <div class="timecode" id="timecode">00.00 / 15.00</div>
+          <button class="mini-pill" id="mute-btn">🔊</button>
+        </div>
+      </section>
+
+      <aside class="meta-panel">
+        <div class="meta-num" id="meta-num">STYLE 01 / 10</div>
+        <h1 class="meta-title" id="meta-title">Low-Poly Miniature</h1>
+        <div class="meta-topic" id="meta-topic">How a Neural Network Learns</div>
+        <p class="meta-desc" id="meta-desc"></p>
+      </aside>
+    </main>
+
+    <!-- Grid View -->
+    <section class="grid-view" id="grid-view"></section>
+
+    <!-- Bottom Glowing 01–10 Filmstrip Dock -->
+    <footer class="dock-wrap">
+      <div class="filmstrip-dock" id="filmstrip-dock"></div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { STYLES, mediaPaths } from '../shared/catalog.js';
+
+    let currentIdx = 9; // Open on 10 Exploded View just like Mockup 3!
+    let mode = 'cinema';
+    let scrollCraft = false;
+
+    const mainVideo = document.getElementById('main-video');
+    const cmpNeon = document.getElementById('cmp-neon');
+    const cmpOrig = document.getElementById('cmp-orig');
+    const origFallback = document.getElementById('orig-fallback');
+    const scrubber = document.getElementById('scrubber');
+    const timecode = document.getElementById('timecode');
+    const playBtn = document.getElementById('play-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const beatRail = document.getElementById('beat-rail');
+    const dock = document.getElementById('filmstrip-dock');
+    const gridView = document.getElementById('grid-view');
+    const stageRow = document.getElementById('stage-row');
+    const cinemaViewport = document.getElementById('cinema-viewport');
+    const compareWrap = document.getElementById('compare-wrap');
+    const scrollToggle = document.getElementById('scroll-toggle');
+
+    function fmt(s) {
+      return (Number.isFinite(s) ? s : 0).toFixed(2).padStart(5, '0');
+    }
+
+    function activeVideo() {
+      return mode === 'compare' ? cmpNeon : mainVideo;
+    }
+
+    function syncTime(t) {
+      const clamped = Math.max(0, Math.min(15, t));
+      if (Math.abs(mainVideo.currentTime - clamped) > 0.04) mainVideo.currentTime = clamped;
+      if (Math.abs(cmpNeon.currentTime - clamped) > 0.04) cmpNeon.currentTime = clamped;
+      if (cmpOrig.readyState >= 1 && Math.abs(cmpOrig.currentTime - clamped) > 0.06) {
+        cmpOrig.currentTime = clamped;
+      }
+      updateUI(clamped);
+    }
+
+    function updateUI(t) {
+      scrubber.value = t;
+      timecode.textContent = `${fmt(t)} / 15.00`;
+      const st = STYLES[currentIdx];
+      let activeBeat = 0;
+      st.beats.forEach((b, i) => { if (t >= b.t) activeBeat = i; });
+      beatRail.querySelectorAll('.beat-pill').forEach((el, i) => {
+        el.classList.toggle('active', i === activeBeat);
+      });
+      const prog = document.getElementById('beat-progress');
+      if (prog) prog.style.height = `${Math.min(100, (t / 15) * 100)}%`;
+    }
+
+    function selectStyle(idx, autoplay = true) {
+      currentIdx = idx;
+      const st = STYLES[idx];
+      const mp = mediaPaths(st.id);
+
+      document.getElementById('meta-num').textContent = `STYLE ${st.num} / 10`;
+      document.getElementById('meta-title').textContent = st.name;
+      document.getElementById('meta-topic').textContent = st.topic;
+      document.getElementById('meta-desc').textContent = st.desc;
+
+      mainVideo.poster = mp.neonPoster;
+      mainVideo.src = mp.neonVideo;
+      cmpNeon.poster = mp.neonPoster;
+      cmpNeon.src = mp.neonVideo;
+      origFallback.classList.remove('show');
+      cmpOrig.src = mp.origVideo;
+
+      // Render Beat Pills
+      beatRail.innerHTML = '<div class="beat-progress-line" id="beat-progress"></div>';
+      st.beats.forEach((b, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'beat-pill' + (i === 0 ? ' active' : '');
+        btn.innerHTML = `<span><span class="beat-num">${b.n}</span>${b.label}</span><span>›</span>`;
+        btn.onclick = () => syncTime(b.t + 0.1);
+        beatRail.appendChild(btn);
+      });
+
+      dock.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+
+      if (autoplay && !scrollCraft) {
+        mainVideo.play().catch(() => {});
+        if (mode === 'compare') {
+          cmpNeon.play().catch(() => {});
+          cmpOrig.play().catch(() => {});
+        }
+        playBtn.textContent = '❚❚';
+      }
+      updateUI(0);
+    }
+
+    cmpOrig.addEventListener('error', () => origFallback.classList.add('show'));
+
+    // Build Filmstrip Dock & Grid View
+    STYLES.forEach((st, idx) => {
+      const mp = mediaPaths(st.id);
+      const tb = document.createElement('button');
+      tb.className = 'thumb-btn';
+      tb.title = `${st.num} · ${st.name}`;
+      tb.innerHTML = `<img src="${mp.neonPoster}" alt="${st.name}" loading="lazy" /><span class="thumb-num">${st.num}</span>`;
+      tb.onclick = () => {
+        if (mode === 'grid') setMode('cinema');
+        selectStyle(idx, true);
+      };
+      dock.appendChild(tb);
+
+      const gc = document.createElement('div');
+      gc.className = 'grid-card';
+      gc.innerHTML = `
+        <img src="${mp.neonPoster}" alt="${st.name}" loading="lazy" />
+        <div class="grid-card-body">
+          <div class="grid-card-num">${st.num} · GEMINI 4 NEON</div>
+          <div class="grid-card-name">${st.name}</div>
+          <div class="grid-card-topic">${st.topic}</div>
+        </div>
+      `;
+      gc.onclick = () => { setMode('cinema'); selectStyle(idx, true); };
+      gridView.appendChild(gc);
+    });
+
+    function setMode(next) {
+      mode = next;
+      document.querySelectorAll('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.mode === next));
+      stageRow.style.display = next === 'grid' ? 'none' : 'grid';
+      gridView.classList.toggle('active', next === 'grid');
+      cinemaViewport.style.display = next === 'compare' ? 'none' : 'block';
+      compareWrap.classList.toggle('active', next === 'compare');
+      if (next === 'compare') {
+        mainVideo.pause();
+        cmpNeon.currentTime = mainVideo.currentTime;
+        if (cmpOrig.readyState >= 1) cmpOrig.currentTime = mainVideo.currentTime;
+        if (!scrollCraft) {
+          cmpNeon.play().catch(() => {});
+          cmpOrig.play().catch(() => {});
+          playBtn.textContent = '❚❚';
+        }
+      } else if (next === 'cinema') {
+        cmpNeon.pause();
+        cmpOrig.pause();
+        if (!scrollCraft) {
+          mainVideo.play().catch(() => {});
+          playBtn.textContent = '❚❚';
+        }
+      }
+    }
+
+    document.querySelectorAll('.nav-tab').forEach((tab) => {
+      tab.onclick = () => setMode(tab.dataset.mode);
+    });
+
+    playBtn.onclick = () => {
+      const v = activeVideo();
+      if (v.paused) {
+        if (mode === 'compare') { cmpNeon.play().catch(() => {}); cmpOrig.play().catch(() => {}); }
+        else mainVideo.play().catch(() => {});
+        playBtn.textContent = '❚❚';
+      } else {
+        mainVideo.pause(); cmpNeon.pause(); cmpOrig.pause();
+        playBtn.textContent = '▶';
+      }
+    };
+
+    muteBtn.onclick = () => {
+      mainVideo.muted = !mainVideo.muted;
+      muteBtn.textContent = mainVideo.muted ? '🔇' : '🔊';
+    };
+
+    scrubber.addEventListener('input', () => syncTime(parseFloat(scrubber.value)));
+
+    // Live UI time tracking
+    const onTick = () => {
+      const v = activeVideo();
+      if (!scrollCraft && !v.paused) updateUI(v.currentTime);
+    };
+    mainVideo.addEventListener('timeupdate', onTick);
+    cmpNeon.addEventListener('timeupdate', onTick);
+
+    // Scroll Craft mode: maps page scroll cleanly to 0..15s video timeline
+    scrollToggle.onclick = () => {
+      scrollCraft = !scrollCraft;
+      scrollToggle.classList.toggle('on', scrollCraft);
+      document.body.classList.toggle('scroll-mode', scrollCraft);
+      if (scrollCraft) {
+        mainVideo.pause(); cmpNeon.pause(); cmpOrig.pause();
+        playBtn.textContent = '▶';
+        window.scrollTo({ top: 0 });
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!scrollCraft) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const frac = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      syncTime(frac * 15);
+    }, { passive: true });
+
+    selectStyle(currentIdx, true);
+  </script>
+</body>
+</html>

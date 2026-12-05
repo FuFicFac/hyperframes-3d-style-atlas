@@ -1,0 +1,718 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "aurora",
+    "name": "Aurora",
+    "description": "Sky on fire, quietly: a moonlit snowy tundra with a red cabin, spruces and a frozen lake under a deep blue sky. Curtains of green light with violet-red tops ignite and ripple overhead (ribbon meshes along seeded curves, travelling folds, a vertical-ray shader, colour by height) and the black ice mirrors them; looking straight up, the rays converge into a corona. A diagram half: a big glowing sun throws a particle stream at a small Earth; dipole field lines light up and steer the particles down to glowing rings round the poles. Soft cold pad, whooshes, a riser and shimmering chimes.",
+    "palette": {
+      "bg": "#0d1a46",
+      "skyZenith": "#0a1440",
+      "skyHorizon": "#3d62b8",
+      "snow": "#eef3ff",
+      "ice": "#0b1a3a",
+      "cabin": "#9c3326",
+      "window": "#ffb347",
+      "spruce": "#16302c",
+      "ridge": "#2a3a66",
+      "green": "#3dff98",
+      "red": "#ff3d7a",
+      "violet": "#9a5cff",
+      "sun": "#ffb02e",
+      "sunCore": "#fff1b8",
+      "particle": "#ffe08a",
+      "field": "#7fe6ff",
+      "ocean": "#1f6fd1",
+      "land": "#3fae5b",
+      "caption": "#0c1a3f",
+      "captionInk": "#ffffff",
+      "accent": "#57ffa8"
+    },
+    "world": {
+      "background": "#0d1a46",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "snow": {
+        "type": "standard",
+        "baseColor": "#eef3ff",
+        "roughness": 0.92,
+        "metalness": 0
+      },
+      "cabin": {
+        "type": "standard",
+        "baseColor": "#9c3326",
+        "roughness": 0.8,
+        "metalness": 0
+      },
+      "cabinTrim": {
+        "type": "standard",
+        "baseColor": "#e8e2d6",
+        "roughness": 0.7,
+        "metalness": 0
+      },
+      "roofSnow": {
+        "type": "standard",
+        "baseColor": "#f4f7ff",
+        "roughness": 0.9,
+        "metalness": 0
+      },
+      "window": {
+        "type": "standard",
+        "baseColor": "#ffb347",
+        "roughness": 0.6,
+        "metalness": 0,
+        "emission": {
+          "color": "#ffa640",
+          "strength": 1.5
+        }
+      },
+      "spruce": {
+        "type": "standard",
+        "baseColor": "#1d3a33",
+        "roughness": 0.9,
+        "metalness": 0,
+        "flatShading": true
+      },
+      "ridge": {
+        "type": "standard",
+        "baseColor": "#5a6c9e",
+        "roughness": 0.95,
+        "metalness": 0,
+        "flatShading": true
+      },
+      "stone": {
+        "type": "standard",
+        "baseColor": "#4b5370",
+        "roughness": 0.85,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#6d88d8",
+        "groundColor": "#1c2a55",
+        "intensity": 1.15
+      },
+      {
+        "id": "moon",
+        "type": "directional",
+        "color": "#c4d2ff",
+        "intensity": 1.9,
+        "position": [
+          80,
+          120,
+          140
+        ],
+        "target": [
+          0,
+          0,
+          -40
+        ]
+      },
+      {
+        "id": "glow",
+        "type": "hemisphere",
+        "color": "#3dff98",
+        "groundColor": "#0a3a2a",
+        "intensity": 0
+      },
+      {
+        "id": "sunlight",
+        "type": "directional",
+        "color": "#fff1d6",
+        "intensity": 0,
+        "position": [
+          -200,
+          30,
+          40
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#a8c4ff",
+        "groundColor": "#3a2f66",
+        "intensity": 0
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.5,
+        "radius": 0.5,
+        "threshold": 0.85
+      },
+      "vignette": {
+        "darkness": 0.22,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 60,
+      "near": 0.5,
+      "far": 6000,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 700,
+      "color": "#ffffff",
+      "height": 0.4
+    },
+    "sky": {
+      "radius": 3000,
+      "zenith": "#0a1440",
+      "mid": "#1c3478",
+      "horizon": "#4a70c4",
+      "glow": "#2ee68a",
+      "glowAt": [
+        0,
+        -0.18,
+        -1
+      ],
+      "stars": 1400,
+      "starSeed": 128,
+      "glowLevel": 0.16
+    },
+    "terrain": {
+      "w": 900,
+      "d": 900,
+      "segs": 300,
+      "center": [
+        0,
+        0,
+        -300
+      ],
+      "drift": 1.6,
+      "far": 9,
+      "seed": 7
+    },
+    "lake": {
+      "c": [
+        16,
+        0,
+        -10
+      ],
+      "rx": 34,
+      "rz": 28,
+      "rim": 0.08,
+      "ice": "#0b1a3a",
+      "iceAlpha": 0.42,
+      "rimColor": "#c3cbee",
+      "rimGlow": "#a6eccf",
+      "cracks": "#5a7cc0"
+    },
+    "cabin": {
+      "pos": [
+        -19,
+        0,
+        2
+      ],
+      "yaw": 0.5,
+      "w": 6.4,
+      "d": 5,
+      "h": 3.2,
+      "roof": 2.2
+    },
+    "spruces": {
+      "n": 70,
+      "seed": 21,
+      "h": [
+        5,
+        13
+      ]
+    },
+    "ridge": {
+      "z": -760,
+      "w": 2400,
+      "peaks": 16,
+      "h": [
+        60,
+        170
+      ],
+      "seed": 5
+    },
+    "smoke": {
+      "puffs": 10,
+      "rise": 1.6,
+      "life": 6
+    },
+    "curtain": {
+      "green": "#3dff98",
+      "red": "#ff2050",
+      "violet": "#8a4cff",
+      "level": 0.85,
+      "raysFreq": [
+        0.21,
+        0.53,
+        1.37
+      ],
+      "raysSpeed": [
+        0.8,
+        -1.3,
+        0.5
+      ],
+      "edge": 14,
+      "segU": 360,
+      "segV": 28
+    },
+    "diagram": {
+      "earthR": 10,
+      "sunC": [
+        -175,
+        6,
+        -20
+      ],
+      "sunR": 62,
+      "bgRadius": 1200,
+      "bgTop": "#25307a",
+      "bgBottom": "#3a2a7c",
+      "L": [
+        1.9,
+        2.7,
+        3.6
+      ],
+      "fieldAzimuths": 8,
+      "fieldPhase": 0.3927,
+      "fieldColor": "#8ff0ff",
+      "fieldWidth": 3.2,
+      "particle": "#ffe08a",
+      "particleGreen": "#7dffb4",
+      "ringColor": "#5dffa6"
+    },
+    "caption": {
+      "x": 108,
+      "y": 880,
+      "h": 124,
+      "cap": 50,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 700,
+      "plate": "#0c1a3f",
+      "edge": "#57ffa8",
+      "ink": "#ffffff",
+      "icon": "#57ffa8",
+      "maxW": 1200,
+      "roll": 0.3
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.42,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 650,
+        "attack": 1.4,
+        "release": 2
+      }
+    },
+    "sfx": {
+      "enter": "whoosh",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "chime",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "Curtains are ribbons along seeded sky curves; folds travel along them as a sum of sines in the vertex shader (pure f(t)).",
+      "A vertical-ray pattern drifts along each curtain; colour by height: green lower border, violet-red tops.",
+      "Ignition sweeps along each curtain; the snow and the ice pick up the green; the ice mirrors every curtain.",
+      "Diagram: each particle follows a precomputed path (sun -> stream -> swirl round Earth -> a dipole field line -> pole).",
+      "Looking straight up, vertical rays converge in perspective: the corona."
+    ]
+  },
+  "scene": {
+    "id": "128-aurora",
+    "style": "aurora",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "night",
+        "t": 0,
+        "dur": 3,
+        "label": "A quiet night up north"
+      },
+      {
+        "id": "sun",
+        "t": 3,
+        "dur": 3,
+        "label": "The sun throws particles"
+      },
+      {
+        "id": "field",
+        "t": 6,
+        "dur": 3,
+        "label": "Earth's field steers them"
+      },
+      {
+        "id": "glow",
+        "t": 9,
+        "dur": 3,
+        "label": "Air glows where they land"
+      },
+      {
+        "id": "corona",
+        "t": 12,
+        "dur": 3,
+        "label": "Green low, red up high"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          2,
+          4,
+          30
+        ],
+        "target": [
+          4,
+          18,
+          -100
+        ],
+        "fov": 60
+      },
+      {
+        "t": 2.999,
+        "pos": [
+          2,
+          4.3,
+          25
+        ],
+        "target": [
+          4,
+          19.5,
+          -100
+        ],
+        "fov": 60,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -52,
+          12.77662,
+          135.26652
+        ],
+        "target": [
+          -52,
+          -3.48308,
+          0.41999
+        ],
+        "fov": 40,
+        "ease": "linear"
+      },
+      {
+        "t": 5.9,
+        "pos": [
+          -36.60636,
+          15.32356,
+          119.42405
+        ],
+        "target": [
+          -41.36189,
+          -3.86769,
+          0.59913
+        ],
+        "fov": 40,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.9,
+        "pos": [
+          -27.73642,
+          23.19096,
+          92.81124
+        ],
+        "target": [
+          3.92725,
+          -11.5666,
+          6.06825
+        ],
+        "fov": 40,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.999,
+        "pos": [
+          3.41254,
+          28.7298,
+          82.54188
+        ],
+        "target": [
+          -0.56433,
+          -6.80428,
+          3.07065
+        ],
+        "fov": 40,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 9,
+        "pos": [
+          2,
+          3.6,
+          31
+        ],
+        "target": [
+          4,
+          30,
+          -100
+        ],
+        "fov": 64,
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "pos": [
+          2,
+          3.6,
+          29.5
+        ],
+        "target": [
+          4,
+          35,
+          -100
+        ],
+        "fov": 64,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 13.7,
+        "pos": [
+          2,
+          3.6,
+          29.5
+        ],
+        "target": [
+          2.5,
+          103.6,
+          15.5
+        ],
+        "fov": 74,
+        "roll": 0,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          2,
+          3.6,
+          29.5
+        ],
+        "target": [
+          2.5,
+          103.6,
+          15.5
+        ],
+        "fov": 74,
+        "roll": 0.45,
+        "ease": "inOutSine"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.42,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 650,
+        "attack": 1.4,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "t": 0.12,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.85,
+        "pitch": 1.7,
+        "q": 2.2,
+        "gain": 0.384,
+        "seed": 11
+      },
+      {
+        "t": 0.16999999999999998,
+        "type": "chime",
+        "dur": 1.2,
+        "pitch": 2,
+        "sparkle": 0.8,
+        "notes": 4,
+        "gain": 0.288,
+        "seed": 12
+      },
+      {
+        "t": 2.55,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.6,
+        "pitch": 0.8,
+        "gain": 0.72,
+        "seed": 13
+      },
+      {
+        "t": 3,
+        "type": "rumble",
+        "dur": 3.2,
+        "pitch": 1,
+        "gain": 0.4,
+        "seed": 14
+      },
+      {
+        "t": 3.1,
+        "type": "rustle",
+        "dur": 2.8,
+        "density": 0.5,
+        "pitch": 1.6,
+        "gain": 0.1,
+        "seed": 15
+      },
+      {
+        "t": 4.6,
+        "type": "riser",
+        "dur": 1.4,
+        "pitch": 0.9,
+        "gain": 0.528,
+        "seed": 16
+      },
+      {
+        "t": 6,
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 1,
+        "notes": 5,
+        "gain": 0.768,
+        "seed": 17
+      },
+      {
+        "t": 6.9,
+        "type": "chime",
+        "dur": 2,
+        "pitch": 1.5,
+        "sparkle": 0.7,
+        "notes": 6,
+        "gain": 0.864,
+        "seed": 18
+      },
+      {
+        "t": 7.8,
+        "type": "riser",
+        "dur": 1.2,
+        "pitch": 1.1,
+        "gain": 0.528,
+        "seed": 19
+      },
+      {
+        "t": 8.6,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5,
+        "pitch": 0.7,
+        "gain": 0.624,
+        "seed": 20
+      },
+      {
+        "t": 9,
+        "type": "pad",
+        "dur": 5.8,
+        "root": 220,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19,
+          23
+        ],
+        "brightness": 1900,
+        "attack": 0.5,
+        "release": 2.2,
+        "gain": 0.36,
+        "bus": "sfx",
+        "seed": 21
+      },
+      {
+        "t": 9.1,
+        "type": "chime",
+        "dur": 2.4,
+        "pitch": 1,
+        "sparkle": 0.9,
+        "notes": 7,
+        "gain": 1.008,
+        "seed": 22
+      },
+      {
+        "t": 12,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6999999999999993,
+        "pitch": 0.55,
+        "q": 0.9,
+        "gain": 0.528,
+        "seed": 23
+      },
+      {
+        "t": 13.6,
+        "type": "chime",
+        "dur": 2.2,
+        "pitch": 1.5,
+        "sparkle": 1,
+        "notes": 8,
+        "gain": 0.8160000000000001,
+        "seed": 24
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "curtain.js: curtains = ribbons along arc-length-resampled Catmull-Rom sky curves (alt + height per sample, four travelling folds); the shader adds the folds (sum of sines of arc length and t), vertical rays and colour by height. Particles: one precomputed polyline each (sun -> stream -> deflected, or swirled onto a dipole field line r = L R sin^2 theta and down it to the pole); position = arc-length lookup at (t - launch) * speed.",
+      "planHash": "9b6c777f",
+      "funnelled": 721
+    }
+  }
+}

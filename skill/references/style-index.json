@@ -1,10 +1,10 @@
 {
   "format": "3d-style-atlas/style-index@1",
   "generatedBy": "Skills/3d-style-atlas/scripts/build-index.mjs (re-run after adding or changing a style)",
-  "generatedAt": "2026-11-24T08:57:27.768Z",
+  "generatedAt": "2026-12-05T18:26:25.555Z",
   "pathsRelativeTo": "D Second Brain/ (demo project and mp4 paths are absolute when the demos live outside it)",
   "notes": "category is a keyword guess; props come from the STYLE.md props tables; demo topic is the first line of the demo's scene.js.",
-  "count": 125,
+  "count": 150,
   "styles": [
     {
       "id": "anamorphic",
@@ -86,6 +86,44 @@
       }
     },
     {
+      "id": "aurora",
+      "name": "Aurora",
+      "description": "Sky on fire, quietly: a moonlit snowy tundra with a red cabin, spruces and a frozen lake under a deep blue sky. Curtains of green light with violet-red tops ignite and ripple overhead (ribbon meshes along seeded curves, travelling folds, a vertical-ray shader, colour by height) and the black ice mirrors them; looking straight up, the rays converge into a corona. A diagram half: a big glowing sun throws a particle stream at a small Earth; dipole field lines light up and steer the particles down to glowing rings round the poles. Soft cold pad, whooshes, a riser and shimmering chimes.",
+      "summary": "**Look.** A moonlit snowy tundra at night: deep blue sky with stars, a small red cabin with lit windows and chimney smoke, low-poly spruces with snow on every tier, a far snowy ridge and a frozen lake of black glossy ice that mirrors eve...",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "tundra",
+        "curtains",
+        "diagram",
+        "shootingStar",
+        "caption",
+        "mirrorOf"
+      ],
+      "fourthModule": [
+        {
+          "file": "curtain.js",
+          "nodeSafe": false
+        }
+      ],
+      "hasNodeSafeFourthModule": false,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/128-aurora",
+          "topic": "\"Sky on fire, quietly\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/128-aurora/renders/128-aurora.mp4",
+          "mp4MB": 10.3
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/aurora/spec.js",
+        "style": "Skills/3d-style-atlas/styles/aurora/style.js",
+        "card": "Skills/3d-style-atlas/styles/aurora/STYLE.md"
+      }
+    },
+    {
       "id": "barrier-grid",
       "name": "Barrier Grid",
       "description": "Scanimation: a cream card printed with six interlaced frames of a flapping bird in near-black navy (strip i = frame i mod 6) and a clear acetate sheet of bright opaque coral stripes, five strips opaque and one clear, lying a hair above it. Alone the card is a striped blur; with the sheet on, each slit shows one strip and so one frame: the bird is a bold dark shape of slivers on a bright coral-and-cream field. Slide the sheet and the bird flaps, by real occlusion: the card never changes. Two analytic shaders (the print and the barrier, both anti-aliased per pixel), a pale wooden desk, bright even light, navy ink, one teal spot colour for the secondary print.",
@@ -163,6 +201,45 @@
         "spec": "Skills/3d-style-atlas/styles/bead-abacus/spec.js",
         "style": "Skills/3d-style-atlas/styles/bead-abacus/style.js",
         "card": "Skills/3d-style-atlas/styles/bead-abacus/STYLE.md"
+      }
+    },
+    {
+      "id": "bioluminescence",
+      "name": "Bioluminescence",
+      "description": "Light only when touched: a moonlit cove at night (deep-blue starry sky, low moon and its glade on dark water, pale sand curving round the bay, dark rock headlands) where any disturbance of the water glows electric blue-green and then fades. Glow is a sum of seeded disturbance samples, each a kernel x exp(-age/tau), drawn as instanced glow stamps (blobs, expanding rings, drifting V-wake stamps) plus flashing sparkle points; wave swash and breaking crests glow analytically in the water and sand shaders from the same wave table. A macro world under the surface: thousands of plankton specks flash once as a swirl passes. Calm pad, surf hiss, plops and glassy sparkle chimes.",
+      "summary": "**Look.** A calm cove at night under a low moon: deep-blue starry sky, a moon with its glittering glade on dark rippled water, pale warm sand curving round the bay with soft wind ripples, dark low-poly rock headlands and a far ridge.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "cove",
+        "glowStamps",
+        "sparkles",
+        "pebble",
+        "micro",
+        "caption",
+        "helpers.setTime"
+      ],
+      "fourthModule": [
+        {
+          "file": "glow.js",
+          "nodeSafe": false
+        }
+      ],
+      "hasNodeSafeFourthModule": false,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/132-bioluminescence",
+          "topic": "\"Light only when touched\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/132-bioluminescence/renders/132-bioluminescence.mp4",
+          "mp4MB": 8.5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/bioluminescence/spec.js",
+        "style": "Skills/3d-style-atlas/styles/bioluminescence/style.js",
+        "card": "Skills/3d-style-atlas/styles/bioluminescence/STYLE.md"
       }
     },
     {
@@ -535,6 +612,45 @@
       }
     },
     {
+      "id": "claw-machine",
+      "name": "Claw Machine",
+      "description": "So close: the inside of a bright candy-coloured arcade claw cabinet seen through its front glass — hot-pink frame with chasing marquee bulbs, lilac-striped back wall, mint polka-dot side walls, a deep pile of pastel two-tone capsules, balls, rounded cubes and puffy stars, a chrome gantry under a glowing ceiling and a big chrome three-prong claw. A planned grab: the gantry lines up left to right (the claw's shadow crosses the pile), then front to back (a top-down inset shows the cross-hair), the claw drops, closes round a gold capsule and lifts; the capsule slips to one prong and swings on a closed-form damped pendulum but stays on, rides to the chute, drops and pops open in a burst of stars. Servo whirs, prong clacks, creaks at every swing, a thud, a pop and a win jingle.",
+      "summary": "So close.",
+      "category": "mechanical / kinetic",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "cabinet",
+        "pile",
+        "claw",
+        "goldCapsule",
+        "clawMachine",
+        "caption",
+        "inset"
+      ],
+      "fourthModule": [
+        {
+          "file": "grab.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/130-claw-machine",
+          "topic": "\"So close\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/130-claw-machine/renders/130-claw-machine.mp4",
+          "mp4MB": 6.5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/claw-machine/spec.js",
+        "style": "Skills/3d-style-atlas/styles/claw-machine/style.js",
+        "card": "Skills/3d-style-atlas/styles/claw-machine/STYLE.md"
+      }
+    },
+    {
       "id": "clockwork",
       "name": "Clockwork",
       "description": "The inside of a fine mechanical movement shot macro: brushed brass wheels with involute teeth and spoked hubs on a dark perlaged plate, Geneva-striped brass bridges with engraved lettering, blued screws, ruby jewels, a mainspring barrel, a balance wheel with a breathing hairspring and an anchor escapement that ticks the whole gear train forward in discrete steps; a cam drops a lever and a hammer strikes a bell. Captions on a small enamel plaque.",
@@ -618,6 +734,46 @@
         "spec": "Skills/3d-style-atlas/styles/cloud-chamber/spec.js",
         "style": "Skills/3d-style-atlas/styles/cloud-chamber/style.js",
         "card": "Skills/3d-style-atlas/styles/cloud-chamber/STYLE.md"
+      }
+    },
+    {
+      "id": "coin-relief",
+      "name": "Coin Relief",
+      "description": "Struck in one blow: a bright steel-and-brass mint press in a pale mint workshop under a raking key light. A plain gold blank slides into the brass collar, the upper die turns to camera to show its sunk, mirrored design, then comes down in slow motion; a flash, and it lifts on a gleaming proof coin — mirror field, frosted relief of a lighthouse throwing rays, ONE IDEA round the rim, a laurel wreath on the reverse, a reeded edge. The coin is raised from the collar, flips out into a bin where a chute pours a stream of identical coins onto a heap.",
+      "summary": "Struck in one blow.",
+      "category": "mechanical / kinetic",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "press",
+        "heroCoin",
+        "bin",
+        "chute",
+        "coinField",
+        "flash",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "strike.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/146-coin-relief",
+          "topic": "\"Struck in one blow\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/146-coin-relief/renders/146-coin-relief.mp4",
+          "mp4MB": 5.4
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/coin-relief/spec.js",
+        "style": "Skills/3d-style-atlas/styles/coin-relief/style.js",
+        "card": "Skills/3d-style-atlas/styles/coin-relief/STYLE.md"
       }
     },
     {
@@ -1568,6 +1724,41 @@
       }
     },
     {
+      "id": "frost-crystals",
+      "name": "Frost Crystals",
+      "description": "Ice draws itself: a big window pane in a honey-wood frame at blue dawn, a soft winter garden behind. White feathered frost grows across the glass from seed points — six straight arms at 60°, side arms sprouting at ±60° again and again — until several ferns race and meet and cover the pane; spines glint, a milky film hugs each arm, facets sparkle. A gold-pink sunrise lights the frost from behind and it melts back from the middle. Growth is a seeded precomputed plan baked into arrival-time textures; one pane shader draws garden, mist, ice and melt.",
+      "summary": "Ice draws itself.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "pane",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "dendrite.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/135-frost-crystals",
+          "topic": "\"Ice draws itself\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/135-frost-crystals/renders/135-frost-crystals.mp4",
+          "mp4MB": 6.3
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/frost-crystals/spec.js",
+        "style": "Skills/3d-style-atlas/styles/frost-crystals/style.js",
+        "card": "Skills/3d-style-atlas/styles/frost-crystals/STYLE.md"
+      }
+    },
+    {
       "id": "galton-board",
       "name": "Galton Board",
       "description": "A Galton board (bean machine) on a bright oak desk: a glass-fronted maple frame, an enamel-blue backboard with a triangular field of brass pegs, a walnut hopper with a brass spout and polished steel balls. A seeded, precomputed ball plan (plinko.js) gives every ball its left/right choice at each peg row, a closed-form path (drop, one parabolic hop per row, ballistic fall into its bin, two small bounces) and a stack slot, so the histogram grows ball by ball into a bell curve. Pegs flash and swell when struck; every peg tick, release click and bin landing (one marimba note per bin) is a sound cue from the same plan. A red enamel bell curve is drawn on the glass over the finished stacks.",
@@ -1770,6 +1961,46 @@
       }
     },
     {
+      "id": "gummy",
+      "name": "Gummy",
+      "description": "Squish and spring back: translucent jelly sweets in bright fruit colours — stars, rings, domes and worms — on polished white marble in soft daylight. Warm syrup pours into a mint silicone mould, a cold breath sets it from wet shine to soft sheen, the mould lifts and the sweets drop out and jiggle, a backlight sweeps behind them so each glows like coloured glass, and a wooden stick pokes them in a row for a wave of wobbles. Closed-form damped-spring squash and stretch, a custom jelly shader with back-light transmission, coloured shadows with caustics.",
+      "summary": "Squish and spring back.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "set",
+        "mould",
+        "sweets",
+        "frost",
+        "backlight",
+        "stick",
+        "caption",
+        "helpers.setLighting"
+      ],
+      "fourthModule": [
+        {
+          "file": "wobble.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/144-gummy",
+          "topic": "\"Squish and spring back\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/144-gummy/renders/144-gummy.mp4",
+          "mp4MB": 5.1
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/gummy/spec.js",
+        "style": "Skills/3d-style-atlas/styles/gummy/style.js",
+        "card": "Skills/3d-style-atlas/styles/gummy/STYLE.md"
+      }
+    },
+    {
       "id": "hanging-mobile",
       "name": "Hanging Mobile",
       "description": "A kinetic hanging mobile in a bright skylit gallery: thin black wire arms with end loops, fine threads and flat painted sheet-metal plates (disc, leaf, crescent, triangle, custom outlines) in bold red, yellow, blue, black and white turn slowly in still air, while crisp soft shadows drift across the white wall behind. Balance is computed for real: every arm's pivot is solved from the weights on each side (weight = plate area), so hanging a new shape or changing a weight tilts that arm and every arm above it, the whole structure swings and re-settles with a closed-form damped oscillation, and a re-balance slides each pivot loop to the new centre. Small engraved tags hang under the plates; a museum-label overlay carries the words.",
@@ -1808,6 +2039,43 @@
         "spec": "Skills/3d-style-atlas/styles/hanging-mobile/spec.js",
         "style": "Skills/3d-style-atlas/styles/hanging-mobile/style.js",
         "card": "Skills/3d-style-atlas/styles/hanging-mobile/STYLE.md"
+      }
+    },
+    {
+      "id": "holo-foil",
+      "name": "Holo Foil",
+      "description": "Tilt for treasure: collectible holographic foil cards on a bright white desk under a narrow key light. A reflection-grating shader turns tilt into colour (grating equation, per-region groove directions: stripes, star facets, crystal shards, a comet, a sunburst), inside embossed silver frames; a macro cutaway shows the grooves splitting white light into a spectrum; a fan of cards flips over one by one to a full-art rare.",
+      "summary": "Tilt for treasure.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "desk",
+        "card",
+        "deck",
+        "macroCutaway",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "foil.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/139-holo-foil",
+          "topic": "\"Tilt for treasure\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/139-holo-foil/renders/139-holo-foil.mp4",
+          "mp4MB": 6.3
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/holo-foil/spec.js",
+        "style": "Skills/3d-style-atlas/styles/holo-foil/style.js",
+        "card": "Skills/3d-style-atlas/styles/holo-foil/STYLE.md"
       }
     },
     {
@@ -2045,6 +2313,44 @@
       }
     },
     {
+      "id": "iron-filings",
+      "name": "Iron Filings",
+      "description": "See the invisible field: about 8,600 dark steel filings scattered on a sheet of white paper over a pale birch table, seen from above. The paper goes semi-clear like a cutaway to show red-and-blue bar magnets sliding underneath; a tap, and every grain snaps into loops from pole to pole in a ripple that spreads out from the poles, with faint traced field lines drawn over them. A second magnet bridges the gap with opposite poles facing, then flips so like poles push the lines apart around a clear wall. Closed-form pole-model field, instanced rods, rustles, taps and a soft chime.",
+      "summary": "See the invisible field.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "table",
+        "paper",
+        "magnet",
+        "filings",
+        "fieldLines",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "field.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/140-iron-filings",
+          "topic": "\"See the invisible field\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/140-iron-filings/renders/140-iron-filings.mp4",
+          "mp4MB": 10.9
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/iron-filings/spec.js",
+        "style": "Skills/3d-style-atlas/styles/iron-filings/style.js",
+        "card": "Skills/3d-style-atlas/styles/iron-filings/STYLE.md"
+      }
+    },
+    {
       "id": "isometric-pastel",
       "name": "Isometric Pastel",
       "description": "Clean tech-explainer isometric illustration in true 3D: a locked orthographic isometric camera, extruded blocks on a modular grid with flat three-tone faces (top light, left mid, right dark) from a soft pastel palette, geometric long shadows, a pale dot-grid ground, capsule people, axis-aligned cables and conveyors, and one saturated accent.",
@@ -2087,6 +2393,42 @@
         "spec": "Skills/3d-style-atlas/styles/isometric-pastel/spec.js",
         "style": "Skills/3d-style-atlas/styles/isometric-pastel/style.js",
         "card": "Skills/3d-style-atlas/styles/isometric-pastel/STYLE.md"
+      }
+    },
+    {
+      "id": "kaleidoscope",
+      "name": "Kaleidoscope",
+      "description": "Three mirrors, a few beads: a brass-and-leather kaleidoscope on a white table. Through the eyepiece a breathing rosette of jewel colours; turn it and the chips tumble into a new one. Pull out and a clean cutaway shows three long mirrors; the end cell opens on a handful of loose glass chips. Then the one real wedge stays bright while its mirror copies unfold around it and dim to their own mid-tone. The pattern is an exact reflection fold of a render of the real chips.",
+      "summary": "**Look.** A brass kaleidoscope with a tan leather wrap on two small wooden cradles, on a white table in soft studio light, shown as a clean technical cutaway: coral section faces, black velvet lining, three long silver mirrors (the one f...",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "table",
+        "kaleidoscope",
+        "patternPass",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "mirror.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/148-kaleidoscope",
+          "topic": "\"Three mirrors, a few beads\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/148-kaleidoscope/renders/148-kaleidoscope.mp4",
+          "mp4MB": 7.8
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/kaleidoscope/spec.js",
+        "style": "Skills/3d-style-atlas/styles/kaleidoscope/style.js",
+        "card": "Skills/3d-style-atlas/styles/kaleidoscope/STYLE.md"
       }
     },
     {
@@ -2209,6 +2551,41 @@
         "spec": "Skills/3d-style-atlas/styles/laser-mirrors/spec.js",
         "style": "Skills/3d-style-atlas/styles/laser-mirrors/style.js",
         "card": "Skills/3d-style-atlas/styles/laser-mirrors/STYLE.md"
+      }
+    },
+    {
+      "id": "lava-lamp",
+      "name": "Lava Lamp",
+      "description": "Heat makes it rise: a tall tapered glass lava lamp on a brushed champagne-metal base, standing on a walnut sideboard against a dusky periwinkle wall. Inside, glowing magenta liquid and amber wax — a ray-marched smooth union of SDF blobs clipped to the vessel. The bulb clicks on, the cold slab warms from beneath, domes, stretches a neck that pinches off, and the freed blob wobbles round and rises; at the cap blobs cool, dim and sink past rising ones, two merge, and the whole lamp settles into steady circulation with its glow on the wall. Switch click, bulb hum, wet plops at each pinch, a warm pad.",
+      "summary": "Heat makes it rise.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "lavaLamp",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "blobs.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/126-lava-lamp",
+          "topic": "\"Heat makes it rise\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/126-lava-lamp/renders/126-lava-lamp.mp4",
+          "mp4MB": 2.8
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/lava-lamp/spec.js",
+        "style": "Skills/3d-style-atlas/styles/lava-lamp/style.js",
+        "card": "Skills/3d-style-atlas/styles/lava-lamp/STYLE.md"
       }
     },
     {
@@ -2611,6 +2988,44 @@
       }
     },
     {
+      "id": "marquetry",
+      "name": "Marquetry",
+      "description": "Painting with wood: thin veneer leaves in five tones fan out on a pale daylight bench; a fret saw follows a pencil line and lifts a hill-shaped piece out of its leaf; grain direction is the brushstroke (the same pale wood reads as sky or as water); the pieces drop into a walnut-bordered panel one by one and the landscape appears, dry and dull, until a cloth pad wipes one coat of oil across it and the wood turns deep, rich and glossy behind the line.",
+      "summary": "Painting with wood.",
+      "category": "handmade / tactile",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "bench",
+        "veneerFan",
+        "cutStation",
+        "swatches",
+        "panel",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "veneer.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/145-marquetry",
+          "topic": "\"Painting with wood\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/145-marquetry/renders/145-marquetry.mp4",
+          "mp4MB": 2.7
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/marquetry/spec.js",
+        "style": "Skills/3d-style-atlas/styles/marquetry/style.js",
+        "card": "Skills/3d-style-atlas/styles/marquetry/STYLE.md"
+      }
+    },
+    {
       "id": "microscope-slide",
       "name": "Microscope Slide",
       "description": "The view down a light-microscope eyepiece: a luminous circular field, translucent living cells with dark membrane rims and DIC-style relief, a razor-thin focal plane, focus racks, objective clicks, and cells dividing one into two into four.",
@@ -2692,6 +3107,40 @@
         "spec": "Skills/3d-style-atlas/styles/mixing-console/spec.js",
         "style": "Skills/3d-style-atlas/styles/mixing-console/style.js",
         "card": "Skills/3d-style-atlas/styles/mixing-console/STYLE.md"
+      }
+    },
+    {
+      "id": "model-railway",
+      "name": "Model Railway",
+      "description": "A model railway layout on a plywood baseboard under bright hobby-room light: green flock hills with a tunnel, toy trees and houses, a ballasted oval with a passing loop and a painted sky backscene. Two box-and-cylinder trains in primary red and blue run an exact timetable; the track is cut into signalled blocks whose ballast lights up with the train that holds them.",
+      "summary": "A hobby model-railway layout on a plywood baseboard under bright room light.",
+      "category": "miniature / world-building",
+      "goodFor": "rules and protocols that keep things apart (mutual exclusion, locks, one-at-a-time access, rate limits,\nqueues, traffic control), scheduling and timetables, \"why did it stop?\" explanations, anything a toy world makes friendly.",
+      "avoidFor": "dark or serious topics; anything that needs more than two or three moving actors (the timetable solver and\nblock lengths get tight fast); exact real-world railway signalling.",
+      "toneMapping": "neutral",
+      "props": [
+        "layout",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "timetable.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/129-model-railway",
+          "topic": "\"One train per block\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/129-model-railway/renders/129-model-railway.mp4",
+          "mp4MB": 10
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/model-railway/spec.js",
+        "style": "Skills/3d-style-atlas/styles/model-railway/style.js",
+        "card": "Skills/3d-style-atlas/styles/model-railway/STYLE.md"
       }
     },
     {
@@ -3096,6 +3545,78 @@
       }
     },
     {
+      "id": "orrery",
+      "name": "Orrery",
+      "description": "Clockwork solar system: a brass desk orrery on a walnut desk in a daylight study. One small crank turns a gear train under the top plate — a crank pinion, an idler, a layshaft, and one tooth-counted pair per planet (58:14, 45:27, 36:36, 25:47) whose ratios set each planet's year. Brass arms on concentric tubes carry painted planets round a glowing glass sun lamp; Earth carries a geared moon. Tooth counts give exact ratios, the meshing is drawn from the same numbers, and the planets were set so they come into one line when the crank stops after one Earth year. Soft ratchet ticks per pinion tooth, a marimba note at every inner-outer lap, a chime at the alignment, a warm pad.",
+      "summary": "A brass desk orrery in a daylight study.",
+      "category": "mechanical / kinetic",
+      "goodFor": "ratios and gearing (one input, many rates), \"how the parts share out one motion\", cycles and periods,\nlaps and conjunctions, schedules where fast things lap slow ones, scale models of systems, cause-and-effect inside a\nmechanism, \"small drives large = slow, large drives small = fast\".",
+      "avoidFor": "generic gear trains or escapements (use clockwork), sky charts or constellations (star-chart),\ntiny-world fly-throughs (tiny-planet), music cylinders (music-box), anything needing true astronomical accuracy.",
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "orrery",
+        "inset",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "gears.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/133-orrery",
+          "topic": "\"Clockwork solar system\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/133-orrery/renders/133-orrery.mp4",
+          "mp4MB": 7.5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/orrery/spec.js",
+        "style": "Skills/3d-style-atlas/styles/orrery/style.js",
+        "card": "Skills/3d-style-atlas/styles/orrery/STYLE.md"
+      }
+    },
+    {
+      "id": "oscilloscope",
+      "name": "Oscilloscope",
+      "description": "Two waves, one shape: a vintage cream bench oscilloscope in XY mode on a maple workbench against a bright sage wall. One green phosphor beam with afterglow draws Lissajous figures on a round graticule screen while two strip windows show the source waves; knurled knobs turn on their own — the X gain opens a line into a slant, the phase knob opens it into an ellipse and a circle, the frequency knob clicks the circle into a figure of eight and on through 2:3 and 3:4 knots that turn slowly as if solid. The two channel tones sound the ratio (unison, octave, fifth, fourth).",
+      "summary": "Two waves, one shape.",
+      "category": "screen / UI / sci-fi",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "oscilloscope",
+        "knob",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "xy.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/143-oscilloscope",
+          "topic": "\"Two waves, one shape\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/143-oscilloscope/renders/143-oscilloscope.mp4",
+          "mp4MB": 7.8
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/oscilloscope/spec.js",
+        "style": "Skills/3d-style-atlas/styles/oscilloscope/style.js",
+        "card": "Skills/3d-style-atlas/styles/oscilloscope/STYLE.md"
+      }
+    },
+    {
       "id": "paper-marbling",
       "name": "Paper Marbling",
       "description": "Paper marbling in a shallow white enamel tray on a bright pale-wood studio table, seen from above with a slight tilt. A glass pipette lets drops of ink fall onto thickened water; each drop spreads into a flat disc and pushes every earlier colour outward into concentric rings; a stylus is drawn back and forth and a comb is pulled across, and the rings stretch into feathers and chevrons; a sheet of paper is rolled onto the bath, peeled away carrying the pattern (the bath is left almost clean), lifted and turned to the camera as a finished print. The pattern is not simulated: it is a composition of closed-form area-preserving marbling deformations (ink-drop displacement, tine-line and comb displacement, from the mathematical marbling literature) applied in plan order; a fragment shader inverse-maps each pixel through the operations so far, the current one partially applied by its progress, so any frame is a pure function of t. Flat saturated inks (indigo, vermilion, ochre, teal, cream) with a slightly denser rim per drop; soft daylight; water plips, soft drags and paper sounds come from the same plan.",
@@ -3205,6 +3726,42 @@
         "spec": "Skills/3d-style-atlas/styles/papercut-lightbox/spec.js",
         "style": "Skills/3d-style-atlas/styles/papercut-lightbox/style.js",
         "card": "Skills/3d-style-atlas/styles/papercut-lightbox/STYLE.md"
+      }
+    },
+    {
+      "id": "peg-lights",
+      "name": "Peg Lights",
+      "description": "One peg at a time: a black hex pegboard on a teal lightbox, on a bright birch craft table. Translucent coloured pegs hop out of a tray, push through their holes with a click and light from behind, each throwing a soft halo on the board. A curve, then rows, then a fast fill while the camera pulls back: the dots were a sailboat at sunset all along. The room lights go down and only the glowing picture is left. Instanced pegs, one board shader (holes, backlight, halos), plan-driven clicks.",
+      "summary": "One peg at a time.",
+      "category": "handmade / tactile",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "pegBoard",
+        "caption",
+        "pegGeometry"
+      ],
+      "fourthModule": [
+        {
+          "file": "pegs.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/131-peg-lights",
+          "topic": "\"One peg at a time\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/131-peg-lights/renders/131-peg-lights.mp4",
+          "mp4MB": 7.7
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/peg-lights/spec.js",
+        "style": "Skills/3d-style-atlas/styles/peg-lights/style.js",
+        "card": "Skills/3d-style-atlas/styles/peg-lights/STYLE.md"
       }
     },
     {
@@ -3411,6 +3968,78 @@
       }
     },
     {
+      "id": "plasma-globe",
+      "name": "Plasma Globe",
+      "description": "Lightning you can touch: a clear glass plasma globe on a glossy black base on a dark desk. A dark core first, then the electrode lights and violet-pink streamers with blue-white cores reach out, wander and fork across the inside of the glass. A metal-tipped probe touches the glass and every streamer swings into one fat twisted arc that follows it; with two probes the arc splits, then jumps to the one still touching. Streamers are analytic glows in the glass shader from a seeded closed-form plan. Plasma buzz, crackle ticks, a zap at each touch.",
+      "summary": "Lightning you can touch.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "plasmaGlobe",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "arcs.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/142-plasma-globe",
+          "topic": "\"Lightning you can touch\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/142-plasma-globe/renders/142-plasma-globe.mp4",
+          "mp4MB": 3.1
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/plasma-globe/spec.js",
+        "style": "Skills/3d-style-atlas/styles/plasma-globe/style.js",
+        "card": "Skills/3d-style-atlas/styles/plasma-globe/STYLE.md"
+      }
+    },
+    {
+      "id": "pneumatic-tubes",
+      "name": "Pneumatic Tubes",
+      "description": "A bright cutaway of a cream 1930s-style office wall, three floors high: glass message tubes with brass couplings run octilinear routes between stations, through a brass diverter with a swinging flap. Teal capsules with felt ends carry rolled notes, pushed by air (blue chevrons), and drop into brass catch trays beside a desk bell.",
+      "summary": "A bright cutaway of a cream 1930s-style office wall, three floors high: sage wainscot, walnut trim, warm globe sconces, framed notice panels and floor slabs cut open as sections.",
+      "category": "mechanical / kinetic",
+      "goodFor": "routing and delivery (message queues, packet switching, load balancers, mail, logistics), \"how does it get\nfrom A to B\", switches and decisions on a path, retro office / infrastructure explainers, anything where a ride along the\npath is the payoff.",
+      "avoidFor": "dark or serious topics; dense networks (more than ~4 routes reads as spaghetti on the wall); exact\nengineering of real pneumatic systems.",
+      "toneMapping": "neutral",
+      "props": [
+        "system",
+        "building",
+        "capsule",
+        "note",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "network.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/137-pneumatic-tubes",
+          "topic": "\"Messages by air\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/137-pneumatic-tubes/renders/137-pneumatic-tubes.mp4",
+          "mp4MB": 4.1
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/pneumatic-tubes/spec.js",
+        "style": "Skills/3d-style-atlas/styles/pneumatic-tubes/style.js",
+        "card": "Skills/3d-style-atlas/styles/pneumatic-tubes/STYLE.md"
+      }
+    },
+    {
       "id": "point-cloud",
       "name": "Point Cloud Scan (LiDAR)",
       "description": "A LiDAR scan made only of measured dots on near-black: a scanner head on a tripod turns while a thin bright laser fan sweeps the room and the world appears dot by dot, coloured by range (cyan near, yellow, magenta far) and shaded by return intensity. No surfaces are ever drawn: objects (a figure, a chair, a bicycle, a plant, a table, walls with a door and a window) exist only as ray targets. The scan shows the tells of a real terrestrial scan: rings and lines that spread with distance, and scan shadows — empty holes behind every object that the laser could not see, hidden from the scanner's own viewpoint and dramatic once the camera orbits away. A second scan from another tripod fills the holes.",
@@ -3521,6 +4150,45 @@
         "spec": "Skills/3d-style-atlas/styles/pottery-wheel/spec.js",
         "style": "Skills/3d-style-atlas/styles/pottery-wheel/style.js",
         "card": "Skills/3d-style-atlas/styles/pottery-wheel/STYLE.md"
+      }
+    },
+    {
+      "id": "radar-sweep",
+      "name": "Radar Sweep",
+      "description": "Echoes on a clock face: a bright toy-like coast — grassy headland, white station with a turning dish, turquoise sea, three boats and a small plane. Pulse arcs leave the dish across the water and fainter echo rings come back from the boats, the farther boat later. The camera rises to look straight down and the beam repaints the sea, sweep by sweep, into a round green radar scope with range rings in a grey console: the same layout as glowing blips that fade into trails along each course.",
+      "summary": "Echoes on a clock face.",
+      "category": "screen / UI / sci-fi",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "land",
+        "sea",
+        "station",
+        "boat",
+        "traffic",
+        "scope",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "echo.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/149-radar-sweep",
+          "topic": "\"Echoes on a clock face\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/149-radar-sweep/renders/149-radar-sweep.mp4",
+          "mp4MB": 5.5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/radar-sweep/spec.js",
+        "style": "Skills/3d-style-atlas/styles/radar-sweep/style.js",
+        "card": "Skills/3d-style-atlas/styles/radar-sweep/STYLE.md"
       }
     },
     {
@@ -3638,6 +4306,45 @@
         "spec": "Skills/3d-style-atlas/styles/risograph/spec.js",
         "style": "Skills/3d-style-atlas/styles/risograph/style.js",
         "card": "Skills/3d-style-atlas/styles/risograph/STYLE.md"
+      }
+    },
+    {
+      "id": "sandcastle",
+      "name": "Sandcastle",
+      "description": "Just add water: a bright noon beach with pale dry sand, darker damp sand and turquoise water. A red bucket tipped out of dry sand leaves only a low cone at the angle of repose; water poured on darkens it and a macro inset shows grains bridged by water; the bucket packs, flips, taps and lifts a crisp tower; four towers, walls, a moat and a flag follow; then a wave runs in, the castle slumps into a smooth wet mound and a foam line is left behind. Sand hiss, pours, thuds, taps, a suction pop, surf.",
+      "summary": "Just add water.",
+      "category": "miniature / world-building",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "beach",
+        "castle",
+        "bucket",
+        "spade",
+        "particles",
+        "caption",
+        "inset"
+      ],
+      "fourthModule": [
+        {
+          "file": "mould.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/136-sandcastle",
+          "topic": "\"Just add water\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/136-sandcastle/renders/136-sandcastle.mp4",
+          "mp4MB": 3.8
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/sandcastle/spec.js",
+        "style": "Skills/3d-style-atlas/styles/sandcastle/style.js",
+        "card": "Skills/3d-style-atlas/styles/sandcastle/STYLE.md"
       }
     },
     {
@@ -3759,6 +4466,46 @@
       }
     },
     {
+      "id": "sky-lanterns",
+      "name": "Sky Lanterns",
+      "description": "Warm air wants up: dusk by a still lake, a deep blue sky over a pink-orange horizon, a wooden jetty. A plain cream paper sky lantern sits slack on a little wire stand; its flame catches, a cutaway shows warm air curling up inside as the paper fills out, small arrows show warm air rising inside and cool air sinking outside, and when a planned buoyancy passes its weight the lantern lifts off, rises past the camera and drifts out over the water. Then the camera tilts up and back: several hundred instanced lanterns rise from the shores on an analytic wind field, all mirrored in the lake. Soft flame crackle, paper rustles, a riser at lift-off, a warm pad and chimes.",
+      "summary": "**Look.** Dusk by a still lake: a deep blue sky falling through violet and pink to an orange horizon behind low violet hills, a wooden jetty, and plain cream paper sky lanterns (a paper bag on a wire ring with cross wires, a small fuel c...",
+      "category": "miniature / world-building",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "sky",
+        "lakeWorld",
+        "jetty",
+        "lantern",
+        "crowd",
+        "arrows",
+        "caption",
+        "mirrorOf"
+      ],
+      "fourthModule": [
+        {
+          "file": "lift.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/141-sky-lanterns",
+          "topic": "\"Warm air wants up\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/141-sky-lanterns/renders/141-sky-lanterns.mp4",
+          "mp4MB": 5.5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/sky-lanterns/spec.js",
+        "style": "Skills/3d-style-atlas/styles/sky-lanterns/style.js",
+        "card": "Skills/3d-style-atlas/styles/sky-lanterns/STYLE.md"
+      }
+    },
+    {
       "id": "slit-scan",
       "name": "Slit-Scan",
       "description": "Bright toys in steady motion, photographed so every screen column shows a different moment: rigid bars twist into corkscrews, straight rods bend into waves, unison becomes a ripple.",
@@ -3832,6 +4579,83 @@
         "spec": "Skills/3d-style-atlas/styles/snap-through/spec.js",
         "style": "Skills/3d-style-atlas/styles/snap-through/style.js",
         "card": "Skills/3d-style-atlas/styles/snap-through/STYLE.md"
+      }
+    },
+    {
+      "id": "snow-globe",
+      "name": "Snow Globe",
+      "description": "A water-filled glass dome on a turned walnut base on a bright window desk; a tiny snowy village inside. A shake whites it out; thousands of planned flakes settle one by one and build caps on the roofs.",
+      "summary": "**Look.** A water-filled glass dome on a turned, clear-coated walnut base with a brass ring, on a light oak desk in front of a big, softly out-of-focus window (blue winter sky, snowy hills, a row of distant pines).",
+      "category": "miniature / world-building",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "globe",
+        "caption",
+        "style.render"
+      ],
+      "fourthModule": [
+        {
+          "file": "flurry.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/125-snow-globe",
+          "topic": "\"Shake, then wait\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/125-snow-globe/renders/125-snow-globe.mp4",
+          "mp4MB": 8.2
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/snow-globe/spec.js",
+        "style": "Skills/3d-style-atlas/styles/snow-globe/style.js",
+        "card": "Skills/3d-style-atlas/styles/snow-globe/STYLE.md"
+      }
+    },
+    {
+      "id": "soap-film",
+      "name": "Soap Film",
+      "description": "Colour from thickness: a polished steel wand lifts out of a pale enamel tray of soapy water on black velvet, carrying a shimmering film. The film's colour is computed, not painted: a thin-film interference table (soap n = 1.33, Airy reflectance integrated over the visible spectrum against CIE colour-matching functions) is looked up per pixel from an analytic thickness field — thin at the top, draining exponentially, stirred by seeded twirls. Horizontal Newton colour bands appear top to bottom, crawl down and swirl; a black film spreads from the top and the film pops: a bright rim races outward and sheds hundreds of glinting droplets. Gentle airy pad, drips, a pop and a crackle of droplets.",
+      "summary": "Colour from thickness.",
+      "category": "material / abstract",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "soapFilm",
+        "velvet",
+        "tray",
+        "wand",
+        "filmMesh",
+        "cutLine",
+        "droplets",
+        "caption",
+        "inset"
+      ],
+      "fourthModule": [
+        {
+          "file": "film.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/127-soap-film",
+          "topic": "\"Colour from thickness\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/127-soap-film/renders/127-soap-film.mp4",
+          "mp4MB": 5
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/soap-film/spec.js",
+        "style": "Skills/3d-style-atlas/styles/soap-film/style.js",
+        "card": "Skills/3d-style-atlas/styles/soap-film/STYLE.md"
       }
     },
     {
@@ -4393,6 +5217,47 @@
       }
     },
     {
+      "id": "ticker-tape",
+      "name": "Ticker Tape",
+      "description": "News by the inch: a brass ticker machine under a glass bell on a green leather desk in daylight. Glowing pulses run down a cloth wire into the plinth, the coils twitch, a brass type wheel spins, stops and stamps one violet letter at a time onto a cream paper tape that never stops; the printed words stream along a brass reading bar, over a roller and into a wire basket heaped with metres of earlier tape. Glyph-atlas lettering (5x7 cells), one draw for the whole tape, a closed-form heap that grows at its newest end. Stamp clacks, wheel ticks, a motor hum, a warm pad.",
+      "summary": "**Look.** A brass ticker machine under a glass bell on a polished mahogany plinth, standing on a dark green leather desk (gold-tooled border) against a cream wall in daylight.",
+      "category": "mechanical / kinetic",
+      "goodFor": "news / feed / message-stream explainers, \"how text travels\" stories, telegraph and early-communications\nhistory, anything where words arrive one at a time and accumulate (logs, transcripts, streams).",
+      "avoidFor": "prices, tickers with numbers that could read as financial advice, long paragraphs (one 5x7 line only),\nnon-Latin text (the 5x7 font is uppercase A-Z plus a few marks).",
+      "toneMapping": "neutral",
+      "props": [
+        "room",
+        "machine",
+        "reel",
+        "readingBar",
+        "basket",
+        "signalWire",
+        "tapeRun",
+        "caption",
+        "glyphAtlas"
+      ],
+      "fourthModule": [
+        {
+          "file": "tape.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/138-ticker-tape",
+          "topic": "\"News by the inch\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/138-ticker-tape/renders/138-ticker-tape.mp4",
+          "mp4MB": 7.1
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/ticker-tape/spec.js",
+        "style": "Skills/3d-style-atlas/styles/ticker-tape/style.js",
+        "card": "Skills/3d-style-atlas/styles/ticker-tape/STYLE.md"
+      }
+    },
+    {
       "id": "tiny-diorama",
       "name": "Tiny Diorama",
       "description": "A whole little world on one floating bevelled tile: layered grass/soil/rock slab sides, chunky rounded buildings, lollipop trees, toy cars and peg people in matte pastel plastic, one soft sun, contact shadows, tilt-shift and a narrow near-isometric camera.",
@@ -4475,6 +5340,44 @@
         "spec": "Skills/3d-style-atlas/styles/tiny-planet/spec.js",
         "style": "Skills/3d-style-atlas/styles/tiny-planet/style.js",
         "card": "Skills/3d-style-atlas/styles/tiny-planet/STYLE.md"
+      }
+    },
+    {
+      "id": "topo-stack",
+      "name": "Topo Stack",
+      "description": "A hill, sliced flat: a smooth frosted hill turns on a white workbench; a glass level plane rises through it and leaves a glowing contour line at every height; the hill flattens to a map; a laser dot burns one outline out of a birch-ply blank and the piece lifts out smoking; then the sheets drop one on another, fast, and the flat map becomes a stepped mountain with a blue acrylic lake. Raking light makes every step cast a shadow. Ticks per contour, a laser buzz and crackle, a wooden clack per sheet, a warm pad.",
+      "summary": "**Look.** A laser-cut terrain model on a bright white workbench under a low raking sun: birch-ply sheets (pale cream face, long soft grain) with charred laser edges (a dark burnt rim on each top, three visible plies in every cut face), o...",
+      "category": "handmade / tactile",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "bench",
+        "hill",
+        "levelPlane",
+        "stack",
+        "laser",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "contours.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/134-topo-stack",
+          "topic": "\"A hill, sliced flat\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/134-topo-stack/renders/134-topo-stack.mp4",
+          "mp4MB": 6.7
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/topo-stack/spec.js",
+        "style": "Skills/3d-style-atlas/styles/topo-stack/style.js",
+        "card": "Skills/3d-style-atlas/styles/topo-stack/STYLE.md"
       }
     },
     {
@@ -4794,6 +5697,42 @@
         "spec": "Skills/3d-style-atlas/styles/weather-map/spec.js",
         "style": "Skills/3d-style-atlas/styles/weather-map/style.js",
         "card": "Skills/3d-style-atlas/styles/weather-map/STYLE.md"
+      }
+    },
+    {
+      "id": "wind-tunnel",
+      "name": "Wind Tunnel",
+      "description": "Shape decides the drag: a white wind-tunnel test section with a slate-blue back panel and a glass side. White smoke lines (streamlines of closed-form potential flow: a warped cylinder for a brick and a ball, a source-sink body for a teardrop) stream from a rake and bend round a signal-orange model on a sting; dashes travel at the local speed. Bluff shapes shed an art-directed churning wake of planned vortices; the teardrop's lines close up behind it. A drag gauge with no numbers swings high, middle, low. Fan hum, servo whirs, soft flapping ticks, a chime when the wake closes.",
+      "summary": "Shape decides the drag.",
+      "category": "technical / diagrammatic",
+      "goodFor": null,
+      "avoidFor": null,
+      "toneMapping": "neutral",
+      "props": [
+        "tunnel",
+        "plinth",
+        "gauge",
+        "caption"
+      ],
+      "fourthModule": [
+        {
+          "file": "flow.js",
+          "nodeSafe": true
+        }
+      ],
+      "hasNodeSafeFourthModule": true,
+      "demos": [
+        {
+          "project": "/Volumes/Panther/3D Style Atlas/147-wind-tunnel",
+          "topic": "\"Shape decides the drag\".",
+          "mp4": "/Volumes/Panther/3D Style Atlas/147-wind-tunnel/renders/147-wind-tunnel.mp4",
+          "mp4MB": 8.8
+        }
+      ],
+      "files": {
+        "spec": "Skills/3d-style-atlas/styles/wind-tunnel/spec.js",
+        "style": "Skills/3d-style-atlas/styles/wind-tunnel/style.js",
+        "card": "Skills/3d-style-atlas/styles/wind-tunnel/STYLE.md"
       }
     },
     {

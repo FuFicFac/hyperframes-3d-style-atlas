@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbered reels · 3D Style Atlas by Fable 5.2</title>
+<meta property="og:site_name" content="3D Style Atlas by Fable 5.2"><meta property="og:title" content="Numbered reels · 3D Style Atlas by Fable 5.2"><meta name="description" content="Watch the complete 3D Style Atlas or a reel of 25 numbered films, with direct links to every scene."><link rel="stylesheet" href="atlas.css"></head>
+<body><nav class="site-nav" aria-label="Site"><a class="wordmark" href="index.html">3D Style Atlas by Fable 5.2</a><div class="links"><a href="index.html#styles">Styles</a> <a href="reels.html" aria-current="page">Watch films</a> <a href="about.html">How it was made</a></div></nav>
+<main class="story">
+<header class="opening"><h1>Numbered reels</h1><p class="lede">Watch the full sequence or pick a reel of 25. Jump to any scene to hear its original soundtrack.</p></header>
+<nav class="reel-tabs" aria-label="Choose a reel">{{tabs}}</nav>
+<video class="player" id="reel" controls playsinline preload="metadata" poster="reel-opening.jpg" aria-label="Numbered style reel"></video>
+<div class="reel-info"><p id="current-style"></p><label for="jump">Jump to style <select id="jump">{{options}}</select></label></div>
+<p id="player-error" role="status" hidden></p>
+<noscript><p>Open a numbered playlist in your media player.</p>{{playlists}}</noscript>
+</main><script src="vendor/hls.light.min.js"></script><script type="application/json" id="reel-data">{{config}}</script><script src="reels.js"></script></body></html>

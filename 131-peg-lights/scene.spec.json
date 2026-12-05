@@ -1,0 +1,2221 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "peg-lights",
+    "name": "Peg Lights",
+    "description": "One peg at a time: a black hex pegboard on a teal lightbox, on a bright birch craft table. Translucent coloured pegs hop out of a tray, push through their holes with a click and light from behind, each throwing a soft halo on the board. A curve, then rows, then a fast fill while the camera pulls back: the dots were a sailboat at sunset all along. The room lights go down and only the glowing picture is left. Instanced pegs, one board shader (holes, backlight, halos), plan-driven clicks.",
+    "palette": {
+      "bg": "#f2c7a4",
+      "wall": "#f4c9a6",
+      "table": "#e9d2ad",
+      "case": "#16b3a6",
+      "caseDark": "#0e7f78",
+      "board": "#15161c",
+      "tray": "#f6f2ea",
+      "backlight": "#fff0d6",
+      "caption": "#1b1d3a",
+      "captionEdge": "#ffd02e",
+      "captionInk": "#ffffff"
+    },
+    "pegColors": {
+      "white": "#fff3d6",
+      "yellow": "#ffd21f",
+      "orange": "#ff7414",
+      "red": "#ff2f3a",
+      "pink": "#ff4fa6",
+      "violet": "#9a52ff",
+      "blue": "#2f80ff",
+      "navy": "#2a36b4",
+      "cyan": "#2fd8ff",
+      "green": "#3ee07a"
+    },
+    "world": {
+      "background": "#f2c7a4",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.5,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "wall": {
+        "type": "standard",
+        "baseColor": "#f4c9a6",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "table": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.6,
+        "metalness": 0
+      },
+      "tableEdge": {
+        "type": "standard",
+        "baseColor": "#c9a77c",
+        "roughness": 0.6,
+        "metalness": 0
+      },
+      "case": {
+        "type": "physical",
+        "baseColor": "#16b3a6",
+        "roughness": 0.32,
+        "metalness": 0,
+        "clearcoat": 0.4,
+        "clearcoatRoughness": 0.3
+      },
+      "caseDark": {
+        "type": "standard",
+        "baseColor": "#0e7f78",
+        "roughness": 0.5,
+        "metalness": 0
+      },
+      "tray": {
+        "type": "physical",
+        "baseColor": "#f6f2ea",
+        "roughness": 0.35,
+        "metalness": 0,
+        "clearcoat": 0.3
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#fff1e0",
+        "groundColor": "#c89a72",
+        "intensity": 1.5
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff0dc",
+        "intensity": 2.4,
+        "position": [
+          -1.2,
+          1.6,
+          1.4
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ],
+        "shadow": {
+          "softness": 5,
+          "mapSize": 2048,
+          "extent": 0.7,
+          "near": 0.2,
+          "far": 5,
+          "bias": -0.0004,
+          "normalBias": 0.01
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#d8e6ff",
+        "intensity": 0.7,
+        "position": [
+          1.3,
+          0.8,
+          1.2
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.36,
+        "radius": 0.45,
+        "threshold": 1.05
+      },
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.01,
+      "far": 10,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.03
+    },
+    "room": {
+      "wallZ": -0.55,
+      "wallW": 4,
+      "wallH": 2.4,
+      "table": {
+        "w": 2.2,
+        "d": 1.1,
+        "h": 0.03,
+        "z": 0.15
+      },
+      "tray": {
+        "x": -0.1,
+        "z": 0.115,
+        "w": 0.17,
+        "d": 0.1,
+        "h": 0.022,
+        "pegs": 70,
+        "seed": 131
+      }
+    },
+    "box": {
+      "margin": 0.011,
+      "border": 0.026,
+      "depth": 0.07,
+      "base": 0.034,
+      "lip": 0.005,
+      "tilt": 0
+    },
+    "board": {
+      "hole": 0.27,
+      "rim": 0.075,
+      "surface": 0.045,
+      "sheen": 0.2,
+      "back": 0.6,
+      "backDark": 0.2,
+      "halo": 0.4,
+      "haloDark": 0.6,
+      "haloR": 1.9
+    },
+    "peg": {
+      "head": 0.43,
+      "headH": 0.5,
+      "shaft": 0.27,
+      "emit": 0.78,
+      "emitDark": 1.3,
+      "flash": 0.6,
+      "flashT": 0.18,
+      "ambient": 0.55,
+      "key": [
+        -0.45,
+        0.6,
+        0.66
+      ]
+    },
+    "dark": {
+      "t0": 11.8,
+      "t1": 12.7,
+      "room": 0.03,
+      "bloom": 0.6
+    },
+    "caption": {
+      "x": 84,
+      "y": 906,
+      "w": 900,
+      "h": 96,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#1b1d3a",
+      "edge": "#ffd02e",
+      "ink": "#ffffff",
+      "dots": [
+        "#ff7414",
+        "#2f80ff",
+        "#ffd21f"
+      ],
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 147,
+        "chord": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "brightness": 900,
+        "attack": 1.2,
+        "release": 2
+      },
+      "push": {
+        "gain": 0.85
+      },
+      "light": {
+        "gain": 0.42
+      },
+      "tick": {
+        "gain": 0.22
+      },
+      "patter": {
+        "gain": 0.16
+      }
+    },
+    "sfx": {
+      "enter": "click",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "click",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "A peg hops out of the tray on a sine-eased arc, stops just in front of its hole, then pushes in (outCubic) and lights with a short flash.",
+      "Later pegs drop straight in from in front of the board with a small seeded slant; the rate accelerates (rank r lands at t0 + T sqrt(r)).",
+      "Fill order: the sun's rim as a curve (by pseudo-angle), then sea rows under it, then a jittered wave out from the first peg.",
+      "Room lights go down on one eased ramp; pegs and halos brighten as the room darkens."
+    ]
+  },
+  "scene": {
+    "id": "131-peg-lights",
+    "style": "peg-lights",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "holes",
+        "t": 0,
+        "dur": 3,
+        "label": "A dark board full of holes"
+      },
+      {
+        "id": "one",
+        "t": 3,
+        "dur": 3,
+        "label": "One peg, one dot of light"
+      },
+      {
+        "id": "rows",
+        "t": 6,
+        "dur": 3,
+        "label": "Row by row, a shape grows"
+      },
+      {
+        "id": "back",
+        "t": 9,
+        "dur": 3,
+        "label": "Step back: it's a picture"
+      },
+      {
+        "id": "glow",
+        "t": 12,
+        "dur": 3,
+        "label": "Lights off: only the glow"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -0.42,
+          0.45,
+          0.64
+        ],
+        "target": [
+          -0.19,
+          0.13,
+          0.05
+        ],
+        "fov": 30
+      },
+      {
+        "t": 2.3,
+        "pos": [
+          -0.37,
+          0.38,
+          0.5
+        ],
+        "target": [
+          -0.19,
+          0.15,
+          0.04
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.25,
+        "pos": [
+          -0.24762,
+          0.22704,
+          0.19521
+        ],
+        "target": [
+          -0.20805,
+          0.21707,
+          0
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -0.24762,
+          0.22704,
+          0.19521
+        ],
+        "target": [
+          -0.20805,
+          0.21707,
+          0
+        ],
+        "fov": 30
+      },
+      {
+        "t": 7.1,
+        "pos": [
+          -0.14312,
+          0.21478,
+          0.39751
+        ],
+        "target": [
+          -0.11125,
+          0.2068,
+          0
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 9,
+        "pos": [
+          -0.14312,
+          0.21478,
+          0.39751
+        ],
+        "target": [
+          -0.11125,
+          0.2068,
+          0
+        ],
+        "fov": 30
+      },
+      {
+        "t": 11.8,
+        "pos": [
+          0,
+          0.23563,
+          0.73475
+        ],
+        "target": [
+          0,
+          0.23563,
+          0
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          0.23563,
+          0.73475
+        ],
+        "target": [
+          0,
+          0.23563,
+          0
+        ],
+        "fov": 30
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 147,
+        "chord": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "brightness": 900,
+        "attack": 1.2,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 0.3,
+        "pan": 0,
+        "seed": 131
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2.5400000000000005,
+        "pitch": 1.5,
+        "q": 1.2,
+        "gain": 0.07,
+        "t": 0.3,
+        "pan": 0,
+        "seed": 132
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 2.67,
+        "pan": 0,
+        "seed": 138
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 2.8400000000000003,
+        "pan": 0,
+        "seed": 145
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 2.85,
+        "pan": 0,
+        "seed": 146
+      },
+      {
+        "type": "marimba",
+        "hz": 523.25,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.504,
+        "t": 2.97,
+        "pan": -0.35500000000000004,
+        "seed": 152
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 3.2199999999999998,
+        "pan": 0,
+        "seed": 159
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 3.42,
+        "pan": 0,
+        "seed": 166
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 3.4299999999999997,
+        "pan": 0,
+        "seed": 167
+      },
+      {
+        "type": "marimba",
+        "hz": 587.33,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 3.55,
+        "pan": -0.335,
+        "seed": 173
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 3.7199999999999998,
+        "pan": 0,
+        "seed": 180
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 3.9699999999999998,
+        "pan": 0,
+        "seed": 187
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 3.9799999999999995,
+        "pan": 0,
+        "seed": 188
+      },
+      {
+        "type": "marimba",
+        "hz": 659.26,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 4.1,
+        "pan": -0.34500000000000003,
+        "seed": 194
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 4.17,
+        "pan": 0,
+        "seed": 201
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 4.47,
+        "pan": 0,
+        "seed": 208
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 4.4799999999999995,
+        "pan": 0,
+        "seed": 209
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 4.57,
+        "pan": 0,
+        "seed": 215
+      },
+      {
+        "type": "marimba",
+        "hz": 783.99,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 4.6,
+        "pan": -0.34500000000000003,
+        "seed": 222
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 4.92,
+        "pan": 0,
+        "seed": 229
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.75,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.06,
+        "t": 4.92,
+        "pan": 0,
+        "seed": 236
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 4.93,
+        "pan": 0,
+        "seed": 230
+      },
+      {
+        "type": "marimba",
+        "hz": 880,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 5.05,
+        "pan": -0.335,
+        "seed": 243
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 5.32,
+        "pan": 0,
+        "seed": 250
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 5.33,
+        "pan": 0,
+        "seed": 251
+      },
+      {
+        "type": "marimba",
+        "hz": 1046.5,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 5.45,
+        "pan": -0.325,
+        "seed": 257
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.85,
+        "t": 5.67,
+        "pan": 0,
+        "seed": 264
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 5.68,
+        "pan": 0,
+        "seed": 265
+      },
+      {
+        "type": "marimba",
+        "hz": 1174.66,
+        "decay": 0.35,
+        "dur": 1,
+        "gain": 0.42,
+        "t": 5.8,
+        "pan": -0.335,
+        "seed": 271
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.15,
+        "pan": -0.31500000000000006,
+        "seed": 278
+      },
+      {
+        "type": "marimba",
+        "hz": 659.26,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 6.15,
+        "pan": -0.31500000000000006,
+        "seed": 279
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.389791576165636,
+        "pan": -0.30500000000000005,
+        "seed": 285
+      },
+      {
+        "type": "marimba",
+        "hz": 880,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 6.389791576165636,
+        "pan": -0.30500000000000005,
+        "seed": 286
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.489116499156264,
+        "pan": -0.29500000000000004,
+        "seed": 292
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.565331193145904,
+        "pan": -0.275,
+        "seed": 299
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.629583152331272,
+        "pan": -0.26500000000000007,
+        "seed": 306
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.686190264738181,
+        "pan": -0.24500000000000002,
+        "seed": 313
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.737367006223536,
+        "pan": -0.23500000000000001,
+        "seed": 320
+      },
+      {
+        "type": "marimba",
+        "hz": 880,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 6.737367006223536,
+        "pan": -0.23500000000000001,
+        "seed": 321
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.784428877022476,
+        "pan": -0.225,
+        "seed": 327
+      },
+      {
+        "type": "marimba",
+        "hz": 659.26,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 6.784428877022476,
+        "pan": -0.225,
+        "seed": 328
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.828232998312527,
+        "pan": -0.215,
+        "seed": 334
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.869374728496908,
+        "pan": -0.20500000000000004,
+        "seed": 341
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.908287544405155,
+        "pan": -0.19500000000000003,
+        "seed": 348
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.945298686029343,
+        "pan": -0.18500000000000003,
+        "seed": 355
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 6.980662386291807,
+        "pan": -0.16500000000000004,
+        "seed": 362
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.0145808232895295,
+        "pan": -0.14500000000000002,
+        "seed": 369
+      },
+      {
+        "type": "marimba",
+        "hz": 783.99,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.0145808232895295,
+        "pan": -0.14500000000000002,
+        "seed": 370
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.047217922246318,
+        "pan": -0.135,
+        "seed": 376
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.078708781050335,
+        "pan": -0.11500000000000002,
+        "seed": 383
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.109166304662544,
+        "pan": -0.125,
+        "seed": 390
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.138685996664259,
+        "pan": -0.10500000000000001,
+        "seed": 397
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.16734949746879,
+        "pan": -0.09500000000000001,
+        "seed": 404
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.195227248018344,
+        "pan": -0.08500000000000002,
+        "seed": 411
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.222380529476361,
+        "pan": -0.07500000000000001,
+        "seed": 418
+      },
+      {
+        "type": "marimba",
+        "hz": 587.33,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.222380529476361,
+        "pan": -0.07500000000000001,
+        "seed": 419
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.2488630487917955,
+        "pan": -0.08500000000000002,
+        "seed": 425
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.274722187920199,
+        "pan": -0.08500000000000002,
+        "seed": 432
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.5,
+        "gain": 0.22,
+        "t": 7.3,
+        "pan": -0.07500000000000001,
+        "seed": 439
+      },
+      {
+        "type": "marimba",
+        "hz": 880,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.3,
+        "pan": -0.07500000000000001,
+        "seed": 440
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.4,
+        "pan": -0.395,
+        "seed": 446
+      },
+      {
+        "type": "marimba",
+        "hz": 587.9925000000001,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.4,
+        "pan": -0.395,
+        "seed": 447
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.593764400386508,
+        "pan": -0.375,
+        "seed": 453
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.67402424293169,
+        "pan": -0.35500000000000004,
+        "seed": 460
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.73560978616755,
+        "pan": -0.335,
+        "seed": 467
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.787528800773016,
+        "pan": -0.31500000000000006,
+        "seed": 474
+      },
+      {
+        "type": "marimba",
+        "hz": 660,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.787528800773016,
+        "pan": -0.31500000000000006,
+        "seed": 475
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.833270370883718,
+        "pan": -0.29500000000000004,
+        "seed": 481
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.874623911263283,
+        "pan": -0.275,
+        "seed": 488
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.912652416360247,
+        "pan": -0.25500000000000006,
+        "seed": 495
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.94804848586338,
+        "pan": -0.23500000000000001,
+        "seed": 502
+      },
+      {
+        "type": "marimba",
+        "hz": 784.875,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 7.94804848586338,
+        "pan": -0.23500000000000001,
+        "seed": 503
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 7.981293201159523,
+        "pan": -0.215,
+        "seed": 509
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.012736834678174,
+        "pan": -0.19500000000000003,
+        "seed": 516
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.04264381381024,
+        "pan": -0.17500000000000002,
+        "seed": 523
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.0712195723351,
+        "pan": -0.15500000000000003,
+        "seed": 530
+      },
+      {
+        "type": "marimba",
+        "hz": 880.9950000000001,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.0712195723351,
+        "pan": -0.15500000000000003,
+        "seed": 531
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.098627480953088,
+        "pan": -0.135,
+        "seed": 537
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.125,
+        "pan": -0.11500000000000002,
+        "seed": 544
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.15044629578481,
+        "pan": -0.09500000000000001,
+        "seed": 551
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.175057601546031,
+        "pan": -0.07500000000000001,
+        "seed": 558
+      },
+      {
+        "type": "marimba",
+        "hz": 392.4375,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.175057601546031,
+        "pan": -0.07500000000000001,
+        "seed": 559
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.198911089278042,
+        "pan": -0.05500000000000001,
+        "seed": 565
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.22207272879507,
+        "pan": -0.035,
+        "seed": 572
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.24459944014054,
+        "pan": -0.385,
+        "seed": 579
+      },
+      {
+        "type": "marimba",
+        "hz": 440.49750000000006,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.24459944014054,
+        "pan": -0.385,
+        "seed": 580
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.266540741767436,
+        "pan": -0.36500000000000005,
+        "seed": 586
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.287940031758902,
+        "pan": -0.34500000000000003,
+        "seed": 593
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.308835597265613,
+        "pan": -0.325,
+        "seed": 600
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.3292614194694,
+        "pan": -0.30500000000000005,
+        "seed": 607
+      },
+      {
+        "type": "marimba",
+        "hz": 494.445,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.3292614194694,
+        "pan": -0.30500000000000005,
+        "seed": 608
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.349247822526566,
+        "pan": -0.28500000000000003,
+        "seed": 614
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.368822001932537,
+        "pan": -0.26500000000000007,
+        "seed": 621
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.388008458610408,
+        "pan": -0.24500000000000002,
+        "seed": 628
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.40682935850265,
+        "pan": -0.225,
+        "seed": 635
+      },
+      {
+        "type": "marimba",
+        "hz": 587.9925000000001,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.40682935850265,
+        "pan": -0.225,
+        "seed": 636
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.425304832720494,
+        "pan": -0.20500000000000004,
+        "seed": 642
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.44345322983694,
+        "pan": -0.18500000000000003,
+        "seed": 649
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.46129132933153,
+        "pan": -0.16500000000000004,
+        "seed": 656
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.478834523257126,
+        "pan": -0.14500000000000002,
+        "seed": 663
+      },
+      {
+        "type": "marimba",
+        "hz": 660,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.478834523257126,
+        "pan": -0.14500000000000002,
+        "seed": 664
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.49609697172676,
+        "pan": -0.125,
+        "seed": 670
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.513091736689171,
+        "pan": -0.10500000000000001,
+        "seed": 677
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.52983089758727,
+        "pan": -0.08500000000000002,
+        "seed": 684
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.546325651811037,
+        "pan": -0.065,
+        "seed": 691
+      },
+      {
+        "type": "marimba",
+        "hz": 784.875,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.546325651811037,
+        "pan": -0.065,
+        "seed": 692
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.562586402319045,
+        "pan": -0.045000000000000005,
+        "seed": 698
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.57862283437675,
+        "pan": -0.025,
+        "seed": 705
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.594443983019476,
+        "pan": -0.395,
+        "seed": 712
+      },
+      {
+        "type": "marimba",
+        "hz": 880.9950000000001,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.594443983019476,
+        "pan": -0.395,
+        "seed": 713
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.610058292574607,
+        "pan": -0.375,
+        "seed": 719
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.62547366935635,
+        "pan": -0.35500000000000004,
+        "seed": 726
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.64069752846649,
+        "pan": -0.335,
+        "seed": 733
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.655736835487435,
+        "pan": -0.31500000000000006,
+        "seed": 740
+      },
+      {
+        "type": "marimba",
+        "hz": 392.4375,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.655736835487435,
+        "pan": -0.31500000000000006,
+        "seed": 741
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.670598143732763,
+        "pan": -0.29500000000000004,
+        "seed": 747
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.68528762762048,
+        "pan": -0.275,
+        "seed": 754
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.699811112651153,
+        "pan": -0.25500000000000006,
+        "seed": 761
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.7141741024037,
+        "pan": -0.23500000000000001,
+        "seed": 768
+      },
+      {
+        "type": "marimba",
+        "hz": 440.49750000000006,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.7141741024037,
+        "pan": -0.23500000000000001,
+        "seed": 769
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.72838180290371,
+        "pan": -0.215,
+        "seed": 775
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.742439144670199,
+        "pan": -0.19500000000000003,
+        "seed": 782
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.756350802705553,
+        "pan": -0.17500000000000002,
+        "seed": 789
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.770121214658449,
+        "pan": -0.15500000000000003,
+        "seed": 796
+      },
+      {
+        "type": "marimba",
+        "hz": 494.445,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.770121214658449,
+        "pan": -0.15500000000000003,
+        "seed": 797
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.783754597359765,
+        "pan": -0.135,
+        "seed": 803
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.797254961906175,
+        "pan": -0.11500000000000002,
+        "seed": 810
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.810626127444324,
+        "pan": -0.09500000000000001,
+        "seed": 817
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.82387173378985,
+        "pan": -0.07500000000000001,
+        "seed": 824
+      },
+      {
+        "type": "marimba",
+        "hz": 587.9925000000001,
+        "decay": 0.18,
+        "dur": 0.5,
+        "gain": 0.12,
+        "t": 8.82387173378985,
+        "pan": -0.07500000000000001,
+        "seed": 825
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.836995252999417,
+        "pan": -0.05500000000000001,
+        "seed": 831
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.22,
+        "t": 8.85,
+        "pan": -0.035,
+        "seed": 838
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2.8,
+        "pitch": 0.6,
+        "q": 0.9,
+        "gain": 0.16,
+        "t": 9,
+        "pan": 0,
+        "seed": 845
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.136,
+        "t": 9.05,
+        "pan": 0,
+        "seed": 852
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.15256854249492383,
+        "t": 9.15,
+        "pan": 0,
+        "seed": 859
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.1652820323027551,
+        "t": 9.200000000000001,
+        "pan": 0,
+        "seed": 866
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.1652820323027551,
+        "t": 9.25,
+        "pan": 0,
+        "seed": 873
+      },
+      {
+        "type": "riser",
+        "dur": 2.4,
+        "pitch": 0.9,
+        "gain": 0.12,
+        "t": 9.3,
+        "pan": 0,
+        "seed": 880
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.1854427190999916,
+        "t": 9.3,
+        "pan": 0,
+        "seed": 887
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.20183005244258362,
+        "t": 9.35,
+        "pan": 0,
+        "seed": 894
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.20183005244258362,
+        "t": 9.4,
+        "pan": 0,
+        "seed": 901
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.20913708498984762,
+        "t": 9.450000000000001,
+        "pan": 0,
+        "seed": 908
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.2224911064067352,
+        "t": 9.5,
+        "pan": 0,
+        "seed": 915
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.2224911064067352,
+        "t": 9.55,
+        "pan": 0,
+        "seed": 922
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.23456406460551016,
+        "t": 9.600000000000001,
+        "pan": 0,
+        "seed": 929
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.24022205101855956,
+        "t": 9.65,
+        "pan": 0,
+        "seed": 936
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.24566629547095767,
+        "t": 9.700000000000001,
+        "pan": 0,
+        "seed": 943
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.2509193338482967,
+        "t": 9.75,
+        "pan": 0,
+        "seed": 950
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.256,
+        "t": 9.8,
+        "pan": 0,
+        "seed": 957
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.2657056274847714,
+        "t": 9.850000000000001,
+        "pan": 0,
+        "seed": 964
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.2657056274847714,
+        "t": 9.9,
+        "pan": 0,
+        "seed": 971
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.2748854381999832,
+        "t": 9.950000000000001,
+        "pan": 0,
+        "seed": 978
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.27930302779823357,
+        "t": 10,
+        "pan": 0,
+        "seed": 985
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.27930302779823357,
+        "t": 10.05,
+        "pan": 0,
+        "seed": 992
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.28783326093250877,
+        "t": 10.100000000000001,
+        "pan": 0,
+        "seed": 999
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 10.15,
+        "pan": 0,
+        "seed": 1006
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.200000000000001,
+        "pan": 0,
+        "seed": 1013
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.25,
+        "pan": 0,
+        "seed": 1020
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 10.3,
+        "pan": 0,
+        "seed": 1027
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 10.350000000000001,
+        "pan": 0,
+        "seed": 1034
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 10.4,
+        "pan": 0,
+        "seed": 1041
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.450000000000001,
+        "pan": 0,
+        "seed": 1048
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 10.5,
+        "pan": 0,
+        "seed": 1055
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.28800000000000003,
+        "t": 10.55,
+        "pan": 0,
+        "seed": 1062
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 10.600000000000001,
+        "pan": 0,
+        "seed": 1069
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.65,
+        "pan": 0,
+        "seed": 1076
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.700000000000001,
+        "pan": 0,
+        "seed": 1083
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 10.75,
+        "pan": 0,
+        "seed": 1090
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 10.8,
+        "pan": 0,
+        "seed": 1097
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.28800000000000003,
+        "t": 10.850000000000001,
+        "pan": 0,
+        "seed": 1104
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 10.9,
+        "pan": 0,
+        "seed": 1111
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 10.950000000000001,
+        "pan": 0,
+        "seed": 1118
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.28800000000000003,
+        "t": 11,
+        "pan": 0,
+        "seed": 1125
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 11.05,
+        "pan": 0,
+        "seed": 1132
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.28800000000000003,
+        "t": 11.100000000000001,
+        "pan": 0,
+        "seed": 1139
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 11.15,
+        "pan": 0,
+        "seed": 1146
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 11.200000000000001,
+        "pan": 0,
+        "seed": 1153
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 11.25,
+        "pan": 0,
+        "seed": 1160
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1,
+        "gain": 0.28800000000000003,
+        "t": 11.3,
+        "pan": 0,
+        "seed": 1167
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 11.350000000000001,
+        "pan": 0,
+        "seed": 1174
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.16,
+        "gain": 0.28800000000000003,
+        "t": 11.4,
+        "pan": 0,
+        "seed": 1181
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.24,
+        "gain": 0.28800000000000003,
+        "t": 11.450000000000001,
+        "pan": 0,
+        "seed": 1188
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.32,
+        "gain": 0.28800000000000003,
+        "t": 11.5,
+        "pan": 0,
+        "seed": 1195
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.08,
+        "gain": 0.28800000000000003,
+        "t": 11.55,
+        "pan": 0,
+        "seed": 1202
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 0.7,
+        "gain": 0.7,
+        "t": 11.8,
+        "pan": 0,
+        "seed": 1209
+      },
+      {
+        "type": "thud",
+        "dur": 0.5,
+        "pitch": 0.6,
+        "gain": 0.45,
+        "t": 11.82,
+        "pan": 0,
+        "seed": 1210
+      },
+      {
+        "type": "chime",
+        "dur": 2.2,
+        "pitch": 0.8,
+        "notes": 5,
+        "gain": 0.3,
+        "t": 12.15,
+        "pan": 0,
+        "seed": 1216
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "pegs.js: an exact plan — a 48 x 31 hex hole grid, an original sailboat-at-sunset picture as one peg colour per hole, an insertion order (rim curve, sea rows, then a jittered wave) and closed-form flight / push / light curves per peg.",
+      "planHash": "bed1704e",
+      "counts": {
+        "rim": 31,
+        "slow": 7,
+        "rows": 57,
+        "fill": 1400,
+        "all": 1488
+      },
+      "framing": "ok (first pegs, rim + rows, sun and boat in frame and clear of the caption)",
+      "captionRect": {
+        "x0": -0.9125,
+        "x1": 0.03750000000000009,
+        "y0": -0.8814814814814815,
+        "y1": -0.6777777777777778
+      }
+    }
+  }
+}

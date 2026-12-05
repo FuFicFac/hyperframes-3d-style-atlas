@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Style Atlas by Fable 5.2</title>
+<meta property="og:site_name" content="3D Style Atlas by Fable 5.2"><meta property="og:title" content="3D Style Atlas by Fable 5.2">
+<style>
+  :root { --bg: #0d0e11; --panel: #16181d; --line: #262931; --text: #e9e7e2; --dim: #8d919a; --accent: #f2b544; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  header { padding: 28px 28px 8px; max-width: 1700px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; font-weight: 650; letter-spacing: .01em; }
+  .sub { color: var(--dim); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 13px; cursor: pointer; }
+  .filters button.on { background: var(--accent); color: #111; border-color: var(--accent); }
+  main { display: grid; gap: 18px; padding: 18px 28px 40px; max-width: 1700px; margin: 0 auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.hide { display: none; }
+  .vid { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
+  .vid video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .vid .badge { position: absolute; right: 8px; bottom: 8px; background: #000a; color: var(--dim); font-size: 11px; padding: 2px 7px; border-radius: 6px; pointer-events: none; }
+  .vid .missing { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+  .meta { padding: 12px 14px 14px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .name { font-weight: 650; font-size: 16px; }
+  .id { color: var(--dim); font: 12px/1 Menlo, monospace; }
+  .cat { color: var(--accent); font-size: 12px; margin: 3px 0 6px; }
+  .desc { margin: 0 0 6px; }
+  .topic { color: var(--dim); font-size: 13px; margin: 0; }
+  footer { color: var(--dim); text-align: center; padding: 0 0 30px; font-size: 12px; }
+</style>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a class="wordmark" href="index.html">3D Style Atlas by Fable 5.2</a><div class="links"><a href="index.html#styles" aria-current="page">Styles</a> <a href="reels.html">Watch films</a> <a href="about.html">How it was made</a></div></nav>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-poster" src="hero/hero-poster.jpg" alt="" width="1920" height="1080">
+  <video class="hero-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-copy">
+    <h1 id="hero-title">3D Style<br>Atlas</h1>
+    <p class="hero-actions"><a class="btn primary" href="reels.html" data-film="The full film · {{master_time}}">▶ Watch the full film · {{master_time}}</a><a class="btn" href="#styles">Browse all {{count}} videos</a></p>
+    <p class="hero-more"><a href="#reels">Browse the 25-video reels</a></p>
+  </div>
+  <button class="hero-toggle" type="button" hidden>Pause background film</button>
+</section>
+<section class="reel-library" id="reels" aria-labelledby="reels-heading">
+  <h2 id="reels-heading">Numbered reels</h2>
+  <div class="films">{{tiles}}</div>
+</section>
+<header class="browse" id="styles">
+  <h2>Explore the scenes</h2>
+  <p class="sub">Proof 00 and {{styles}} styles. Hover or tap for a silent preview, or choose a scene to watch with sound.</p>
+  <nav class="filters" id="filters">{{filters}}</nav>
+</header>
+<main id="grid">
+{{cards}}
+</main>
+<footer><a href="reels.html">Watch the films</a> · <a href="about.html">How the atlas was made</a></footer>
+<script>
+  const cards = [...document.querySelectorAll(".card")];
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#filters button").forEach((item) => {
+      item.classList.toggle("on", item === b);
+      item.setAttribute("aria-pressed", String(item === b));
+    });
+    const c = b.dataset.cat;
+    cards.forEach((card) => card.classList.toggle("hide", c !== "all" && card.dataset.cat !== c));
+  });
+  for (const card of cards) {
+    const v = card.querySelector("video"); if (!v) continue;
+    const box = card.querySelector(".vid");
+    box.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") v.play().catch(() => {});
+    });
+    box.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") v.pause();
+    });
+    const toggle = () => v.paused ? v.play().catch(() => {}) : v.pause();
+    box.addEventListener("click", toggle);
+    box.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    v.addEventListener("playing", () => box.setAttribute("aria-pressed", "true"));
+    v.addEventListener("pause", () => box.setAttribute("aria-pressed", "false"));
+  }
+</script>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="bar"><h2 id="film-title">Film</h2><form method="dialog"><button class="close">Close</button></form></div>
+  <iframe title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</dialog>
+<script src="home.js"></script>
+</body>
+</html>

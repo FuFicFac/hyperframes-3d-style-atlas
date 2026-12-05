@@ -1,0 +1,826 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "bioluminescence",
+    "name": "Bioluminescence",
+    "description": "Light only when touched: a moonlit cove at night (deep-blue starry sky, low moon and its glade on dark water, pale sand curving round the bay, dark rock headlands) where any disturbance of the water glows electric blue-green and then fades. Glow is a sum of seeded disturbance samples, each a kernel x exp(-age/tau), drawn as instanced glow stamps (blobs, expanding rings, drifting V-wake stamps) plus flashing sparkle points; wave swash and breaking crests glow analytically in the water and sand shaders from the same wave table. A macro world under the surface: thousands of plankton specks flash once as a swirl passes. Calm pad, surf hiss, plops and glassy sparkle chimes.",
+    "palette": {
+      "bg": "#0a1638",
+      "skyTop": "#081233",
+      "skyHorizon": "#2b4a8c",
+      "moon": "#f4f1e0",
+      "water": "#06152e",
+      "sand": "#d8cfb6",
+      "wetSand": "#8f8a7c",
+      "rock": "#3b4258",
+      "glow": "#2ee8ff",
+      "glowCore": "#c8fdff",
+      "plankton": "#6f8fae",
+      "caption": "#061a33",
+      "captionInk": "#ffffff",
+      "accent": "#3ff0ff"
+    },
+    "world": {
+      "background": "#0a1638",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "sand": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.95,
+        "metalness": 0,
+        "vertexColors": true
+      },
+      "rock": {
+        "type": "standard",
+        "baseColor": "#4a5268",
+        "roughness": 0.85,
+        "metalness": 0,
+        "flatShading": true
+      },
+      "hull": {
+        "type": "standard",
+        "baseColor": "#7a4f30",
+        "roughness": 0.7,
+        "metalness": 0
+      },
+      "hullInside": {
+        "type": "standard",
+        "baseColor": "#a77a52",
+        "roughness": 0.8,
+        "metalness": 0
+      },
+      "gunwale": {
+        "type": "standard",
+        "baseColor": "#e2d6bc",
+        "roughness": 0.6,
+        "metalness": 0
+      },
+      "fish": {
+        "type": "standard",
+        "baseColor": "#1b3550",
+        "roughness": 0.45,
+        "metalness": 0.1
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#7d92d0",
+        "groundColor": "#2a3048",
+        "intensity": 1.1
+      },
+      {
+        "id": "moon",
+        "type": "directional",
+        "color": "#ece8ff",
+        "intensity": 1.7,
+        "position": [
+          25,
+          60,
+          45
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "glowLight",
+        "type": "hemisphere",
+        "color": "#2ee8ff",
+        "groundColor": "#0a3040",
+        "intensity": 0
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.85,
+        "radius": 0.55,
+        "threshold": 0.72
+      },
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 50,
+      "near": 0.1,
+      "far": 3000,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 700,
+      "color": "#ffffff",
+      "height": 0.4
+    },
+    "shore": {
+      "z0": 1.5,
+      "k": 0.016,
+      "slope": 0.07,
+      "rise": 0.004,
+      "under": 0.09,
+      "noise": 0.05,
+      "seed": 132
+    },
+    "sand": {
+      "x": [
+        -60,
+        60
+      ],
+      "z": [
+        -14,
+        40
+      ],
+      "segX": 360,
+      "segZ": 170,
+      "dry": "#f6d9a2",
+      "wet": "#8f8167",
+      "wetBand": 2.6,
+      "damp": "#d4b98a",
+      "ripple": 0.09,
+      "seed": 13
+    },
+    "water": {
+      "size": [
+        260,
+        220
+      ],
+      "center": [
+        0,
+        0,
+        -95
+      ],
+      "segs": [
+        360,
+        260
+      ],
+      "deep": "#05122a",
+      "shallow": "#123c55",
+      "sky": "#2a4a8a",
+      "glade": "#fff6dc",
+      "gladeSharp": 260,
+      "gladeBroad": 30,
+      "ripple": 0.1
+    },
+    "sky": {
+      "radius": 1500,
+      "top": "#081233",
+      "mid": "#14275e",
+      "horizon": "#3a5aa0",
+      "stars": 1300,
+      "starSeed": 132
+    },
+    "moon": {
+      "dir": [
+        -0.2,
+        0.17,
+        -0.965
+      ],
+      "dist": 1300,
+      "radius": 34,
+      "halo": 6,
+      "color": "#f6f2e2"
+    },
+    "rocks": {
+      "seed": 9,
+      "clusters": [
+        [
+          -25,
+          -11,
+          9,
+          4.2
+        ],
+        [
+          26,
+          -12,
+          9,
+          4.4
+        ],
+        [
+          -31,
+          -20,
+          6,
+          5.5
+        ],
+        [
+          33,
+          -21,
+          6,
+          5.8
+        ],
+        [
+          -12.5,
+          3.2,
+          4,
+          1.1
+        ],
+        [
+          15,
+          3.6,
+          3,
+          0.9
+        ]
+      ]
+    },
+    "headland": {
+      "far": -260,
+      "peaks": 14,
+      "h": [
+        18,
+        55
+      ],
+      "seed": 4,
+      "color": "#1a2648"
+    },
+    "glow": {
+      "color": "#2ee8ff",
+      "core": "#c8fdff",
+      "level": 1.6,
+      "sparkle": 2.2,
+      "swash": 1
+    },
+    "sparkle": {
+      "px": 1
+    },
+    "micro": {
+      "origin": [
+        0,
+        -400,
+        0
+      ],
+      "top": "#1d6a8a",
+      "mid": "#0a2c4c",
+      "bottom": "#020a18",
+      "speck": "#8fb0d0",
+      "speckLevel": 0.7,
+      "flash": 4.6,
+      "theta": 2.4,
+      "shafts": 7
+    },
+    "caption": {
+      "x": 108,
+      "y": 880,
+      "h": 124,
+      "cap": 50,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 700,
+      "plate": "#061a33",
+      "edge": "#3ff0ff",
+      "ink": "#ffffff",
+      "icon": "#3ff0ff",
+      "maxW": 1200,
+      "roll": 0.3
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.4,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 700,
+        "attack": 1.2,
+        "release": 2
+      }
+    },
+    "sfx": {
+      "enter": "bubble",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "chime",
+      "emphasis": "sparkle",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "Disturbers follow precomputed paths (wave lines, a skipped pebble, a fish school, a boat hull) sampled 30 times a second.",
+      "Each sample is a glow stamp: kernel x exp(-age/tau), growing and drifting with age (rings for splashes, V stamps for a bow).",
+      "Sparkle points flash once (fast rise, exp decay) where a disturbance passes; plankton specks flash at closest approach of a swirl.",
+      "Wave crests roll in, break and glow along the shore; the swash runs up the sand with a glowing front, then ebbs.",
+      "Everything is a pure function of t: ages are t - t0, no trail buffers."
+    ]
+  },
+  "scene": {
+    "id": "132-bioluminescence",
+    "style": "bioluminescence",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "calm",
+        "t": 0,
+        "dur": 3,
+        "label": "A dark, calm bay at night"
+      },
+      {
+        "id": "stir",
+        "t": 3,
+        "dur": 3,
+        "label": "Stir the water: it glows"
+      },
+      {
+        "id": "plankton",
+        "t": 6,
+        "dur": 3,
+        "label": "Tiny plankton flash blue"
+      },
+      {
+        "id": "wake",
+        "t": 9,
+        "dur": 3,
+        "label": "Every wake writes in light"
+      },
+      {
+        "id": "dark",
+        "t": 12,
+        "dur": 3,
+        "label": "Then the sea goes dark"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          3.3,
+          1.75,
+          7.2
+        ],
+        "target": [
+          -1.6,
+          -0.2,
+          -16
+        ],
+        "fov": 50
+      },
+      {
+        "t": 2.999,
+        "pos": [
+          3,
+          1.62,
+          6.4
+        ],
+        "target": [
+          -1.6,
+          -0.3,
+          -16
+        ],
+        "fov": 50,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          1.9,
+          1.25,
+          2.7
+        ],
+        "target": [
+          0.2,
+          -0.45,
+          -6.2
+        ],
+        "fov": 50,
+        "ease": "linear"
+      },
+      {
+        "t": 5.999,
+        "pos": [
+          1.9,
+          1.25,
+          2.7
+        ],
+        "target": [
+          0.2,
+          -0.45,
+          -6.2
+        ],
+        "fov": 50
+      },
+      {
+        "t": 6,
+        "pos": [
+          0,
+          -400,
+          9
+        ],
+        "target": [
+          0,
+          -400,
+          -10
+        ],
+        "fov": 48,
+        "ease": "linear"
+      },
+      {
+        "t": 8.999,
+        "pos": [
+          0,
+          -400,
+          8.4
+        ],
+        "target": [
+          0,
+          -400,
+          -10
+        ],
+        "fov": 48,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0,
+          19.5,
+          -37.5
+        ],
+        "target": [
+          0,
+          0,
+          -45.2
+        ],
+        "fov": 50,
+        "ease": "linear"
+      },
+      {
+        "t": 11.999,
+        "pos": [
+          0,
+          19.5,
+          -37.5
+        ],
+        "target": [
+          0,
+          0,
+          -45.2
+        ],
+        "fov": 50
+      },
+      {
+        "t": 12,
+        "pos": [
+          0,
+          4.6,
+          10.5
+        ],
+        "target": [
+          0,
+          -1.9,
+          -9
+        ],
+        "fov": 52,
+        "ease": "linear"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          4.6,
+          10.5
+        ],
+        "target": [
+          0,
+          -1.9,
+          -9
+        ],
+        "fov": 52
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.4,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 700,
+        "attack": 1.2,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "t": 0,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.77,
+        "pitch": 0.5,
+        "q": 0.8,
+        "gain": 0.35,
+        "seed": 11
+      },
+      {
+        "t": 0.5700000000000001,
+        "type": "rustle",
+        "dur": 2.7,
+        "density": 0.55,
+        "pitch": 0.75,
+        "gain": 0.42,
+        "seed": 12
+      },
+      {
+        "t": 0.67,
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 2,
+        "sparkle": 0.9,
+        "notes": 4,
+        "gain": 0.22,
+        "seed": 13
+      },
+      {
+        "t": 2.88,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.3,
+        "pitch": 1.8,
+        "gain": 0.25,
+        "seed": 14
+      },
+      {
+        "t": 3.08,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.75,
+        "gain": 0.9,
+        "seed": 20
+      },
+      {
+        "t": 3.1,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.5,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.3,
+        "seed": 30
+      },
+      {
+        "t": 3.52,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.85,
+        "gain": 0.792,
+        "seed": 21
+      },
+      {
+        "t": 3.54,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.62,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.264,
+        "seed": 31
+      },
+      {
+        "t": 3.9,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.95,
+        "gain": 0.675,
+        "seed": 22
+      },
+      {
+        "t": 3.92,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.74,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.22499999999999998,
+        "seed": 32
+      },
+      {
+        "t": 4.22,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 1.05,
+        "gain": 0.5760000000000001,
+        "seed": 23
+      },
+      {
+        "t": 4.239999999999999,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.8599999999999999,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.192,
+        "seed": 33
+      },
+      {
+        "t": 4.49,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 1.15,
+        "gain": 0.48600000000000004,
+        "seed": 24
+      },
+      {
+        "t": 4.51,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.98,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.162,
+        "seed": 34
+      },
+      {
+        "t": 4.72,
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 1.25,
+        "gain": 0.396,
+        "seed": 25
+      },
+      {
+        "t": 4.739999999999999,
+        "type": "chime",
+        "dur": 1,
+        "pitch": 2.1,
+        "sparkle": 1,
+        "notes": 3,
+        "gain": 0.132,
+        "seed": 35
+      },
+      {
+        "t": 6,
+        "type": "rumble",
+        "dur": 3,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "seed": 40
+      },
+      {
+        "t": 6.212,
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1.7,
+        "sparkle": 1,
+        "notes": 5,
+        "gain": 0.26,
+        "seed": 41
+      },
+      {
+        "t": 7.0975,
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1.8499999999999999,
+        "sparkle": 1,
+        "notes": 5,
+        "gain": 0.26,
+        "seed": 42
+      },
+      {
+        "t": 7.983,
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 2,
+        "sparkle": 1,
+        "notes": 5,
+        "gain": 0.26,
+        "seed": 43
+      },
+      {
+        "t": 8.830000000000002,
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 2.15,
+        "sparkle": 1,
+        "notes": 5,
+        "gain": 0.26,
+        "seed": 44
+      },
+      {
+        "t": 9,
+        "type": "chime",
+        "dur": 2,
+        "pitch": 1.2,
+        "sparkle": 0.8,
+        "notes": 6,
+        "gain": 0.3,
+        "seed": 50
+      },
+      {
+        "t": 9.55,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6,
+        "pitch": 0.7,
+        "q": 1,
+        "gain": 0.34,
+        "seed": 51
+      },
+      {
+        "t": 9.75,
+        "type": "rustle",
+        "dur": 2.2,
+        "density": 0.45,
+        "pitch": 1.1,
+        "gain": 0.26,
+        "seed": 52
+      },
+      {
+        "t": 10.6,
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 1.6,
+        "sparkle": 1,
+        "notes": 5,
+        "gain": 0.28,
+        "seed": 53
+      },
+      {
+        "t": 12,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.1830000000000005,
+        "pitch": 0.45,
+        "q": 0.8,
+        "gain": 0.45,
+        "seed": 60
+      },
+      {
+        "t": 12.633000000000001,
+        "type": "rumble",
+        "dur": 2.4,
+        "pitch": 0.8,
+        "gain": 0.45,
+        "seed": 61
+      },
+      {
+        "t": 12.683,
+        "type": "rustle",
+        "dur": 2.9,
+        "density": 0.7,
+        "pitch": 0.7,
+        "gain": 0.55,
+        "seed": 62
+      },
+      {
+        "t": 12.783000000000001,
+        "type": "chime",
+        "dur": 2.2,
+        "pitch": 1.4,
+        "sparkle": 1,
+        "notes": 7,
+        "gain": 0.32,
+        "seed": 63
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "glow.js: every disturber sample is a stamp (kernel x exp(-age/tau), growing/drifting with age) plus flashing sparkles; waves are an analytic table shared by the water and sand shaders; plankton specks flash at the swirl's closest approach.",
+      "planHash": "606047be",
+      "counts": {
+        "shoreStamps": 404,
+        "shoreSparkles": 4347,
+        "schoolStamps": 6497,
+        "schoolSparkles": 6645,
+        "specks": 6200,
+        "flashing": 2946
+      }
+    }
+  }
+}

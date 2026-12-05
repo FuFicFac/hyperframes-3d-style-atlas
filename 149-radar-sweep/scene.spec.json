@@ -1,0 +1,993 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "radar-sweep",
+    "name": "Radar Sweep",
+    "description": "Echoes on a clock face: a bright toy-like coast — grassy headland, white station with a turning dish, turquoise sea, three boats and a small plane. Pulse arcs leave the dish across the water and fainter echo rings come back from the boats, the farther boat later. The camera rises to look straight down and the beam repaints the sea, sweep by sweep, into a round green radar scope with range rings in a grey console: the same layout as glowing blips that fade into trails along each course.",
+    "palette": {
+      "bg": "#bfe3f2",
+      "skyTop": "#7fc2ea",
+      "skyHorizon": "#e2f3fa",
+      "sea": "#1fa3c6",
+      "seaDeep": "#167fae",
+      "shallow": "#5fd6d2",
+      "foam": "#f4fbff",
+      "sand": "#ecd9a4",
+      "grass": "#7fc05f",
+      "grassDark": "#5ea54a",
+      "rock": "#b8a688",
+      "white": "#f6f4ee",
+      "red": "#d9473b",
+      "roof": "#c23b31",
+      "glass": "#2a3e4c",
+      "pulse": "#e9fdff",
+      "echo": "#ffc65a",
+      "boatA": "#ff8a2a",
+      "boatB": "#e8403a",
+      "boatC": "#ffd23c",
+      "plane": "#f2f2f0",
+      "console": "#a8adae",
+      "consoleDark": "#636a6d",
+      "bezel": "#2d3134",
+      "phosphorBg": "#062a17",
+      "phosphor": "#4dff8a",
+      "phosphorHot": "#d8ffe4",
+      "land": "#2fae5e",
+      "caption": "#0f3550",
+      "captionEdge": "#7fe7ff",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#bfe3f2",
+      "sky": {
+        "top": "#7fc2ea",
+        "horizon": "#e2f3fa",
+        "horizonAt": 0.62
+      },
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.55,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "white": {
+        "type": "standard",
+        "baseColor": "#f6f4ee",
+        "roughness": 0.55,
+        "metalness": 0
+      },
+      "red": {
+        "type": "standard",
+        "baseColor": "#d9473b",
+        "roughness": 0.5,
+        "metalness": 0
+      },
+      "roof": {
+        "type": "standard",
+        "baseColor": "#c23b31",
+        "roughness": 0.6,
+        "metalness": 0
+      },
+      "glass": {
+        "type": "physical",
+        "baseColor": "#2a3e4c",
+        "roughness": 0.15,
+        "metalness": 0.1,
+        "clearcoat": 0.8,
+        "clearcoatRoughness": 0.1
+      },
+      "steel": {
+        "type": "physical",
+        "baseColor": "#d7dcde",
+        "roughness": 0.3,
+        "metalness": 0.75
+      },
+      "dish": {
+        "type": "physical",
+        "baseColor": "#f3f3ef",
+        "roughness": 0.35,
+        "metalness": 0.1,
+        "clearcoat": 0.5,
+        "clearcoatRoughness": 0.2,
+        "side": "double"
+      },
+      "dark": {
+        "type": "standard",
+        "baseColor": "#33393d",
+        "roughness": 0.6,
+        "metalness": 0.1
+      },
+      "land": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.92,
+        "metalness": 0,
+        "vertexColors": true
+      },
+      "hull": {
+        "type": "physical",
+        "baseColor": "#f8f7f2",
+        "roughness": 0.35,
+        "metalness": 0,
+        "clearcoat": 0.6,
+        "clearcoatRoughness": 0.2
+      },
+      "deck": {
+        "type": "standard",
+        "baseColor": "#d8b27e",
+        "roughness": 0.7,
+        "metalness": 0
+      },
+      "plane": {
+        "type": "physical",
+        "baseColor": "#f2f2f0",
+        "roughness": 0.35,
+        "metalness": 0.05,
+        "clearcoat": 0.5,
+        "clearcoatRoughness": 0.2
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#eaf6ff",
+        "groundColor": "#8fb6a8",
+        "intensity": 1.35
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff3df",
+        "intensity": 2.6,
+        "position": [
+          -30,
+          60,
+          35
+        ],
+        "target": [
+          10,
+          0,
+          -10
+        ],
+        "shadow": {
+          "softness": 3,
+          "mapSize": 2048,
+          "extent": 75,
+          "near": 5,
+          "far": 200,
+          "bias": -0.0006,
+          "normalBias": 0.05
+        }
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.6,
+        "radius": 0.45,
+        "threshold": 2.6
+      },
+      "vignette": {
+        "darkness": 0.12,
+        "offset": 1.25
+      }
+    },
+    "camera": {
+      "fov": 35,
+      "near": 0.5,
+      "far": 900,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "land": {
+      "tip": [
+        6,
+        1
+      ],
+      "neck": [
+        -70,
+        6
+      ],
+      "r0": 10,
+      "r1": 17,
+      "coastX": -78,
+      "seed": 149,
+      "wobble": 3.2,
+      "plateau": 4.2,
+      "cliff": 3,
+      "roll": 0.9
+    },
+    "landGrid": {
+      "x0": -150,
+      "x1": 24,
+      "z0": -110,
+      "z1": 110,
+      "step": 1
+    },
+    "maskTex": {
+      "x0": -160,
+      "x1": 40,
+      "z0": -110,
+      "z1": 110,
+      "size": 512
+    },
+    "bushes": {
+      "seed": 149,
+      "count": 70,
+      "x0": -110,
+      "x1": 14,
+      "clear": 7
+    },
+    "station": {
+      "ground": 4.2,
+      "house": [
+        4.2,
+        2.8,
+        4.2
+      ],
+      "mast": 2.2,
+      "dishR": 1.9,
+      "dishDepth": 0.55,
+      "tilt": 0.16
+    },
+    "sea": {
+      "size": 1800,
+      "waveAmp": 0.08,
+      "waveScale": 0.09
+    },
+    "ring": {
+      "width": 1.1,
+      "glow": 7,
+      "level": 2.6,
+      "echoLevel": 1.5,
+      "edgeIn": 4,
+      "edgeOut": 1.5
+    },
+    "wake": {
+      "width": 0.7,
+      "spread": 0.32,
+      "length": 9,
+      "level": 0.6
+    },
+    "boat": {
+      "len": 8.4,
+      "beam": 3,
+      "depth": 1.25,
+      "cabin": [
+        3,
+        1.5,
+        2
+      ]
+    },
+    "scope": {
+      "y": 0.05,
+      "size": 520,
+      "bezel": 5.5,
+      "rings": 4,
+      "tick": 10,
+      "sweepTau": 0.28,
+      "landTau": 1.1,
+      "landLevel": 0.28,
+      "blipSigma": 0.95,
+      "blipLevel": 4.2,
+      "sweepLevel": 2.9,
+      "wipeSoft": 2.5
+    },
+    "caption": {
+      "x": 1330,
+      "y": 838,
+      "w": 480,
+      "h": 150,
+      "cap": 36,
+      "capRatio": 0.71,
+      "lineH": 1.16,
+      "roll": 0.32,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#0f3550",
+      "edge": "#7fe7ff",
+      "ink": "#ffffff",
+      "dot": "#7fe7ff"
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.34,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "brightness": 650,
+        "attack": 1.2,
+        "release": 1.6
+      },
+      "surf": {
+        "gain": 0.16
+      },
+      "ping": {
+        "gain": 1.1
+      },
+      "echo": {
+        "gain": 0.9
+      },
+      "paint": {
+        "gain": 0.6
+      }
+    },
+    "sfx": {
+      "enter": "blip",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "tick",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "The antenna turns at a constant rate: bearing φ(t) = φ0 + ω·t; one turn every `period` seconds.",
+      "Every half turn a pulse arc leaves the antenna along its bearing at speed c and fades toward the range limit.",
+      "Where an arc meets a boat (planned straight courses), a fainter amber echo ring grows from the boat and reaches the antenna after the same delay: farther boats answer later.",
+      "Seen straight down, the beam repaints the sea into the scope bearing by bearing during one turn; each target is a blip painted when the beam crosses its bearing and fading as exp(−age/τ), so trails of dots follow each course."
+    ]
+  },
+  "scene": {
+    "id": "149-radar-sweep",
+    "style": "radar-sweep",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "ping",
+        "t": 0,
+        "dur": 3,
+        "label": "A dish spins, pinging"
+      },
+      {
+        "id": "late",
+        "t": 3,
+        "dur": 3,
+        "label": "Echoes come back late"
+      },
+      {
+        "id": "far",
+        "t": 6,
+        "dur": 3,
+        "label": "Later means farther away"
+      },
+      {
+        "id": "repaint",
+        "t": 9,
+        "dur": 3,
+        "label": "Each sweep repaints them"
+      },
+      {
+        "id": "trails",
+        "t": 12,
+        "dur": 3,
+        "label": "Fading dots show the path"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          10,
+          11,
+          15.5
+        ],
+        "target": [
+          0,
+          6,
+          -14
+        ],
+        "fov": 35
+      },
+      {
+        "t": 2.4,
+        "pos": [
+          12,
+          13.5,
+          17.5
+        ],
+        "target": [
+          2,
+          4,
+          -15
+        ],
+        "fov": 35,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.5,
+        "pos": [
+          6,
+          36,
+          26
+        ],
+        "target": [
+          10,
+          0,
+          -18
+        ],
+        "fov": 35,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6.1,
+        "pos": [
+          6,
+          36,
+          26
+        ],
+        "target": [
+          10,
+          0,
+          -18
+        ],
+        "fov": 35
+      },
+      {
+        "t": 7.45,
+        "pos": [
+          18,
+          100,
+          12
+        ],
+        "target": [
+          18,
+          0,
+          -17
+        ],
+        "fov": 35,
+        "ease": "inQuad"
+      },
+      {
+        "t": 8.8,
+        "pos": [
+          31.2,
+          205.52,
+          0.05
+        ],
+        "target": [
+          31.2,
+          0,
+          0
+        ],
+        "fov": 35,
+        "ease": "outQuad"
+      },
+      {
+        "t": 15,
+        "pos": [
+          31.2,
+          205.52,
+          0.05
+        ],
+        "target": [
+          31.2,
+          0,
+          0
+        ],
+        "fov": 35
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.34,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "brightness": 650,
+        "attack": 1.2,
+        "release": 1.6,
+        "seed": 7
+      },
+      {
+        "t": 0,
+        "type": "rumble",
+        "dur": 9.65,
+        "gain": 0.16,
+        "seed": 9
+      },
+      {
+        "t": 0,
+        "type": "servo",
+        "dur": 9.05,
+        "hz": 62,
+        "hz2": 64,
+        "grit": 0.05,
+        "gain": 0.04,
+        "seed": 11
+      },
+      {
+        "t": 8.5,
+        "type": "whoosh",
+        "dur": 1.4,
+        "dir": "in",
+        "gain": 0.32,
+        "seed": 13
+      },
+      {
+        "t": 9.15,
+        "type": "chime",
+        "dur": 1.6,
+        "notes": 5,
+        "pitch": 1,
+        "gain": 0.18,
+        "seed": 15
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 0.45,
+        "pan": 0,
+        "seed": 149
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 0.45,
+        "pan": 0,
+        "seed": 150
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 1.2,
+        "pan": 0,
+        "seed": 156
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 1.2,
+        "pan": 0,
+        "seed": 157
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 1.95,
+        "pan": 0,
+        "seed": 163
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 1.95,
+        "pan": 0,
+        "seed": 164
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 2.7,
+        "pan": 0,
+        "seed": 170
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 2.7,
+        "pan": 0,
+        "seed": 171
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 3.45,
+        "pan": 0,
+        "seed": 177
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 3.45,
+        "pan": 0,
+        "seed": 178
+      },
+      {
+        "type": "blip",
+        "dur": 0.08,
+        "notes": [
+          12
+        ],
+        "pitch": 0.84,
+        "gain": 0.9,
+        "t": 3.466,
+        "pan": 0,
+        "seed": 184
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 4.2,
+        "pan": 0,
+        "seed": 191
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 4.2,
+        "pan": 0,
+        "seed": 192
+      },
+      {
+        "type": "blip",
+        "dur": 0.08,
+        "notes": [
+          12
+        ],
+        "pitch": 0.84,
+        "gain": 0.9,
+        "t": 4.929,
+        "pan": 0,
+        "seed": 198
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 4.95,
+        "pan": 0,
+        "seed": 205
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 4.95,
+        "pan": 0,
+        "seed": 206
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 5.7,
+        "pan": 0,
+        "seed": 212
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 5.7,
+        "pan": 0,
+        "seed": 213
+      },
+      {
+        "type": "blip",
+        "dur": 0.08,
+        "notes": [
+          12
+        ],
+        "pitch": 0.84,
+        "gain": 0.9,
+        "t": 6.417,
+        "pan": 0,
+        "seed": 219
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 7.2,
+        "pan": 0,
+        "seed": 226
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 7.2,
+        "pan": 0,
+        "seed": 227
+      },
+      {
+        "type": "blip",
+        "dur": 0.08,
+        "notes": [
+          12
+        ],
+        "pitch": 0.84,
+        "gain": 0.7200000000000001,
+        "t": 7.883,
+        "pan": 0,
+        "seed": 233
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          24
+        ],
+        "pitch": 1,
+        "gain": 1.1,
+        "t": 7.95,
+        "pan": 0,
+        "seed": 240
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.12,
+        "t": 7.95,
+        "pan": 0,
+        "seed": 241
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 1175,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 9.293,
+        "pan": 0,
+        "seed": 247
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 9.441,
+        "pan": 0,
+        "seed": 254
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 9.51,
+        "pan": 0,
+        "seed": 261
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 9.797,
+        "pan": 0,
+        "seed": 268
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 1175,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 10.842,
+        "pan": 0,
+        "seed": 275
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 10.97,
+        "pan": 0,
+        "seed": 282
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 11.037,
+        "pan": 0,
+        "seed": 289
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 11.277,
+        "pan": 0,
+        "seed": 296
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 1175,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 12.386,
+        "pan": 0,
+        "seed": 303
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 12.496,
+        "pan": 0,
+        "seed": 310
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 12.562,
+        "pan": 0,
+        "seed": 317
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 12.753,
+        "pan": 0,
+        "seed": 324
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 1175,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 13.923,
+        "pan": 0,
+        "seed": 331
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 14.019,
+        "pan": 0,
+        "seed": 338
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 14.084,
+        "pan": 0,
+        "seed": 345
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.6,
+        "t": 14.223,
+        "pan": 0,
+        "seed": 352
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "echo.js: antenna bearing φ = φ0 + ω t; pulse arcs every half turn at speed c; echo rings where an arc meets a boat (bisection on |p(t)| = c (t − te)), home after the same delay; scope blips painted when the beam crosses each target's bearing (grid scan + bisection at load), fading exp(−age/τ).",
+      "planHash": "fd5ca713",
+      "echoes": [
+        "A@3.47",
+        "A@4.93",
+        "A@6.42",
+        "B@7.88",
+        "A@9.47",
+        "B@10.99"
+      ],
+      "framing": "ok (station, boats A/B and the range circle in frame and never under the caption plate)",
+      "captionRect": {
+        "x0": 0.38541666666666674,
+        "x1": 0.8979166666666667,
+        "y0": -0.8555555555555556,
+        "y1": -0.5518518518518518
+      }
+    }
+  }
+}

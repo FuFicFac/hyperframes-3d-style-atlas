@@ -1,0 +1,1092 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "topo-stack",
+    "name": "Topo Stack",
+    "description": "A hill, sliced flat: a smooth frosted hill turns on a white workbench; a glass level plane rises through it and leaves a glowing contour line at every height; the hill flattens to a map; a laser dot burns one outline out of a birch-ply blank and the piece lifts out smoking; then the sheets drop one on another, fast, and the flat map becomes a stepped mountain with a blue acrylic lake. Raking light makes every step cast a shadow. Ticks per contour, a laser buzz and crackle, a wooden clack per sheet, a warm pad.",
+    "palette": {
+      "bg": "#eef0f2",
+      "bench": "#f4f3ef",
+      "benchEdge": "#c9c6bf",
+      "ply": "#f0dfbd",
+      "plyLight": "#f8ecd2",
+      "plyDark": "#cfaa74",
+      "char": "#2b170c",
+      "plies": [
+        "#3a2314",
+        "#6a4628",
+        "#3a2314"
+      ],
+      "pencil": "#3b3029",
+      "laser": "#ff5a1e",
+      "laserHot": "#fff0c8",
+      "hill": "#cfe7ee",
+      "plane": "#7fd3ff",
+      "acrylic": "#2f8fe0",
+      "smoke": "#8f8984",
+      "caption": "#24160f",
+      "captionEdge": "#ff6a2a",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#eef0f2",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.32,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "bench": {
+        "type": "standard",
+        "baseColor": "#f4f3ef",
+        "roughness": 0.82,
+        "metalness": 0
+      },
+      "benchEdge": {
+        "type": "standard",
+        "baseColor": "#c9c6bf",
+        "roughness": 0.7,
+        "metalness": 0
+      },
+      "hill": {
+        "type": "physical",
+        "baseColor": "#cfe7ee",
+        "roughness": 0.28,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.15,
+        "opacity": 0.8
+      },
+      "acrylic": {
+        "type": "physical",
+        "baseColor": "#2f8fe0",
+        "roughness": 0.08,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.05,
+        "opacity": 0.86
+      },
+      "metal": {
+        "type": "standard",
+        "baseColor": "#b9bec4",
+        "roughness": 0.35,
+        "metalness": 0.85
+      },
+      "head": {
+        "type": "standard",
+        "baseColor": "#4a5059",
+        "roughness": 0.4,
+        "metalness": 0.35
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#f4f7ff",
+        "groundColor": "#d9cfbf",
+        "intensity": 0.6
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff1dc",
+        "intensity": 4.8,
+        "position": [
+          3.7,
+          1.75,
+          2.3
+        ],
+        "target": [
+          0.1,
+          0.2,
+          0.1
+        ],
+        "shadow": {
+          "softness": 3,
+          "mapSize": 4096,
+          "extent": 2.3,
+          "near": 0.5,
+          "far": 12,
+          "bias": -0.0004,
+          "normalBias": 0.015
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#dfe8ff",
+        "intensity": 0.45,
+        "position": [
+          -3,
+          3.2,
+          1.5
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.6,
+        "radius": 0.35,
+        "threshold": 2.6
+      },
+      "vignette": {
+        "darkness": 0.18,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.05,
+      "far": 40,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "sheet": {
+      "charRim": 0.85,
+      "plyBands": [
+        0.34,
+        0.33,
+        0.33
+      ],
+      "woodPx": 768,
+      "woodShift": 0.37,
+      "grain": 0.38,
+      "figure": 0.22
+    },
+    "lines": {
+      "glow": {
+        "width": 5,
+        "color": "#ff4a12"
+      },
+      "map": {
+        "width": 3,
+        "color": "#3b3029"
+      },
+      "cut": {
+        "width": 5.5,
+        "color": "#1e0f07"
+      }
+    },
+    "laser": {
+      "dot": 0.11,
+      "beam": 0.009,
+      "headY": 0.42,
+      "glow": 6
+    },
+    "smoke": {
+      "size": 0.24,
+      "alpha": 0.4
+    },
+    "plane": {
+      "opacity": 0.16,
+      "edge": 2.2
+    },
+    "caption": {
+      "x": 96,
+      "y": 912,
+      "w": 1000,
+      "h": 104,
+      "cap": 44,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#24160f",
+      "edge": "#ff6a2a",
+      "ink": "#ffffff",
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.34,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 900,
+        "attack": 1.2,
+        "release": 2
+      },
+      "tick": {
+        "gain": 0.32
+      },
+      "clack": {
+        "gain": 0.62
+      },
+      "burn": {
+        "gain": 0.16
+      }
+    },
+    "sfx": {
+      "enter": "clack",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "A smooth frosted hill turns slowly to rest on the bench.",
+      "A glass level plane rises through it at constant speed; each contour line appears the moment the plane passes its height.",
+      "The hill flattens onto the bench and the glowing lines become a pencil map.",
+      "A laser dot traces one outline at constant speed, leaving a char line and smoke; the piece lifts out smoking.",
+      "The sheets drop in order, one every 0.19 s, with a small rebound; the blue acrylic lake drops just after its sheet."
+    ]
+  },
+  "scene": {
+    "id": "134-topo-stack",
+    "style": "topo-stack",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "hill",
+        "t": 0,
+        "dur": 3,
+        "label": "A real hill is all curves"
+      },
+      {
+        "id": "lines",
+        "t": 3,
+        "dur": 3,
+        "label": "Lines join equal heights"
+      },
+      {
+        "id": "cut",
+        "t": 6,
+        "dur": 3,
+        "label": "Cut one sheet per line"
+      },
+      {
+        "id": "stack",
+        "t": 9,
+        "dur": 3,
+        "label": "Stack them in order"
+      },
+      {
+        "id": "steep",
+        "t": 12,
+        "dur": 3,
+        "label": "Close lines mean steep"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.66797,
+          1.42134,
+          2.47047
+        ],
+        "target": [
+          0.12,
+          0.3,
+          0.02
+        ],
+        "fov": 32
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          0.54438,
+          1.39596,
+          2.35215
+        ],
+        "target": [
+          0.12,
+          0.28,
+          0.02
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 4.75,
+        "pos": [
+          0.54438,
+          1.39596,
+          2.35215
+        ],
+        "target": [
+          0.12,
+          0.28,
+          0.02
+        ],
+        "fov": 32
+      },
+      {
+        "t": 5.95,
+        "pos": [
+          0.26351,
+          2.79064,
+          1.92899
+        ],
+        "target": [
+          0.08,
+          0.05,
+          0.1
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          0.26351,
+          2.79064,
+          1.92899
+        ],
+        "target": [
+          0.08,
+          0.05,
+          0.1
+        ],
+        "fov": 32
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          0.1853,
+          2.79478,
+          1.85282
+        ],
+        "target": [
+          0.08,
+          0.06,
+          0.1
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.9,
+        "pos": [
+          -0.06192,
+          2.25435,
+          1.97962
+        ],
+        "target": [
+          0.1,
+          0.25,
+          -0.04
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 11.7,
+        "pos": [
+          -0.60526,
+          1.68642,
+          2.22991
+        ],
+        "target": [
+          0.1,
+          0.32,
+          -0.05
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 12,
+        "pos": [
+          -0.60526,
+          1.68642,
+          2.22991
+        ],
+        "target": [
+          0.1,
+          0.32,
+          -0.05
+        ],
+        "fov": 32
+      },
+      {
+        "t": 13.1,
+        "pos": [
+          2.67156,
+          0.73864,
+          0.48611
+        ],
+        "target": [
+          0.78,
+          0.42,
+          -0.08
+        ],
+        "fov": 32,
+        "ease": "inOutCubic",
+        "path": "arc"
+      },
+      {
+        "t": 13.45,
+        "pos": [
+          2.67156,
+          0.73864,
+          0.48611
+        ],
+        "target": [
+          0.78,
+          0.42,
+          -0.08
+        ],
+        "fov": 32
+      },
+      {
+        "t": 14.75,
+        "pos": [
+          -1.67254,
+          1.483,
+          1.69091
+        ],
+        "target": [
+          0.02,
+          0.35,
+          -0.02
+        ],
+        "fov": 32,
+        "ease": "inOutCubic",
+        "path": "arc"
+      },
+      {
+        "t": 15,
+        "pos": [
+          -1.67254,
+          1.483,
+          1.69091
+        ],
+        "target": [
+          0.02,
+          0.35,
+          -0.02
+        ],
+        "fov": 32
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.34,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 900,
+        "attack": 1.2,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6,
+        "pitch": 0.55,
+        "q": 0.8,
+        "gain": 0.1,
+        "t": 0.05,
+        "pan": 0,
+        "seed": 134
+      },
+      {
+        "type": "riser",
+        "dur": 1.7000000000000002,
+        "pitch": 0.7,
+        "gain": 0.12,
+        "t": 2.92,
+        "pan": 0,
+        "seed": 141
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.7,
+        "gain": 0.32,
+        "t": 3.0384668989547037,
+        "pan": 0,
+        "seed": 148
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.7355296470572535,
+        "gain": 0.32,
+        "t": 3.1569337979094074,
+        "pan": 0,
+        "seed": 155
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.7728626595716686,
+        "gain": 0.32,
+        "t": 3.2754006968641116,
+        "pan": 0,
+        "seed": 162
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.8120905703121138,
+        "gain": 0.32,
+        "t": 3.3938675958188154,
+        "pan": 0,
+        "seed": 169
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.8533095579431327,
+        "gain": 0.32,
+        "t": 3.512334494773519,
+        "pan": 0,
+        "seed": 176
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.8966206828349907,
+        "gain": 0.32,
+        "t": 3.630801393728223,
+        "pan": 0,
+        "seed": 183
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.9421301348426493,
+        "gain": 0.32,
+        "t": 3.749268292682927,
+        "pan": 0,
+        "seed": 190
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 0.9899494936611666,
+        "gain": 0.32,
+        "t": 3.867735191637631,
+        "pan": 0,
+        "seed": 197
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.0401960023958639,
+        "gain": 0.32,
+        "t": 3.9862020905923345,
+        "pan": 0,
+        "seed": 204
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.0929928550179941,
+        "gain": 0.32,
+        "t": 4.104668989547038,
+        "pan": 0,
+        "seed": 211
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.1484694984106931,
+        "gain": 0.32,
+        "t": 4.2231358885017425,
+        "pan": 0,
+        "seed": 218
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.2067619497457687,
+        "gain": 0.32,
+        "t": 4.341602787456446,
+        "pan": 0,
+        "seed": 225
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.2680131299694692,
+        "gain": 0.32,
+        "t": 4.46006968641115,
+        "pan": 0,
+        "seed": 232
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "notes": [
+          0
+        ],
+        "pitch": 1.3323732142148674,
+        "gain": 0.32,
+        "t": 4.578536585365854,
+        "pan": 0,
+        "seed": 239
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.1500000000000001,
+        "pitch": 0.5,
+        "gain": 0.16,
+        "t": 4.8,
+        "pan": 0,
+        "seed": 246
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "gain": 0.3,
+        "t": 5.63,
+        "pan": 0,
+        "seed": 253
+      },
+      {
+        "type": "servo",
+        "dur": 0.45,
+        "hz": 140,
+        "hz2": 260,
+        "gain": 0.14,
+        "t": 6.1,
+        "pan": 0,
+        "seed": 260
+      },
+      {
+        "type": "thud",
+        "dur": 0.35,
+        "pitch": 1.2,
+        "gain": 0.32,
+        "t": 6.3,
+        "pan": 0,
+        "seed": 267
+      },
+      {
+        "type": "buzz",
+        "dur": 1.5000000000000009,
+        "hz": 196,
+        "flicker": 0.2,
+        "gain": 0.16,
+        "t": 6.55,
+        "pan": 0,
+        "seed": 274
+      },
+      {
+        "type": "penScratch",
+        "dur": 1.5000000000000009,
+        "speed": 2.2,
+        "gain": 0.42,
+        "t": 6.55,
+        "pan": 0,
+        "seed": 275
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5,
+        "pitch": 0.9,
+        "gain": 0.18,
+        "t": 8.1,
+        "pan": 0,
+        "seed": 281
+      },
+      {
+        "type": "paper",
+        "dur": 0.35,
+        "gain": 0.2,
+        "t": 8.299999999999999,
+        "pan": 0,
+        "seed": 282
+      },
+      {
+        "type": "clack",
+        "dur": 0.12,
+        "pitch": 0.55,
+        "gain": 0.496,
+        "t": 8.9,
+        "pan": 0,
+        "seed": 288
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.5850000000000001,
+        "gain": 0.62,
+        "t": 9.25,
+        "pan": 0,
+        "seed": 295
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.45,
+        "gain": 0.16,
+        "t": 9.25,
+        "pan": 0,
+        "seed": 296
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.6200000000000001,
+        "gain": 0.62,
+        "t": 9.44,
+        "pan": 0.18,
+        "seed": 302
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.5,
+        "gain": 0.16,
+        "t": 9.44,
+        "pan": 0.18,
+        "seed": 303
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.655,
+        "gain": 0.62,
+        "t": 9.63,
+        "pan": -0.18,
+        "seed": 309
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.5499999999999998,
+        "gain": 0.16,
+        "t": 9.63,
+        "pan": -0.18,
+        "seed": 310
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.8,
+        "gain": 0.4,
+        "t": 9.73,
+        "pan": 0,
+        "seed": 316
+      },
+      {
+        "type": "sparkle",
+        "dur": 0.9,
+        "notes": 4,
+        "pitch": 1.3,
+        "gain": 0.12,
+        "t": 9.73,
+        "pan": 0,
+        "seed": 317
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.6900000000000001,
+        "gain": 0.62,
+        "t": 9.82,
+        "pan": 0,
+        "seed": 323
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.5999999999999999,
+        "gain": 0.16,
+        "t": 9.82,
+        "pan": 0,
+        "seed": 324
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.7250000000000001,
+        "gain": 0.62,
+        "t": 10.01,
+        "pan": 0.18,
+        "seed": 330
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.65,
+        "gain": 0.16,
+        "t": 10.01,
+        "pan": 0.18,
+        "seed": 331
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.76,
+        "gain": 0.62,
+        "t": 10.2,
+        "pan": -0.18,
+        "seed": 337
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.7,
+        "gain": 0.16,
+        "t": 10.2,
+        "pan": -0.18,
+        "seed": 338
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.795,
+        "gain": 0.62,
+        "t": 10.39,
+        "pan": 0,
+        "seed": 344
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.75,
+        "gain": 0.16,
+        "t": 10.39,
+        "pan": 0,
+        "seed": 345
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.8300000000000001,
+        "gain": 0.62,
+        "t": 10.58,
+        "pan": 0.18,
+        "seed": 351
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.7999999999999998,
+        "gain": 0.16,
+        "t": 10.58,
+        "pan": 0.18,
+        "seed": 352
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.8650000000000001,
+        "gain": 0.62,
+        "t": 10.77,
+        "pan": -0.18,
+        "seed": 358
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.8499999999999999,
+        "gain": 0.16,
+        "t": 10.77,
+        "pan": -0.18,
+        "seed": 359
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.9000000000000001,
+        "gain": 0.62,
+        "t": 10.96,
+        "pan": 0,
+        "seed": 365
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.9,
+        "gain": 0.16,
+        "t": 10.96,
+        "pan": 0,
+        "seed": 366
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.935,
+        "gain": 0.62,
+        "t": 11.15,
+        "pan": 0.18,
+        "seed": 372
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 1.95,
+        "gain": 0.16,
+        "t": 11.15,
+        "pan": 0.18,
+        "seed": 373
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 0.9700000000000001,
+        "gain": 0.62,
+        "t": 11.34,
+        "pan": -0.18,
+        "seed": 379
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 2,
+        "gain": 0.16,
+        "t": 11.34,
+        "pan": -0.18,
+        "seed": 380
+      },
+      {
+        "type": "clack",
+        "dur": 0.11,
+        "pitch": 1.0050000000000001,
+        "gain": 0.62,
+        "t": 11.530000000000001,
+        "pan": 0,
+        "seed": 386
+      },
+      {
+        "type": "thud",
+        "dur": 0.25,
+        "pitch": 2.05,
+        "gain": 0.16,
+        "t": 11.530000000000001,
+        "pan": 0,
+        "seed": 387
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.9,
+        "notes": 5,
+        "gain": 0.3,
+        "t": 11.62,
+        "pan": 0,
+        "seed": 393
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.1,
+        "pitch": 0.6,
+        "q": 0.9,
+        "gain": 0.16,
+        "t": 12.05,
+        "pan": 0,
+        "seed": 400
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.3,
+        "pitch": 0.5,
+        "q": 0.9,
+        "gain": 0.14,
+        "t": 13.45,
+        "pan": 0,
+        "seed": 407
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "contours.js: a kit heightField hill; marching squares at 14 contour levels (once at load) -> filled sheets with burnt rims and three-ply walls, contour loops for the lines and the laser path; a lake hole in sheet 3 filled by blue acrylic.",
+      "planHash": "085711db",
+      "sheets": 14,
+      "framing": "ok (stack top in frame, clear of the caption, 11.7-15 s)",
+      "captionRect": {
+        "x0": -0.9,
+        "x1": 0.15416666666666656,
+        "y0": -0.9074074074074074,
+        "y1": -0.6888888888888889
+      }
+    }
+  }
+}

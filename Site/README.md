@@ -1,3 +1,7 @@
-# HyperFrames 3D Style Atlas
+# 3D Style Atlas by Fable 5.2
 
-Open `dist/index.html` to preview the static gallery. The folder already contains the web video copies and poster images, so no build or conversion is needed to republish it. The parent folder contains the original gallery and renders. Keep each clip and its poster at the relative paths used in `dist/index.html`.
+Serve `dist/` over HTTP to preview the gallery and numbered films. The catalog starts with the five-second Proof 00 and continues with the fifteen-second styles. Every group of 25 entries has its own HLS playlist. The complete film and the shorter reels share numbered segments with stereo sound.
+
+To add a film, append its metadata and actual duration in seconds to `src/catalog.json`. Place its silent MP4 and JPEG in the matching gallery folder and its numbered H.264/AAC segment in `dist/reels/`. Continue the prior MPEG-TS timeline or mark the new encoding boundary in the playlist generator. Run `python3 build.py` to rebuild gallery cards, filters, timestamps, reel ranges and playlists. The player supports direct links such as `reels.html?style=124`, a cut such as `?cut=100-124`, and single-scene playback with `&only=1`.
+
+Full-resolution numbered MP4s are in the atlas archive’s `_ALL VIDEOS/` folder. The web player uses native HLS or the bundled hls.js library.

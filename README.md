@@ -63,7 +63,16 @@ Serve `Site/dist/` with any static web server to preview the published gallery. 
 
 - Styles 51–70 were added on 2026-11-14/15: anamorphic, zoetrope, cymatics, ferrofluid, point-cloud, thermal-camera, murmuration, impossible-geometry, light-painting, microscope-slide, ukiyo-e, cubism, kintsugi, impasto, op-art, multiplane-cel, mosaic, constructivist-poster, flipbook, art-deco. `gallery.html` and `contact-sheet.jpg` cover all 70.
 - `skill/` is a copy of the `3d-style-atlas` agent skill: `SKILL.md` (start here), `kit/`, `styles/<id>/`, `scripts/`, `references/`. The working copy lives in D Second Brain at `Skills/3d-style-atlas`; `skill/` here is a snapshot taken on 2026-11-15, so re-copy it after changes. To use it from a clone, point `SK` at the `skill/` folder and pass `--pilot <this folder>` to `build-index.mjs` / `build-gallery.mjs`.
-- The published website in `Site/dist/` and the public gallery link above still show the first 50 styles; they have not been republished.
+- At this stage, the website build on Panther still contained the original 50-style edition.
 - Styles 51–70 were reviewed from still frames, not watched in motion, and nobody has listened to the audio (levels were measured only).
 
-The local `Site/` checkout also has its own OpenAI Sites Git metadata. Its files are included here as regular files so GitHub clones contain the complete website. Publish through the Sites workflow from `Site/`, using `.openai/hosting.json` and its existing project ID.
+The local `Site/` checkout also has its own OpenAI Sites Git metadata. The GitHub history also includes a static site snapshot. The hosted Sites project has its own publication history. Publish through the Sites workflow from `Site/`, using `.openai/hosting.json` and its existing project ID.
+
+## 84-style website and numbered reels (2026-11-18)
+
+The [public gallery](https://hyperframes-3d-style-atlas.ekello.chatgpt.site) includes all 84 styles. [How it was made](https://hyperframes-3d-style-atlas.ekello.chatgpt.site/about.html) credits Kevin Hutson’s Futurepedia tutorial [Claude Makes 3D Animations Easy Now](https://www.youtube.com/watch?v=ZxaMmG71g8c), describes Ekello’s experiment building his own atlas with Claude Fable 5.2, and explains the production credits and session timing estimate. The [numbered reels](https://hyperframes-3d-style-atlas.ekello.chatgpt.site/reels.html) stream with stereo sound. For a local preview, serve `Site/dist/` over HTTP.
+
+- `_ALL VIDEOS/Master Video 01-84 - Numbered.mp4` runs 21:05. The original 5-second title is followed by 84 numbered, 15-second scenes.
+- `_ALL VIDEOS/Breakout 71-84 - Numbered.mp4` runs 3:30 and starts directly on style 71.
+
+Both local masters are 1920 × 1080, 30 fps with 48 kHz stereo audio. The historical GitHub releases linked above remain the earlier editions.

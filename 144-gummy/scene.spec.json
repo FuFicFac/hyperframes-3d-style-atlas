@@ -1,0 +1,1536 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "gummy",
+    "name": "Gummy",
+    "description": "Squish and spring back: translucent jelly sweets in bright fruit colours — stars, rings, domes and worms — on polished white marble in soft daylight. Warm syrup pours into a mint silicone mould, a cold breath sets it from wet shine to soft sheen, the mould lifts and the sweets drop out and jiggle, a backlight sweeps behind them so each glows like coloured glass, and a wooden stick pokes them in a row for a wave of wobbles. Closed-form damped-spring squash and stretch, a custom jelly shader with back-light transmission, coloured shadows with caustics.",
+    "palette": {
+      "bg": "#eef1f4",
+      "marble": "#f4f2ef",
+      "vein": "#9aa3ae",
+      "wall": "#dfe6ee",
+      "mould": "#86d9c4",
+      "mouldDeep": "#4fb29a",
+      "stick": "#e2c08d",
+      "sweets": [
+        "#ff1f4b",
+        "#ff7a00",
+        "#ffd000",
+        "#5fd11a",
+        "#1e8bff",
+        "#9b3cff"
+      ],
+      "caption": "#3a1446",
+      "captionEdge": "#ff5c8a",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#eef1f4",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.7,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "marble": {
+        "type": "physical",
+        "baseColor": "#f2f0ec",
+        "roughness": 0.3,
+        "metalness": 0,
+        "clearcoat": 0.45,
+        "clearcoatRoughness": 0.18
+      },
+      "wall": {
+        "type": "standard",
+        "baseColor": "#dfe6ee",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "mould": {
+        "type": "physical",
+        "baseColor": "#86d9c4",
+        "roughness": 0.55,
+        "metalness": 0,
+        "sheen": 0.4
+      },
+      "stick": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.75,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#ffffff",
+        "groundColor": "#d9d2c8",
+        "intensity": 1.25
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff4e6",
+        "intensity": 2.4,
+        "position": [
+          -1.4,
+          2.6,
+          1.5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 6,
+          "mapSize": 2048,
+          "extent": 0.55,
+          "near": 0.5,
+          "far": 6,
+          "bias": -0.0004,
+          "normalBias": 0.01
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#dbe8ff",
+        "intensity": 0.6,
+        "position": [
+          1.8,
+          1.2,
+          1.6
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.4,
+        "radius": 0.4,
+        "threshold": 2.4
+      },
+      "vignette": {
+        "darkness": 0.16,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.03,
+      "far": 20,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "marble": {
+      "size": 3.2,
+      "texPx": 1024,
+      "repeat": 1.6,
+      "veinWidth": 0.05,
+      "veinDark": 0.32,
+      "seed": 144
+    },
+    "wall": {
+      "z": -1.1,
+      "h": 1.4
+    },
+    "jelly": {
+      "core": 0.55,
+      "rim": 1.2,
+      "inner": 0.7,
+      "bounce": 0.35,
+      "sigma": 2.4,
+      "backGlow": 3.4,
+      "backPow": 3,
+      "wetSpec": [
+        520,
+        1.9
+      ],
+      "setSpec": [
+        46,
+        0.38
+      ],
+      "fresnel": [
+        0.04,
+        0.45
+      ],
+      "window": {
+        "az": -0.75,
+        "el": 0.95,
+        "w": 0.35,
+        "h": 0.28,
+        "wet": 3,
+        "set": 0.5,
+        "color": "#ffffff"
+      },
+      "sheen": 0.1,
+      "frost": "#cfe8ff"
+    },
+    "shadow": {
+      "opacity": 0.5,
+      "offset": [
+        0.018,
+        -0.016
+      ],
+      "caustic": 1.1,
+      "litSpill": 0.9
+    },
+    "backlight": {
+      "color": "#fff1d6",
+      "size": 0.13,
+      "orb": 1.2,
+      "point": 0.06,
+      "wallGlow": 0.18,
+      "bloomThreshold": 1.1,
+      "bloomStrength": 0.7
+    },
+    "caption": {
+      "x": 470,
+      "y": 900,
+      "w": 980,
+      "h": 112,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#3a1446",
+      "edge": "#ff5c8a",
+      "ink": "#ffffff",
+      "dots": [
+        "#ff1f4b",
+        "#ffd000",
+        "#1e8bff"
+      ],
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 196,
+        "chord": [
+          0,
+          4,
+          7,
+          12,
+          16
+        ],
+        "brightness": 1500,
+        "attack": 0.8,
+        "release": 1.8
+      },
+      "pour": {
+        "gain": 0.32
+      },
+      "land": {
+        "gain": 0.5
+      },
+      "poke": {
+        "gain": 0.42
+      },
+      "chime": {
+        "gain": 0.3
+      }
+    },
+    "sfx": {
+      "enter": "squish",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "squish",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "Squash and stretch: y-scale 1 - s, x/z scale 1/sqrt(1 - s) (volume kept), plus shear of the top, from closed-form damped springs.",
+      "Every impact (fill, landing, poke, a neighbour's poke) is A x (spring(tau) - spring(tau - w)): squash, rebound into a stretch, ring down, exactly zero after 2.6 s.",
+      "Pouring is a syrup stream per pocket and the sweet's y-scale rising; setting is a breath front sweeping wet shine to soft sheen.",
+      "The backlight is a soft light sweeping behind the tray; each sweet's glow is a gaussian of its distance to the light in x."
+    ]
+  },
+  "scene": {
+    "id": "144-gummy",
+    "style": "gummy",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "pour",
+        "t": 0,
+        "dur": 3,
+        "label": "Warm syrup fills the mould"
+      },
+      {
+        "id": "set",
+        "t": 3,
+        "dur": 3,
+        "label": "Cool it and it sets"
+      },
+      {
+        "id": "pop",
+        "t": 6,
+        "dur": 3,
+        "label": "Pop them out: they wobble"
+      },
+      {
+        "id": "light",
+        "t": 9,
+        "dur": 3,
+        "label": "Light shines right through"
+      },
+      {
+        "id": "poke",
+        "t": 12,
+        "dur": 3,
+        "label": "Stretch, squash, spring"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.12764,
+          0.55723,
+          0.57533
+        ],
+        "target": [
+          -0.01145,
+          -0.02259,
+          0.05249
+        ],
+        "fov": 32
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          0.06977,
+          0.42778,
+          0.52945
+        ],
+        "target": [
+          -0.0088,
+          -0.02251,
+          0.04259
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.9,
+        "pos": [
+          -0.08984,
+          0.27975,
+          0.50997
+        ],
+        "target": [
+          0.00703,
+          -0.02595,
+          0.0321
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -0.08984,
+          0.27975,
+          0.50997
+        ],
+        "target": [
+          0.00703,
+          -0.02595,
+          0.0321
+        ],
+        "fov": 32
+      },
+      {
+        "t": 6.75,
+        "pos": [
+          0.06241,
+          0.28465,
+          0.59378
+        ],
+        "target": [
+          -0.00585,
+          -0.02689,
+          0.02761
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.8,
+        "pos": [
+          0.06241,
+          0.28465,
+          0.59378
+        ],
+        "target": [
+          -0.00585,
+          -0.02689,
+          0.02761
+        ],
+        "fov": 32
+      },
+      {
+        "t": 9.35,
+        "pos": [
+          0,
+          0.19093,
+          0.48237
+        ],
+        "target": [
+          0,
+          0.03071,
+          0.05672
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0,
+          0.19093,
+          0.48237
+        ],
+        "target": [
+          0,
+          0.03071,
+          0.05672
+        ],
+        "fov": 32
+      },
+      {
+        "t": 13,
+        "pos": [
+          0.11813,
+          0.24732,
+          0.46954
+        ],
+        "target": [
+          -0.00681,
+          -0.02987,
+          0.03505
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0.11813,
+          0.24732,
+          0.46954
+        ],
+        "target": [
+          -0.00681,
+          -0.02987,
+          0.03505
+        ],
+        "fov": 32
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 196,
+        "chord": [
+          0,
+          4,
+          7,
+          12,
+          16
+        ],
+        "brightness": 1500,
+        "attack": 0.8,
+        "release": 1.8,
+        "seed": 7
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.25,
+        "gain": 0.32,
+        "t": 0.18,
+        "pan": -0.252,
+        "seed": 144
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.6,
+        "gain": 0.16,
+        "t": 0.26,
+        "pan": -0.252,
+        "seed": 145
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.29,
+        "gain": 0.32,
+        "t": 0.35,
+        "pan": -0.08399999999999999,
+        "seed": 151
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.65,
+        "gain": 0.16,
+        "t": 0.43,
+        "pan": -0.08399999999999999,
+        "seed": 152
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.33,
+        "gain": 0.32,
+        "t": 0.52,
+        "pan": 0.08399999999999999,
+        "seed": 158
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.7,
+        "gain": 0.16,
+        "t": 0.6,
+        "pan": 0.08399999999999999,
+        "seed": 159
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.2,
+        "gain": 0.12,
+        "t": 0.68,
+        "pan": -0.252,
+        "seed": 165
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.37,
+        "gain": 0.32,
+        "t": 0.6900000000000001,
+        "pan": 0.252,
+        "seed": 172
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.75,
+        "gain": 0.16,
+        "t": 0.77,
+        "pan": 0.252,
+        "seed": 173
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.26,
+        "gain": 0.12,
+        "t": 0.85,
+        "pan": -0.08399999999999999,
+        "seed": 179
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.25,
+        "gain": 0.32,
+        "t": 0.8600000000000001,
+        "pan": 0.252,
+        "seed": 186
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.8,
+        "gain": 0.16,
+        "t": 0.9400000000000001,
+        "pan": 0.252,
+        "seed": 187
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.3199999999999998,
+        "gain": 0.12,
+        "t": 1.02,
+        "pan": 0.08399999999999999,
+        "seed": 193
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.29,
+        "gain": 0.32,
+        "t": 1.03,
+        "pan": 0.08399999999999999,
+        "seed": 200
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.6,
+        "gain": 0.16,
+        "t": 1.11,
+        "pan": 0.08399999999999999,
+        "seed": 201
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.38,
+        "gain": 0.12,
+        "t": 1.19,
+        "pan": 0.252,
+        "seed": 207
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.33,
+        "gain": 0.32,
+        "t": 1.2,
+        "pan": -0.08399999999999999,
+        "seed": 214
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.65,
+        "gain": 0.16,
+        "t": 1.28,
+        "pan": -0.08399999999999999,
+        "seed": 215
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.44,
+        "gain": 0.12,
+        "t": 1.3599999999999999,
+        "pan": 0.252,
+        "seed": 221
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.37,
+        "gain": 0.32,
+        "t": 1.37,
+        "pan": -0.252,
+        "seed": 228
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.7,
+        "gain": 0.16,
+        "t": 1.4500000000000002,
+        "pan": -0.252,
+        "seed": 229
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.5,
+        "gain": 0.12,
+        "t": 1.5299999999999998,
+        "pan": 0.08399999999999999,
+        "seed": 235
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.25,
+        "gain": 0.32,
+        "t": 1.54,
+        "pan": -0.252,
+        "seed": 242
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.75,
+        "gain": 0.16,
+        "t": 1.62,
+        "pan": -0.252,
+        "seed": 243
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.2,
+        "gain": 0.12,
+        "t": 1.6999999999999997,
+        "pan": -0.08399999999999999,
+        "seed": 249
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.29,
+        "gain": 0.32,
+        "t": 1.71,
+        "pan": -0.08399999999999999,
+        "seed": 256
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.8,
+        "gain": 0.16,
+        "t": 1.79,
+        "pan": -0.08399999999999999,
+        "seed": 257
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.26,
+        "gain": 0.12,
+        "t": 1.87,
+        "pan": -0.252,
+        "seed": 263
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.33,
+        "gain": 0.32,
+        "t": 1.8800000000000001,
+        "pan": 0.08399999999999999,
+        "seed": 270
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.6,
+        "gain": 0.16,
+        "t": 1.9600000000000002,
+        "pan": 0.08399999999999999,
+        "seed": 271
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.3199999999999998,
+        "gain": 0.12,
+        "t": 2.04,
+        "pan": -0.252,
+        "seed": 277
+      },
+      {
+        "type": "squish",
+        "dur": 0.26,
+        "pitch": 1.37,
+        "gain": 0.32,
+        "t": 2.0500000000000003,
+        "pan": 0.252,
+        "seed": 284
+      },
+      {
+        "type": "bubble",
+        "dur": 0.12,
+        "pitch": 0.65,
+        "gain": 0.16,
+        "t": 2.1300000000000003,
+        "pan": 0.252,
+        "seed": 285
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.38,
+        "gain": 0.12,
+        "t": 2.21,
+        "pan": -0.08399999999999999,
+        "seed": 291
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.44,
+        "gain": 0.12,
+        "t": 2.38,
+        "pan": 0.08399999999999999,
+        "seed": 298
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.5,
+        "gain": 0.12,
+        "t": 2.5500000000000003,
+        "pan": 0.252,
+        "seed": 305
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.68,
+        "pitch": 0.42,
+        "q": 0.7,
+        "gain": 0.32,
+        "t": 3.05,
+        "pan": 0,
+        "seed": 312
+      },
+      {
+        "type": "sparkle",
+        "dur": 0.9,
+        "pitch": 1.6,
+        "notes": 3,
+        "gain": 0.1,
+        "t": 4.05,
+        "pan": -0.375,
+        "seed": 319
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.54,
+        "pitch": 0.36,
+        "q": 0.6,
+        "gain": 0.26,
+        "t": 4.31,
+        "pan": 0,
+        "seed": 313
+      },
+      {
+        "type": "sparkle",
+        "dur": 0.9,
+        "pitch": 1.7200000000000002,
+        "notes": 3,
+        "gain": 0.1,
+        "t": 4.35,
+        "pan": -0.125,
+        "seed": 326
+      },
+      {
+        "type": "sparkle",
+        "dur": 0.9,
+        "pitch": 1.84,
+        "notes": 3,
+        "gain": 0.1,
+        "t": 4.65,
+        "pan": 0.125,
+        "seed": 333
+      },
+      {
+        "type": "sparkle",
+        "dur": 0.9,
+        "pitch": 1.96,
+        "notes": 3,
+        "gain": 0.1,
+        "t": 4.95,
+        "pan": 0.375,
+        "seed": 340
+      },
+      {
+        "type": "squish",
+        "dur": 0.4,
+        "pitch": 0.62,
+        "gain": 0.5,
+        "t": 6.12,
+        "pan": 0,
+        "seed": 347
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.9460000000000001,
+        "gain": 0.375,
+        "t": 6.561421356237309,
+        "pan": -0.252,
+        "seed": 354
+      },
+      {
+        "type": "marimba",
+        "hz": 330,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.561421356237309,
+        "pan": -0.252,
+        "seed": 355
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.8140000000000001,
+        "gain": 0.375,
+        "t": 6.601421356237309,
+        "pan": -0.08399999999999999,
+        "seed": 361
+      },
+      {
+        "type": "marimba",
+        "hz": 370.4124759420931,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.601421356237309,
+        "pan": -0.08399999999999999,
+        "seed": 362
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.2800000000000002,
+        "pitch": 0.7,
+        "gain": 0.22,
+        "t": 6.62,
+        "pan": 0,
+        "seed": 368
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.1,
+        "gain": 0.375,
+        "t": 6.641421356237309,
+        "pan": 0.08399999999999999,
+        "seed": 375
+      },
+      {
+        "type": "marimba",
+        "hz": 415.77394646530814,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.641421356237309,
+        "pan": 0.08399999999999999,
+        "seed": 376
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.2320000000000002,
+        "gain": 0.375,
+        "t": 6.681421356237309,
+        "pan": 0.252,
+        "seed": 382
+      },
+      {
+        "type": "marimba",
+        "hz": 494.4413353693049,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.681421356237309,
+        "pan": 0.252,
+        "seed": 383
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.9460000000000001,
+        "gain": 0.375,
+        "t": 6.721421356237309,
+        "pan": 0.252,
+        "seed": 389
+      },
+      {
+        "type": "marimba",
+        "hz": 554.9916340674516,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.721421356237309,
+        "pan": 0.252,
+        "seed": 390
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.2320000000000002,
+        "gain": 0.375,
+        "t": 6.761421356237309,
+        "pan": 0.08399999999999999,
+        "seed": 396
+      },
+      {
+        "type": "marimba",
+        "hz": 660,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.761421356237309,
+        "pan": 0.08399999999999999,
+        "seed": 397
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.1,
+        "gain": 0.375,
+        "t": 6.801421356237309,
+        "pan": -0.08399999999999999,
+        "seed": 403
+      },
+      {
+        "type": "marimba",
+        "hz": 740.8249518841862,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.801421356237309,
+        "pan": -0.08399999999999999,
+        "seed": 404
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.8140000000000001,
+        "gain": 0.375,
+        "t": 6.841421356237309,
+        "pan": -0.252,
+        "seed": 410
+      },
+      {
+        "type": "marimba",
+        "hz": 831.5478929306163,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.841421356237309,
+        "pan": -0.252,
+        "seed": 411
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.1,
+        "gain": 0.375,
+        "t": 6.881421356237309,
+        "pan": -0.252,
+        "seed": 417
+      },
+      {
+        "type": "marimba",
+        "hz": 988.8826707386098,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.881421356237309,
+        "pan": -0.252,
+        "seed": 418
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 1.2320000000000002,
+        "gain": 0.375,
+        "t": 6.9214213562373095,
+        "pan": -0.08399999999999999,
+        "seed": 424
+      },
+      {
+        "type": "marimba",
+        "hz": 1109.9832681349033,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.9214213562373095,
+        "pan": -0.08399999999999999,
+        "seed": 425
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.9460000000000001,
+        "gain": 0.375,
+        "t": 6.9614213562373095,
+        "pan": 0.08399999999999999,
+        "seed": 431
+      },
+      {
+        "type": "marimba",
+        "hz": 1320,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 6.9614213562373095,
+        "pan": 0.08399999999999999,
+        "seed": 432
+      },
+      {
+        "type": "squish",
+        "dur": 0.24,
+        "pitch": 0.8140000000000001,
+        "gain": 0.375,
+        "t": 7.0014213562373095,
+        "pan": 0.252,
+        "seed": 438
+      },
+      {
+        "type": "marimba",
+        "hz": 1481.649903768372,
+        "decay": 0.25,
+        "dur": 0.6,
+        "gain": 0.16,
+        "t": 7.0014213562373095,
+        "pan": 0.252,
+        "seed": 439
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 0.9,
+        "gain": 0.4,
+        "t": 9.12,
+        "pan": 0,
+        "seed": 445
+      },
+      {
+        "type": "riser",
+        "dur": 2.4,
+        "pitch": 0.8,
+        "gain": 0.14,
+        "t": 9.12,
+        "pan": 0,
+        "seed": 446
+      },
+      {
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1,
+        "notes": 3,
+        "gain": 0.3,
+        "t": 9.964772727272727,
+        "pan": -0.375,
+        "seed": 452
+      },
+      {
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1.19,
+        "notes": 3,
+        "gain": 0.3,
+        "t": 10.271590909090909,
+        "pan": -0.125,
+        "seed": 459
+      },
+      {
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1.38,
+        "notes": 3,
+        "gain": 0.3,
+        "t": 10.578409090909092,
+        "pan": 0.125,
+        "seed": 466
+      },
+      {
+        "type": "chime",
+        "dur": 1.3,
+        "pitch": 1.57,
+        "notes": 3,
+        "gain": 0.3,
+        "t": 10.885227272727274,
+        "pan": 0.375,
+        "seed": 473
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.46000000000000085,
+        "pitch": 0.9,
+        "gain": 0.18,
+        "t": 11.86,
+        "pan": 0,
+        "seed": 480
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 12.32,
+        "pan": -0.252,
+        "seed": 487
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.075,
+        "gain": 0.42,
+        "t": 12.32,
+        "pan": -0.252,
+        "seed": 488
+      },
+      {
+        "type": "marimba",
+        "hz": 392,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 12.35,
+        "pan": -0.252,
+        "seed": 489
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 12.51,
+        "pan": -0.08399999999999999,
+        "seed": 494
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 0.925,
+        "gain": 0.42,
+        "t": 12.51,
+        "pan": -0.08399999999999999,
+        "seed": 495
+      },
+      {
+        "type": "marimba",
+        "hz": 440.0051229372742,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 12.54,
+        "pan": -0.08399999999999999,
+        "seed": 496
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 12.700000000000001,
+        "pan": 0.08399999999999999,
+        "seed": 501
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.25,
+        "gain": 0.42,
+        "t": 12.700000000000001,
+        "pan": 0.08399999999999999,
+        "seed": 502
+      },
+      {
+        "type": "marimba",
+        "hz": 493.8890515587903,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 12.73,
+        "pan": 0.08399999999999999,
+        "seed": 503
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 12.89,
+        "pan": 0.252,
+        "seed": 508
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.4000000000000001,
+        "gain": 0.42,
+        "t": 12.89,
+        "pan": 0.252,
+        "seed": 509
+      },
+      {
+        "type": "marimba",
+        "hz": 587.3363741356592,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 12.92,
+        "pan": 0.252,
+        "seed": 510
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 13.08,
+        "pan": 0.252,
+        "seed": 515
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.075,
+        "gain": 0.42,
+        "t": 13.08,
+        "pan": 0.252,
+        "seed": 516
+      },
+      {
+        "type": "marimba",
+        "hz": 659.2627895589122,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 13.11,
+        "pan": 0.252,
+        "seed": 517
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 13.27,
+        "pan": 0.08399999999999999,
+        "seed": 522
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.4000000000000001,
+        "gain": 0.42,
+        "t": 13.27,
+        "pan": 0.08399999999999999,
+        "seed": 523
+      },
+      {
+        "type": "marimba",
+        "hz": 784,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 13.299999999999999,
+        "pan": 0.08399999999999999,
+        "seed": 524
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 13.46,
+        "pan": -0.08399999999999999,
+        "seed": 529
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.25,
+        "gain": 0.42,
+        "t": 13.46,
+        "pan": -0.08399999999999999,
+        "seed": 530
+      },
+      {
+        "type": "marimba",
+        "hz": 880.0102458745484,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 13.49,
+        "pan": -0.08399999999999999,
+        "seed": 531
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 13.65,
+        "pan": -0.252,
+        "seed": 536
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 0.925,
+        "gain": 0.42,
+        "t": 13.65,
+        "pan": -0.252,
+        "seed": 537
+      },
+      {
+        "type": "marimba",
+        "hz": 987.7781031175806,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 13.68,
+        "pan": -0.252,
+        "seed": 538
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 13.84,
+        "pan": -0.252,
+        "seed": 543
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.25,
+        "gain": 0.42,
+        "t": 13.84,
+        "pan": -0.252,
+        "seed": 544
+      },
+      {
+        "type": "marimba",
+        "hz": 1174.6727482713184,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 13.87,
+        "pan": -0.252,
+        "seed": 545
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 14.030000000000001,
+        "pan": -0.08399999999999999,
+        "seed": 550
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.4000000000000001,
+        "gain": 0.42,
+        "t": 14.030000000000001,
+        "pan": -0.08399999999999999,
+        "seed": 551
+      },
+      {
+        "type": "marimba",
+        "hz": 1318.5255791178245,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 14.06,
+        "pan": -0.08399999999999999,
+        "seed": 552
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 14.22,
+        "pan": 0.08399999999999999,
+        "seed": 557
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.075,
+        "gain": 0.42,
+        "t": 14.22,
+        "pan": 0.08399999999999999,
+        "seed": 558
+      },
+      {
+        "type": "marimba",
+        "hz": 1568,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 14.25,
+        "pan": 0.08399999999999999,
+        "seed": 559
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 14.41,
+        "pan": 0.252,
+        "seed": 564
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 0.925,
+        "gain": 0.42,
+        "t": 14.41,
+        "pan": 0.252,
+        "seed": 565
+      },
+      {
+        "type": "marimba",
+        "hz": 1760.0204917490964,
+        "decay": 0.22,
+        "dur": 0.55,
+        "gain": 0.15,
+        "t": 14.44,
+        "pan": 0.252,
+        "seed": 566
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "wobble.js: art-directed closed-form plan — pour order, a breath front, demould drops, a backlight sweep and a poke order; squash/stretch/shear = sums of kit damped-spring pulses, each faded to exactly zero after 2.6 s.",
+      "planHash": "e8de39d3",
+      "framing": "ok (no sweet under the caption plate)",
+      "captionRect": {
+        "x0": -0.5166666666666666,
+        "x1": 0.5291666666666666,
+        "y0": -0.9074074074074074,
+        "y1": -0.6555555555555554
+      }
+    }
+  }
+}
