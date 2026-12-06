@@ -33,6 +33,12 @@ const CATEGORY_RULES = [
   ["handmade / tactile", /^(peg-lights|topo-stack|marquetry)\b/i],
   ["technical / diagrammatic", /^(wind-tunnel)\b/i],
   ["screen / UI / sci-fi", /^(oscilloscope|radar-sweep)\b/i],
+  // run 7 (150–165): set by id for the same reason
+  ["material / abstract", /^(honeycomb|geode)\b/i],
+  ["mechanical / kinetic", /^(newtons-cradle|zipper|pin-tumbler|gyroscope|punch-card|archimedes-screw|hourglass|vinyl-groove)\b/i],
+  ["miniature / world-building", /^(canal-lock)\b/i],
+  ["handmade / tactile", /^(rubber-stamp|tree-rings)\b/i],
+  ["technical / diagrammatic", /^(sundial|lighthouse-lens|pinhole-camera)\b/i],
   ["reference / neutral", /\bneutral\b|reference/i],
   ["brand / channel", /\bhouse\b|brand|channel ident/i],
   ["material / abstract", /glass|chrome|liquid|optic|refract/i],

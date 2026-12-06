@@ -1,0 +1,972 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "gyroscope",
+    "name": "Gyroscope",
+    "description": "Spin keeps it standing: a polished brass toy gyroscope on the cup of a teal pedestal tower, on a pale ash tabletop in a bright cream studio. Set down still, it topples onto its tray; a red pull cord whips off the axle and the holed flywheel blurs into a translucent disc. Spinning, it stands on its tip, leans far over without falling, and circles instead, at a rate exactly 1/spin from closed-form integrals. Thin arrows show the spin axis, the weight and the sideways drift; in the hero the spin fades, the holes start to show, the circling speeds up and the knob's trail draws widening loops.",
+    "palette": {
+      "bg": "#efe7da",
+      "backdropTop": "#f4efe6",
+      "backdropLow": "#e3d6c2",
+      "ashLight": "#f7eedf",
+      "ashMid": "#ecdcc2",
+      "ashDark": "#d6be9c",
+      "brass": "#e0b04a",
+      "steel": "#dfe3e8",
+      "teal": "#1f7480",
+      "tealDark": "#124650",
+      "cord": "#d8321e",
+      "spin": "#6a46ff",
+      "weight": "#ff5a2a",
+      "drift": "#10b860",
+      "trail": "#2a8cff",
+      "caption": "#1b2430",
+      "captionEdge": "#e0b04a",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#efe7da",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "brass": {
+        "type": "physical",
+        "baseColor": "#e6b24c",
+        "roughness": 0.2,
+        "metalness": 1,
+        "clearcoat": 0.35,
+        "clearcoatRoughness": 0.12
+      },
+      "brassSatin": {
+        "type": "physical",
+        "baseColor": "#d9a443",
+        "roughness": 0.34,
+        "metalness": 1
+      },
+      "steel": {
+        "type": "physical",
+        "baseColor": "#e8ebef",
+        "roughness": 0.12,
+        "metalness": 1,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.1
+      },
+      "teal": {
+        "type": "physical",
+        "baseColor": "#1f7480",
+        "roughness": 0.28,
+        "metalness": 0.05,
+        "clearcoat": 0.8,
+        "clearcoatRoughness": 0.08
+      },
+      "ash": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.62,
+        "metalness": 0
+      },
+      "cord": {
+        "type": "standard",
+        "baseColor": "#d8321e",
+        "roughness": 0.7,
+        "metalness": 0,
+        "emission": {
+          "color": "#d8321e",
+          "strength": 0.12
+        }
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#fff7ec",
+        "groundColor": "#c8a47c",
+        "intensity": 1.25
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff0d8",
+        "intensity": 2.5,
+        "position": [
+          -1.4,
+          2.6,
+          1.2
+        ],
+        "target": [
+          0,
+          0.18,
+          0
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 2048,
+          "extent": 0.34,
+          "near": 0.5,
+          "far": 6,
+          "bias": -0.0003,
+          "normalBias": 0.006
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#e2ebff",
+        "intensity": 0.7,
+        "position": [
+          1.6,
+          1,
+          1.8
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      {
+        "id": "rim",
+        "type": "directional",
+        "color": "#fff6e6",
+        "intensity": 0.9,
+        "position": [
+          0.4,
+          1.6,
+          -2.2
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.32,
+        "radius": 0.25,
+        "threshold": 2.4
+      },
+      "vignette": {
+        "darkness": 0.14,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.02,
+      "far": 20,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.05
+    },
+    "env": {
+      "intensity": 1,
+      "sigma": 0.02,
+      "room": {
+        "w": 8,
+        "h": 4,
+        "d": 8,
+        "floorY": -0.6
+      },
+      "wall": {
+        "color": "#efe4d4",
+        "level": 1
+      },
+      "ceiling": {
+        "color": "#fbf7f0",
+        "level": 1.25
+      },
+      "floor": {
+        "color": "#d8bf98",
+        "level": 0.85
+      },
+      "window": {
+        "color": "#fff8ec",
+        "level": 6.5,
+        "w": 2.8,
+        "h": 2.2,
+        "y": 1.2,
+        "panes": [
+          3,
+          2
+        ],
+        "mullion": 0.1,
+        "frame": "#6a5848"
+      },
+      "softbox": {
+        "color": "#ffffff",
+        "level": 4.5,
+        "w": 2.4,
+        "h": 0.9,
+        "y": 2.2
+      },
+      "back": {
+        "color": "#e6f0ff",
+        "level": 2.4,
+        "w": 5,
+        "h": 1.2,
+        "y": 1
+      },
+      "dark": {
+        "color": "#3c3028",
+        "level": 0.5,
+        "w": 2.6,
+        "h": 2.4,
+        "y": 0.6
+      },
+      "sun": {
+        "color": "#fff2d8",
+        "level": 30,
+        "r": 0.2,
+        "pos": [
+          -3.97,
+          1.8,
+          1.2
+        ]
+      }
+    },
+    "set": {
+      "table": {
+        "r": 1.4,
+        "repeat": [
+          1.3,
+          1.3
+        ]
+      },
+      "backdrop": {
+        "r": 2.6,
+        "h": 2.6,
+        "y0": -0.2
+      }
+    },
+    "look": {
+      "brassEnv": 1,
+      "tealEnv": 0.6,
+      "web": {
+        "taps": 14
+      },
+      "blurSheen": 0.35,
+      "rimMarks": {
+        "n": 3,
+        "half": 0.17,
+        "smear": 1.5,
+        "strength": 0.95,
+        "ink": "0.07, 0.04, 0.02"
+      }
+    },
+    "arrows": {
+      "shaft": 0.0016,
+      "head": [
+        0.0055,
+        0.014
+      ],
+      "spin": "#6a46ff",
+      "weight": "#ff5a2a",
+      "drift": "#10b860",
+      "level": 1.15,
+      "trail": {
+        "color": "#2a8cff",
+        "r": 0.0011,
+        "level": 1,
+        "n": 180
+      }
+    },
+    "caption": {
+      "x": 470,
+      "y": 914,
+      "w": 980,
+      "h": 104,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#1b2430",
+      "edge": "#e0b04a",
+      "ink": "#ffffff",
+      "icon": "#e0b04a",
+      "roll": 0.3
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.5,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 850,
+        "attack": 1.4,
+        "release": 2
+      },
+      "spin": {
+        "gain": 0.1
+      },
+      "clatter": {
+        "gain": 0.8
+      },
+      "tick": {
+        "gain": 0.34
+      }
+    },
+    "sfx": {
+      "enter": "whir",
+      "exit": "tick",
+      "move": "whoosh",
+      "land": "clack",
+      "emphasis": "marimba",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "Not spinning, the toy falls off vertical as a linearised inverted pendulum (theta0 cosh(wf t)) until its cage meets the tray at a contact angle solved from the geometry.",
+      "Spin decays exponentially; precession Omega = m g l / (I omega) therefore grows exponentially; both angles are closed-form integrals.",
+      "Nutation is a wobble with phase proportional to the spin angle; it stays tiny until spin falls below a threshold, then grows.",
+      "The holed flywheel smears with spin (a 14-tap angular blur in the shader); the visible hole rotation is a slow stand-in so 30 fps never strobes."
+    ]
+  },
+  "scene": {
+    "id": "161-gyroscope",
+    "style": "gyroscope",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "falls",
+        "t": 0,
+        "dur": 3,
+        "label": "Not spinning, it falls"
+      },
+      {
+        "id": "stands",
+        "t": 3,
+        "dur": 3,
+        "label": "Spun up, it stands on tip"
+      },
+      {
+        "id": "lean",
+        "t": 6,
+        "dur": 3,
+        "label": "Lean it: it does not drop"
+      },
+      {
+        "id": "circles",
+        "t": 9,
+        "dur": 3,
+        "label": "It circles slowly instead"
+      },
+      {
+        "id": "wobble",
+        "t": 12,
+        "dur": 3,
+        "label": "Slower spin, wider wobble"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.17711,
+          0.3671,
+          0.48579
+        ],
+        "target": [
+          0.03704,
+          0.24307,
+          -0.00133
+        ],
+        "fov": 30
+      },
+      {
+        "t": 2.8,
+        "pos": [
+          0.17711,
+          0.3671,
+          0.48579
+        ],
+        "target": [
+          0.03704,
+          0.24307,
+          -0.00133
+        ],
+        "fov": 30
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          0.02954,
+          0.40828,
+          0.28292
+        ],
+        "target": [
+          0.00154,
+          0.26228,
+          0.00388
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.9,
+        "pos": [
+          -0.2574,
+          0.37454,
+          -0.15608
+        ],
+        "target": [
+          -0.00059,
+          0.26138,
+          0.00023
+        ],
+        "fov": 30,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 6.9,
+        "pos": [
+          -0.36118,
+          0.29593,
+          -0.12444
+        ],
+        "target": [
+          -0.01375,
+          0.23369,
+          0.04305
+        ],
+        "fov": 30,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 8.45,
+        "pos": [
+          -0.22525,
+          0.27732,
+          -0.23819
+        ],
+        "target": [
+          -0.04366,
+          0.2149,
+          0.01049
+        ],
+        "fov": 30,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 9.65,
+        "pos": [
+          0.38401,
+          0.49159,
+          0.14028
+        ],
+        "target": [
+          0.00933,
+          0.21859,
+          0.00301
+        ],
+        "fov": 30,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0.38401,
+          0.49159,
+          0.14028
+        ],
+        "target": [
+          0.00933,
+          0.21859,
+          0.00301
+        ],
+        "fov": 30
+      },
+      {
+        "t": 12.9,
+        "pos": [
+          0.29927,
+          0.37767,
+          0.25461
+        ],
+        "target": [
+          0.00939,
+          0.20825,
+          0.00987
+        ],
+        "fov": 30,
+        "ease": "inOutCubic",
+        "path": "arc"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0.29927,
+          0.37767,
+          0.25461
+        ],
+        "target": [
+          0.00939,
+          0.20825,
+          0.00987
+        ],
+        "fov": 30
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.5,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          19
+        ],
+        "brightness": 850,
+        "attack": 1.4,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.4,
+        "gain": 0.34,
+        "t": 0.45,
+        "pan": 0,
+        "seed": 161
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.25,
+        "t": 0.45,
+        "pan": 0,
+        "seed": 162
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.3710251438111679,
+        "pitch": 0.9,
+        "q": 1.2,
+        "gain": 0.07,
+        "t": 0.62,
+        "pan": 0,
+        "seed": 168
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.3,
+        "gain": 0.8,
+        "t": 0.9910251438111679,
+        "pan": 0.2,
+        "seed": 175
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.5,
+        "t": 0.9910251438111679,
+        "pan": 0.2,
+        "seed": 176
+      },
+      {
+        "type": "marimba",
+        "dur": 0.35,
+        "hz": 1850,
+        "decay": 0.08,
+        "mallet": 0.9,
+        "gain": 0.09,
+        "t": 0.9910251438111679,
+        "pan": 0.2,
+        "seed": 177
+      },
+      {
+        "type": "thud",
+        "dur": 0.3,
+        "pitch": 1.4,
+        "gain": 0.35,
+        "t": 0.9910251438111679,
+        "pan": 0.2,
+        "seed": 178
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.5,
+        "gain": 0.8,
+        "t": 1.1910251438111679,
+        "pan": 0.2,
+        "seed": 182
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.5,
+        "t": 1.1910251438111679,
+        "pan": 0.2,
+        "seed": 183
+      },
+      {
+        "type": "marimba",
+        "dur": 0.35,
+        "hz": 2070,
+        "decay": 0.08,
+        "mallet": 0.9,
+        "gain": 0.09,
+        "t": 1.1910251438111679,
+        "pan": 0.2,
+        "seed": 184
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.7000000000000002,
+        "gain": 0.4285714285714286,
+        "t": 1.301025143811168,
+        "pan": 0.2,
+        "seed": 189
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.26785714285714285,
+        "t": 1.301025143811168,
+        "pan": 0.2,
+        "seed": 190
+      },
+      {
+        "type": "marimba",
+        "dur": 0.35,
+        "hz": 2290,
+        "decay": 0.08,
+        "mallet": 0.9,
+        "gain": 0.02571428571428571,
+        "t": 1.301025143811168,
+        "pan": 0.2,
+        "seed": 191
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5499999999999998,
+        "pitch": 1.1,
+        "gain": 0.05,
+        "t": 1.75,
+        "pan": 0,
+        "seed": 196
+      },
+      {
+        "type": "tick",
+        "dur": 0.025,
+        "pitch": 1.6,
+        "gain": 0.3,
+        "t": 2.3,
+        "pan": 0,
+        "seed": 203
+      },
+      {
+        "type": "whir",
+        "dur": 0.65,
+        "hz": 180,
+        "hz2": 900,
+        "gain": 0.16,
+        "t": 2.35,
+        "pan": 0.35,
+        "seed": 210
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.7,
+        "gain": 0.25,
+        "t": 2.35,
+        "pan": 0.35,
+        "seed": 211
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.6,
+        "pitch": 1.5,
+        "gain": 0.12,
+        "t": 2.65,
+        "pan": 0.35,
+        "seed": 212
+      },
+      {
+        "type": "whir",
+        "dur": 12.25,
+        "hz": 90.80903587994273,
+        "hz2": 7.99453988872918,
+        "grit": 0.05,
+        "gain": 0.1,
+        "t": 2.75,
+        "pan": 0,
+        "seed": 217
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.95,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.1,
+        "t": 6,
+        "pan": 0,
+        "seed": 224
+      },
+      {
+        "type": "marimba",
+        "dur": 1.2,
+        "hz": 523.25,
+        "decay": 0.45,
+        "notes": [
+          0,
+          7
+        ],
+        "step": 0.14,
+        "gain": 0.2,
+        "t": 6.75,
+        "pan": 0,
+        "seed": 231
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1,
+        "pitch": 0.6,
+        "q": 0.9,
+        "gain": 0.1,
+        "t": 8.6,
+        "pan": 0,
+        "seed": 238
+      },
+      {
+        "type": "blip",
+        "dur": 0.07,
+        "notes": [
+          0,
+          5,
+          9
+        ],
+        "pitch": 1.2,
+        "gain": 0.12,
+        "t": 9.35,
+        "pan": 0,
+        "seed": 245
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 783.99,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 10.418187666337406,
+        "pan": 0,
+        "seed": 252
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 11.521732428634536,
+        "pan": 0,
+        "seed": 259
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.9,
+        "notes": 4,
+        "gain": 0.12,
+        "t": 12,
+        "pan": 0,
+        "seed": 266
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 987.77,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 12.425208387205528,
+        "pan": 0,
+        "seed": 273
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 659.25,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 13.190145231820177,
+        "pan": 0,
+        "seed": 280
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.3,
+        "gain": 0.32693976870901803,
+        "t": 13.542907380541783,
+        "pan": 0,
+        "seed": 287
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 0.9,
+        "gain": 0.19616386122541082,
+        "t": 13.542907380541783,
+        "pan": 0,
+        "seed": 288
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 783.99,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 13.853435334252152,
+        "pan": 0,
+        "seed": 294
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.3,
+        "gain": 0.35093387787357877,
+        "t": 13.895080863772757,
+        "pan": 0,
+        "seed": 301
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 0.9,
+        "gain": 0.21056032672414726,
+        "t": 13.895080863772757,
+        "pan": 0,
+        "seed": 302
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.3,
+        "gain": 0.37881888980394707,
+        "t": 14.273951883174982,
+        "pan": 0,
+        "seed": 308
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 0.9,
+        "gain": 0.22729133388236825,
+        "t": 14.273951883174982,
+        "pan": 0,
+        "seed": 309
+      },
+      {
+        "type": "marimba",
+        "dur": 0.6,
+        "hz": 880,
+        "decay": 0.22,
+        "gain": 0.16,
+        "t": 14.438951426600434,
+        "pan": 0,
+        "seed": 315
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.3,
+        "gain": 0.4111588446840851,
+        "t": 14.683902684014567,
+        "pan": 0,
+        "seed": 322
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 0.9,
+        "gain": 0.24669530681045104,
+        "t": 14.683902684014567,
+        "pan": 0,
+        "seed": 323
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "precess.js: linearised inverted-pendulum fall to a geometric contact angle; exponential spin decay; precession Omega = Omega0 exp(k t) (= mgl / I omega) integrated in closed form; art-directed lean and nutation (phase = c psi).",
+      "planHash": "20d99de5",
+      "contacts": [
+        0.991,
+        1.191,
+        1.301
+      ],
+      "quarters": [
+        10.418,
+        11.522,
+        12.425,
+        13.19,
+        13.853,
+        14.439
+      ],
+      "framing": "ok (the toy never under the caption plate)",
+      "captionRect": {
+        "x0": -0.5104166666666667,
+        "x1": 0.5229166666666667,
+        "y0": -0.9111111111111112,
+        "y1": -0.6925925925925926
+      }
+    }
+  }
+}

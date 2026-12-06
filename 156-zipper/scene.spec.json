@@ -1,0 +1,1063 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "zipper",
+    "name": "Zipper",
+    "description": "Two rows, one slider: a giant macro of a brass zipper on indigo woven tape, lying on a bright cutting mat. The rows sit half a step apart; a brass slider with a flared Y channel and a centre wedge runs up the tapes and the teeth swing in, hop and seat one by one behind it, each bump dropping into the next tooth's hollow. A cutaway turns the slider's top to a ghost so the wedge and the converging channel are seen at work; the slider backs off and the teeth peel apart, then it closes to the top stops.",
+    "palette": {
+      "bg": "#e9efe4",
+      "mat": "#dce9d6",
+      "matLine": "#f8fbf5",
+      "matMajor": "#b9d0b3",
+      "brass": "#e0ad4a",
+      "brassDeep": "#b98326",
+      "indigo": "#27317a",
+      "indigoLight": "#4352ad",
+      "indigoDark": "#161c4a",
+      "ghost": "#fff1c9",
+      "caption": "#1b2152",
+      "captionEdge": "#e0ad4a",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#e9efe4",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.9,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "brass": {
+        "type": "physical",
+        "baseColor": "#e2b052",
+        "roughness": 0.3,
+        "metalness": 1,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.15
+      },
+      "slider": {
+        "type": "physical",
+        "baseColor": "#e6b55a",
+        "roughness": 0.2,
+        "metalness": 1,
+        "clearcoat": 0.45,
+        "clearcoatRoughness": 0.1
+      },
+      "wedge": {
+        "type": "physical",
+        "baseColor": "#d9dde4",
+        "roughness": 0.22,
+        "metalness": 1,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.1
+      },
+      "tape": {
+        "type": "standard",
+        "baseColor": "#9296bf",
+        "roughness": 0.88,
+        "metalness": 0
+      },
+      "mat": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.75,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#fffaf0",
+        "groundColor": "#b9c9b0",
+        "intensity": 1.25
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff0d8",
+        "intensity": 2.9,
+        "position": [
+          -6,
+          11,
+          7
+        ],
+        "target": [
+          8,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 4096,
+          "extent": 15,
+          "near": 1,
+          "far": 40,
+          "bias": -0.0004,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#dfe8ff",
+        "intensity": 0.7,
+        "position": [
+          10,
+          6,
+          -8
+        ],
+        "target": [
+          8,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.26,
+        "radius": 0.3,
+        "threshold": 3
+      },
+      "vignette": {
+        "darkness": 0.14,
+        "offset": 1.2
+      }
+    },
+    "dof": {
+      "relativeAperture": 0.0055,
+      "maxblur": 0.006
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.1,
+      "far": 120,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.4
+    },
+    "matTex": {
+      "size": 1024,
+      "cells": 4,
+      "cellWorld": 1,
+      "line": 0.055,
+      "majorEvery": 4,
+      "majorLine": 0.09,
+      "size_world": 90
+    },
+    "weave": {
+      "size": 256,
+      "threads": 5,
+      "perUnit": 1,
+      "bump": 0.035,
+      "warp": "#232a66",
+      "weft": "#2a3274",
+      "hiWarp": "#3a4795",
+      "hiWeft": "#36418a",
+      "edge": "#0f1334"
+    },
+    "tape": {
+      "segX": 300,
+      "xFrom": -5,
+      "xTo": 26
+    },
+    "glint": {
+      "gain": 0.9,
+      "width": 0.35
+    },
+    "guides": {
+      "x0": 5,
+      "x1": 13,
+      "color": "#1b2152",
+      "opacity": 0.9,
+      "width": 0.085,
+      "dash": 0.17,
+      "gap": 0.11,
+      "perLine": 14,
+      "inset": 0.08,
+      "y": 0.02
+    },
+    "ghost": {
+      "opacity": 0.16,
+      "edge": "#fff6d8",
+      "edgeLevel": 1
+    },
+    "caption": {
+      "x": 500,
+      "y": 912,
+      "w": 920,
+      "h": 104,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#1b2152",
+      "edge": "#e0ad4a",
+      "ink": "#ffffff",
+      "tooth": "#e0ad4a",
+      "roll": 0.3
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.55,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          21
+        ],
+        "brightness": 850,
+        "attack": 1,
+        "release": 2
+      },
+      "tooth": {
+        "gain": 0.36
+      },
+      "seatSlow": {
+        "gain": 0.55
+      },
+      "run": {
+        "gain": 0.1
+      }
+    },
+    "sfx": {
+      "enter": "whoosh",
+      "exit": "whoosh",
+      "move": "whir",
+      "land": "click",
+      "emphasis": "marimba",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "The slider's throat position is a key plan; every tooth pose is a closed form of its distance ahead of the throat.",
+      "Ahead of the slider the rows spread as M(1 - exp(-(d/lambda)^2)); behind it they sit on the centre line, interlocked.",
+      "Each tooth hops and tilts its head over its neighbour in the last stretch of the channel, then drops into the hollow (art-directed).",
+      "One click per tooth crossing, solved from the same plan; a cutaway ghosts the slider top so the wedge is seen at work."
+    ]
+  },
+  "scene": {
+    "id": "156-zipper",
+    "style": "zipper",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "rows",
+        "t": 0,
+        "dur": 3,
+        "label": "Two rows of tiny teeth"
+      },
+      {
+        "id": "half",
+        "t": 3,
+        "dur": 3,
+        "label": "Each side sits a half step"
+      },
+      {
+        "id": "wedge",
+        "t": 6,
+        "dur": 3,
+        "label": "A slider wedges them shut"
+      },
+      {
+        "id": "hook",
+        "t": 9,
+        "dur": 3,
+        "label": "Hook over hook, they lock"
+      },
+      {
+        "id": "back",
+        "t": 12,
+        "dur": 3,
+        "label": "Pull back and it lets go"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -2.0803,
+          8.93385,
+          10.15607
+        ],
+        "target": [
+          3.4443,
+          -0.33641,
+          1.14523
+        ],
+        "fov": 32
+      },
+      {
+        "t": 2.8,
+        "pos": [
+          -0.3466,
+          8.21997,
+          9.64861
+        ],
+        "target": [
+          3.49379,
+          -0.37974,
+          1.04891
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          9.1,
+          10.87534,
+          3.55573
+        ],
+        "target": [
+          9.1,
+          0.0706,
+          0.55617
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.7,
+        "pos": [
+          9.1,
+          10.87534,
+          3.55573
+        ],
+        "target": [
+          9.1,
+          0.0706,
+          0.55617
+        ],
+        "fov": 32
+      },
+      {
+        "t": 6.25,
+        "pos": [
+          0.84739,
+          7.77978,
+          8.3922
+        ],
+        "target": [
+          2.77713,
+          -0.25137,
+          0.83472
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 8.8,
+        "pos": [
+          6.14386,
+          7.96436,
+          8.26973
+        ],
+        "target": [
+          8.10828,
+          -0.21109,
+          0.57645
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.4,
+        "pos": [
+          9.51016,
+          8.99506,
+          4.39263
+        ],
+        "target": [
+          8.91776,
+          0.13707,
+          0.47294
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 11.75,
+        "pos": [
+          11.51016,
+          8.99506,
+          4.39263
+        ],
+        "target": [
+          10.91776,
+          0.13707,
+          0.47294
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 12.3,
+        "pos": [
+          7.99412,
+          8.91353,
+          8.62137
+        ],
+        "target": [
+          9.58317,
+          -0.19142,
+          0.78231
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 13,
+        "pos": [
+          7.99412,
+          8.91353,
+          8.62137
+        ],
+        "target": [
+          9.58317,
+          -0.19142,
+          0.78231
+        ],
+        "fov": 32
+      },
+      {
+        "t": 14.4,
+        "pos": [
+          6.90706,
+          9.746,
+          12.14627
+        ],
+        "target": [
+          10.60631,
+          -0.79756,
+          0.1876
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          6.90706,
+          9.746,
+          12.14627
+        ],
+        "target": [
+          10.60631,
+          -0.79756,
+          0.1876
+        ],
+        "fov": 32
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.55,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16,
+          21
+        ],
+        "brightness": 850,
+        "attack": 1,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.0299999999999998,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 0.12,
+        "pan": 0,
+        "seed": 156
+      },
+      {
+        "type": "whir",
+        "dur": 2.3000000000000003,
+        "hz": 170,
+        "hz2": 250,
+        "gain": 0.061666666666666675,
+        "t": 0.4,
+        "pan": 0,
+        "seed": 163
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.20516828361179393,
+        "t": 0.6487,
+        "pan": 0.18,
+        "seed": 170
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.18,
+        "t": 1.15,
+        "pan": 0,
+        "seed": 157
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.21680514284106128,
+        "t": 1.9213,
+        "pan": -0.18,
+        "seed": 177
+      },
+      {
+        "type": "whir",
+        "dur": 2.5999999999999996,
+        "hz": 170,
+        "hz2": 250,
+        "gain": 0.12,
+        "t": 6.15,
+        "pan": 0,
+        "seed": 184
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.2775071856083396,
+        "t": 6.5067,
+        "pan": 0.18,
+        "seed": 191
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.3204019646211583,
+        "t": 6.7282,
+        "pan": -0.18,
+        "seed": 198
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.34688088497485353,
+        "t": 6.8935,
+        "pan": 0.18,
+        "seed": 205
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 7.0357,
+        "pan": -0.18,
+        "seed": 212
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 7.1654,
+        "pan": 0.18,
+        "seed": 219
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 7.2882,
+        "pan": -0.18,
+        "seed": 226
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 7.4074,
+        "pan": 0.18,
+        "seed": 233
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 7.5258,
+        "pan": -0.18,
+        "seed": 240
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 7.6457,
+        "pan": 0.18,
+        "seed": 247
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 7.77,
+        "pan": -0.18,
+        "seed": 254
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 7.9026,
+        "pan": 0.18,
+        "seed": 261
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.3404932973287163,
+        "t": 8.0497,
+        "pan": -0.18,
+        "seed": 268
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.3107142400760173,
+        "t": 8.2254,
+        "pan": 0.18,
+        "seed": 275
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.25824990186783264,
+        "t": 8.4834,
+        "pan": -0.18,
+        "seed": 282
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.6,
+        "pitch": 0.8,
+        "gain": 0.1,
+        "t": 9,
+        "pan": 0,
+        "seed": 289
+      },
+      {
+        "type": "whir",
+        "dur": 2.5,
+        "hz": 170,
+        "hz2": 250,
+        "gain": 0.08333333333333333,
+        "t": 9.25,
+        "pan": 0,
+        "seed": 296
+      },
+      {
+        "type": "chime",
+        "dur": 1,
+        "pitch": 1.6,
+        "notes": 3,
+        "gain": 0.07,
+        "t": 9.35,
+        "pan": 0,
+        "seed": 290
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.1,
+        "gain": 0.55,
+        "t": 9.9049,
+        "pan": 0.18,
+        "seed": 303
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 659.25,
+        "decay": 0.18,
+        "gain": 0.16,
+        "t": 9.9049,
+        "pan": 0.18,
+        "seed": 304
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.1,
+        "gain": 0.55,
+        "t": 10.356,
+        "pan": -0.18,
+        "seed": 310
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 783.99,
+        "decay": 0.18,
+        "gain": 0.16,
+        "t": 10.356,
+        "pan": -0.18,
+        "seed": 311
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.1,
+        "gain": 0.55,
+        "t": 10.7592,
+        "pan": 0.18,
+        "seed": 317
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 880,
+        "decay": 0.18,
+        "gain": 0.16,
+        "t": 10.7592,
+        "pan": 0.18,
+        "seed": 318
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.1,
+        "gain": 0.55,
+        "t": 11.2651,
+        "pan": -0.18,
+        "seed": 324
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 523.25,
+        "decay": 0.18,
+        "gain": 0.16,
+        "t": 11.2651,
+        "pan": -0.18,
+        "seed": 325
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.3500000000000014,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 11.95,
+        "pan": 0,
+        "seed": 331
+      },
+      {
+        "type": "whir",
+        "dur": 0.7999999999999989,
+        "hz": 210,
+        "hz2": 150,
+        "gain": 0.09166666666666667,
+        "t": 12.05,
+        "pan": 0,
+        "seed": 338
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.75,
+        "gain": 0.306,
+        "t": 12.1884,
+        "pan": -0.18,
+        "seed": 345
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.18,
+        "t": 12.3,
+        "pan": 0,
+        "seed": 332
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.85,
+        "gain": 0.306,
+        "t": 12.3294,
+        "pan": 0.18,
+        "seed": 352
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.75,
+        "gain": 0.306,
+        "t": 12.4357,
+        "pan": -0.18,
+        "seed": 359
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.85,
+        "gain": 0.306,
+        "t": 12.5394,
+        "pan": 0.18,
+        "seed": 366
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.75,
+        "gain": 0.306,
+        "t": 12.6637,
+        "pan": -0.18,
+        "seed": 373
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.29999999999999893,
+        "pitch": 1.5,
+        "gain": 0.07,
+        "t": 12.9,
+        "pan": 0,
+        "seed": 380
+      },
+      {
+        "type": "whir",
+        "dur": 1.25,
+        "hz": 170,
+        "hz2": 250,
+        "gain": 0.12,
+        "t": 13.1,
+        "pan": 0,
+        "seed": 387
+      },
+      {
+        "type": "tick",
+        "dur": 0.02,
+        "pitch": 1.6,
+        "gain": 0.18,
+        "t": 13.2,
+        "pan": 0,
+        "seed": 381
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.3549494764614765,
+        "t": 13.3753,
+        "pan": -0.18,
+        "seed": 394
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.4767,
+        "pan": 0.18,
+        "seed": 401
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.5415,
+        "pan": -0.18,
+        "seed": 408
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.5914,
+        "pan": 0.18,
+        "seed": 415
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.6328,
+        "pan": -0.18,
+        "seed": 422
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.6686,
+        "pan": 0.18,
+        "seed": 429
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.7004,
+        "pan": -0.18,
+        "seed": 436
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.7292,
+        "pan": 0.18,
+        "seed": 443
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.7588,
+        "pan": -0.18,
+        "seed": 450
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.7917,
+        "pan": 0.18,
+        "seed": 457
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.8289,
+        "pan": -0.18,
+        "seed": 464
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.8725,
+        "pan": 0.18,
+        "seed": 471
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.36,
+        "t": 13.9259,
+        "pan": -0.18,
+        "seed": 478
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.35,
+        "gain": 0.36,
+        "t": 13.9978,
+        "pan": 0.18,
+        "seed": 485
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.15,
+        "gain": 0.3009812539391317,
+        "t": 14.127,
+        "pan": -0.18,
+        "seed": 492
+      },
+      {
+        "type": "thud",
+        "dur": 0.35,
+        "pitch": 1.4,
+        "gain": 0.3,
+        "t": 14.35,
+        "pan": 0,
+        "seed": 499
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 1.1,
+        "notes": 4,
+        "gain": 0.14,
+        "t": 14.35,
+        "pan": 0,
+        "seed": 500
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "teeth.js: slider throat s(t) from eased keys; every tooth pose = closed form of d = x - s (row line off(d) = M(1 - exp(-(d/lambda)^2)), yaw from its slope, an art-directed hop + tilt before the throat); engaged iff d < ENGAGE; one click per integer crossing, solved by bisection in Node.",
+      "planHash": "61912715",
+      "seats": 35,
+      "peels": 5,
+      "framing": "slider under caption: [{\"id\":\"slider\",\"from\":3.133333,\"to\":3.233333,\"worst\":1.2408,\"reasons\":[\"keepOut:caption\"]}]",
+      "captionRect": {
+        "x0": -0.47916666666666663,
+        "x1": 0.4916666666666667,
+        "y0": -0.9074074074074074,
+        "y1": -0.6888888888888889
+      }
+    }
+  }
+}

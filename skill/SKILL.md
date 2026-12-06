@@ -1,6 +1,6 @@
 ---
 name: 3d-style-atlas
-description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 149 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, snow globe, lava lamp, soap film, aurora, model railway, claw machine, peg lights, bioluminescence, orrery, topo stack, frost crystals, sandcastle, pneumatic tubes, ticker tape, holo foil, iron filings, sky lanterns, plasma globe, oscilloscope, gummy, marquetry, coin relief, wind tunnel, kaleidoscope, radar sweep, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
+description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 165 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, snow globe, lava lamp, soap film, aurora, model railway, claw machine, peg lights, bioluminescence, orrery, topo stack, frost crystals, sandcastle, pneumatic tubes, ticker tape, holo foil, iron filings, sky lanterns, plasma globe, oscilloscope, gummy, marquetry, coin relief, wind tunnel, kaleidoscope, radar sweep, sundial, lighthouse lens, Newton's cradle, canal lock, rubber stamp, hourglass, zipper, pin-tumbler lock, tree rings, honeycomb, vinyl groove, gyroscope, punch card, pinhole camera, Archimedes screw, geode, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
 ---
 
 # 3D Style Atlas
@@ -33,7 +33,7 @@ first). The scripts find the kit and the pilot folder relative to themselves, so
 
 ## Making a clip
 
-1. **Pick the style.** Read `references/STYLES.md` (all 149, with good-for / avoid-for). Match on "good for", not on taste alone.
+1. **Pick the style.** Read `references/STYLES.md` (all 165, with good-for / avoid-for). Match on "good for", not on taste alone.
    Rough map (one style can sit in several rows; read its `STYLE.md` before writing anything):
 
    | Good for | Styles |
@@ -209,7 +209,17 @@ coin-relief (one fix round; relief now lit by a grazing light) · wind-tunnel (p
 small caption) · kaleidoscope (chips read as flat candy shapes; mirrors reflect only the studio) · radar-sweep (soft pulse arcs; plain
 grey console). Strongest of the twenty-five: oscilloscope, wind-tunnel, plasma-globe, model-railway, soap-film, aurora, topo-stack.
 
-## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24, 125–149 added 2026-12-05 on the same kit)
+Styles 150–165 (added 2026-12-05, mechanisms and everyday physics built by Opus 5.5 builders from `STYLE-PLANS-150-165.md` on the Mac
+mini; stills reviewed, never watched in motion, audio never heard; each `STYLE.md` has a `Motion type:` line): sundial (garden in the
+sun-arc shot is simple shapes) · lighthouse-lens (glass is a non-refracting shell; dark bars in the dusk shot) · newtons-cradle (balls
+small in the wides; the pulse is art-directed) · canal-lock (level difference modest in wides) · rubber-stamp (prints appear whole at
+contact) · hourglass (glass faint; last shot shows only the lower bulb) · zipper (tooth hop is staged) · pin-tumbler (plug is a half
+cylinder) · tree-rings (opening reads as a small disc) · honeycomb (backlight glow subtle) · vinyl-groove (record reads grey; 11.9 MB)
+· gyroscope (spin does not read edge-on in stills) · punch-card (needle-to-hook link is art-directed; one fix round on the hero) ·
+pinhole-camera (image slightly soft at the normal hole) · archimedes-screw (glass trough wall is an addition) · geode (macro crystals
+read blobby end-on; cut face casts no shadow).
+
+## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24, 125–149 and 150–165 added 2026-12-05 on the same kit)
 
 - The Blender side has never been run — Blender isn't installed on the machine this was built on. The export and the conversion
   maths were checked; the bpy script was not executed.

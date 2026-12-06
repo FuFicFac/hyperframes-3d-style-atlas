@@ -1,0 +1,930 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "geode",
+    "name": "Geode",
+    "description": "Plain outside, stars inside: a dull knobbly stone on a bright geology bench is tapped by a cold chisel, a crack races round its seam and the halves swing open to show a banded agate rim and a hollow lined with violet crystal points. Seeded crystal placement (hexagonal points pointing inward, sizes from a table), a planned crack path and opening, a radial agate-band shader, and facet glints that are a sharp power of the reflected light toward the camera, so stars flick on and off as the light moves.",
+    "palette": {
+      "bg": "#efe6d8",
+      "shell": "#6f6a63",
+      "shellDark": "#47413b",
+      "shellLight": "#8e887e",
+      "rind": "#7c7064",
+      "chalcedony": "#b4bccb",
+      "bandA": "#ece8f2",
+      "bandB": "#7d8bab",
+      "bandC": "#a68bd6",
+      "bandD": "#c3c9d6",
+      "quartz": "#f6f2ff",
+      "amethystDeep": "#4a1c8a",
+      "amethyst": "#8250cc",
+      "amethystPale": "#e4d8f6",
+      "cavity": "#2a1740",
+      "glow": "#9a63ff",
+      "star": "#fff6ff",
+      "crack": "#2b241f",
+      "dust": "#d8cfc2",
+      "steel": "#aeb4bb",
+      "grip": "#d2432c",
+      "caption": "#2a2136",
+      "captionEdge": "#c7b3ec",
+      "captionInk": "#fbf8ff"
+    },
+    "world": {
+      "background": "#efe6d8",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.6,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "bench": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.74,
+        "metalness": 0,
+        "map": {
+          "source": "wood",
+          "size": 1024,
+          "boards": 3,
+          "seed": 165,
+          "grainFreq": 14,
+          "grainWarp": 1.4,
+          "contrast": 0.28,
+          "dark": "#dcc6a4",
+          "mid": "#ecdcc2",
+          "light": "#f8efe0",
+          "seam": "#c6ab88",
+          "repeat": [
+            1.6,
+            1.6
+          ],
+          "description": "pale birch geology bench, low contrast (bitrate)"
+        }
+      },
+      "shell": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.96,
+        "metalness": 0,
+        "vertexColors": true
+      },
+      "steel": {
+        "type": "standard",
+        "baseColor": "#b9bec4",
+        "roughness": 0.32,
+        "metalness": 0.9
+      },
+      "steelDark": {
+        "type": "standard",
+        "baseColor": "#6d7279",
+        "roughness": 0.45,
+        "metalness": 0.85
+      },
+      "grip": {
+        "type": "standard",
+        "baseColor": "#d2432c",
+        "roughness": 0.55,
+        "metalness": 0
+      },
+      "loupeBody": {
+        "type": "standard",
+        "baseColor": "#24222a",
+        "roughness": 0.4,
+        "metalness": 0.2
+      },
+      "chrome": {
+        "type": "standard",
+        "baseColor": "#dfe3e8",
+        "roughness": 0.18,
+        "metalness": 1
+      },
+      "chip": {
+        "type": "standard",
+        "baseColor": "#8b8174",
+        "roughness": 0.95,
+        "metalness": 0,
+        "flatShading": true
+      },
+      "drip": {
+        "type": "physical",
+        "baseColor": "#e6f2ff",
+        "roughness": 0.05,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.05,
+        "emission": {
+          "color": "#dcecff",
+          "strength": 1.6
+        }
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#fff8ee",
+        "groundColor": "#cdb595",
+        "intensity": 1.5
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff2df",
+        "intensity": 2.7,
+        "position": [
+          -0.9,
+          1.6,
+          0.9
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 2048,
+          "extent": 0.42,
+          "near": 0.2,
+          "far": 5,
+          "bias": -0.0003,
+          "normalBias": 0.008
+        }
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.62,
+        "radius": 0.45,
+        "threshold": 1.5
+      },
+      "vignette": {
+        "darkness": 0.18,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.004,
+      "far": 20,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#fbf8ff",
+      "height": 0.03
+    },
+    "shell": {
+      "segW": 200,
+      "segH": 120,
+      "bumpFreq": 520,
+      "bumpStrength": 0.0011,
+      "pit": 0.5
+    },
+    "face": {
+      "bands": 13,
+      "bandAA": 1.2,
+      "roughness": 0.35,
+      "quartzRim": 0.018,
+      "envAmb": 0.12
+    },
+    "crystal": {
+      "sharp": 60,
+      "glint": 7,
+      "sheen": 1.1,
+      "emissive": 0.22,
+      "wrap": 0.15
+    },
+    "stars": {
+      "size": 96,
+      "level": 12,
+      "sharp": 22,
+      "min": 0.05
+    },
+    "light": {
+      "glint": 5,
+      "spill": 0.035,
+      "spillDist": 0.5
+    },
+    "crackLook": {
+      "halo": 3.2,
+      "glowLevel": 1.5
+    },
+    "caption": {
+      "cx": 960,
+      "y": 940,
+      "w": 880,
+      "h": 92,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "weight": 800,
+      "plate": "#2a2136",
+      "edge": "#c7b3ec",
+      "ink": "#fbf8ff",
+      "roll": 0.22
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.4,
+        "release": 2
+      },
+      "move": {
+        "gain": 0.11
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "chime",
+      "ui": "clack",
+      "bed": "pad"
+    },
+    "motion": [
+      "The stone turns its seam to the chisel and stops; the chisel arrives, taps twice, then strikes once on the beat.",
+      "The crack is a line in the seam that spreads both ways from the chisel point (outQuad), with dust from the front.",
+      "The halves pull apart, swing 90 degrees about their own centres to face the camera and tilt back: a book opening.",
+      "Glints: per facet pow(reflect(-L, n) . V, sharp) from a light that sweeps on a closed-form path, so stars flick.",
+      "Camera: one move per beat, still holds; macro into one hollow in beat 4, then a hero wide filling the width."
+    ]
+  },
+  "scene": {
+    "id": "165-geode",
+    "style": "geode",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "outside",
+        "t": 0,
+        "dur": 3,
+        "label": "Outside: a dull grey stone"
+      },
+      {
+        "id": "crack",
+        "t": 3,
+        "dur": 3,
+        "label": "One tap, and a crack runs"
+      },
+      {
+        "id": "open",
+        "t": 6,
+        "dur": 3,
+        "label": "It opens: a crystal hollow"
+      },
+      {
+        "id": "drips",
+        "t": 9,
+        "dur": 3,
+        "label": "Each point grew by drips"
+      },
+      {
+        "id": "hero",
+        "t": 12,
+        "dur": 3,
+        "label": "Dull outside, stars within"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.33027,
+          0.31536,
+          0.45702
+        ],
+        "target": [
+          0.004,
+          0.104,
+          0
+        ],
+        "fov": 30
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          0.1393,
+          0.27474,
+          0.45032
+        ],
+        "target": [
+          0,
+          0.108,
+          0
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          0.04803,
+          0.23612,
+          0.41036
+        ],
+        "target": [
+          0,
+          0.112,
+          0.012
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 5.75,
+        "pos": [
+          -0.03815,
+          0.22821,
+          0.39223
+        ],
+        "target": [
+          0,
+          0.11,
+          0.012
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          0,
+          0.24291,
+          0.49046
+        ],
+        "target": [
+          0,
+          0.0757,
+          -0.01414
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0.01688,
+          0.24121,
+          0.46836
+        ],
+        "target": [
+          0.00241,
+          0.07588,
+          -0.0141
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.9,
+        "pos": [
+          0.034,
+          0.17316,
+          0.11768
+        ],
+        "target": [
+          0.124,
+          0.08716,
+          -0.03732
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 11,
+        "pos": [
+          0.056,
+          0.15716,
+          0.08568
+        ],
+        "target": [
+          0.126,
+          0.08516,
+          -0.03732
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 12.2,
+        "pos": [
+          -0.02086,
+          0.32006,
+          0.43267
+        ],
+        "target": [
+          -0.00308,
+          0.07714,
+          -0.01164
+        ],
+        "fov": 30,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          0.30108,
+          0.42636
+        ],
+        "target": [
+          0,
+          0.07812,
+          -0.01257
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.4,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "rumble",
+        "dur": 1.4,
+        "pitch": 1.6,
+        "gain": 0.2,
+        "t": 0.05,
+        "pan": 0,
+        "seed": 165
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.4,
+        "gain": 0.32,
+        "t": 1.5,
+        "pan": 0,
+        "seed": 172
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.2,
+        "gain": 0.42,
+        "t": 1.95,
+        "pan": 0,
+        "seed": 179
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "gain": 0.25,
+        "t": 1.95,
+        "pan": 0,
+        "seed": 180
+      },
+      {
+        "type": "clack",
+        "dur": 0.1,
+        "pitch": 1.2,
+        "gain": 0.42,
+        "t": 2.45,
+        "pan": 0,
+        "seed": 186
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "gain": 0.25,
+        "t": 2.45,
+        "pan": 0,
+        "seed": 187
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.7000000000000002,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.11,
+        "t": 2.9,
+        "pan": 0,
+        "seed": 193
+      },
+      {
+        "type": "impact",
+        "dur": 0.5,
+        "gain": 0.8,
+        "t": 3,
+        "pan": 0,
+        "seed": 200
+      },
+      {
+        "type": "clack",
+        "dur": 0.12,
+        "pitch": 0.9,
+        "gain": 0.55,
+        "t": 3,
+        "pan": 0,
+        "seed": 201
+      },
+      {
+        "type": "paper",
+        "dur": 1.6500000000000004,
+        "density": 0.95,
+        "gain": 0.42,
+        "t": 3.02,
+        "pan": 0,
+        "seed": 207
+      },
+      {
+        "type": "rumble",
+        "dur": 1.7,
+        "gain": 0.4,
+        "t": 3.03,
+        "pan": 0,
+        "seed": 202
+      },
+      {
+        "type": "rustle",
+        "dur": 0.6,
+        "density": 0.5,
+        "gain": 0.18,
+        "t": 3.07,
+        "pan": 0,
+        "seed": 208
+      },
+      {
+        "type": "riser",
+        "dur": 1.2000000000000002,
+        "pitch": 1.2,
+        "gain": 0.2,
+        "t": 4.8,
+        "pan": 0,
+        "seed": 214
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.8499999999999996,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.11,
+        "t": 5.75,
+        "pan": 0,
+        "seed": 221
+      },
+      {
+        "type": "thud",
+        "dur": 0.45,
+        "pitch": 0.8,
+        "gain": 0.42,
+        "t": 6,
+        "pan": 0,
+        "seed": 228
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.9,
+        "pitch": 0.7,
+        "gain": 0.26,
+        "t": 6,
+        "pan": 0,
+        "seed": 229
+      },
+      {
+        "type": "chime",
+        "dur": 2,
+        "notes": 7,
+        "pitch": 1,
+        "gain": 0.38,
+        "t": 6.3,
+        "pan": 0,
+        "seed": 230
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.6,
+        "gain": 0.16,
+        "t": 7.05,
+        "pan": -0.3,
+        "seed": 235
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.7000000000000002,
+        "gain": 0.16,
+        "t": 7.95,
+        "pan": 0,
+        "seed": 242
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.8,
+        "gain": 0.16,
+        "t": 8.7,
+        "pan": 0.3,
+        "seed": 249
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.9000000000000004,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.11,
+        "t": 9,
+        "pan": 0,
+        "seed": 256
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.6,
+        "gain": 0.16,
+        "t": 9.55,
+        "pan": -0.3,
+        "seed": 263
+      },
+      {
+        "type": "marimba",
+        "hz": 1318.5,
+        "decay": 0.12,
+        "gain": 0.26,
+        "t": 9.72,
+        "pan": 0,
+        "seed": 270
+      },
+      {
+        "type": "bubble",
+        "dur": 0.1,
+        "pitch": 1.3,
+        "gain": 0.3,
+        "t": 9.72,
+        "pan": 0,
+        "seed": 271
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.7000000000000002,
+        "gain": 0.16,
+        "t": 10.15,
+        "pan": 0,
+        "seed": 277
+      },
+      {
+        "type": "marimba",
+        "hz": 1318.5,
+        "decay": 0.12,
+        "gain": 0.26,
+        "t": 10.27,
+        "pan": 0,
+        "seed": 284
+      },
+      {
+        "type": "bubble",
+        "dur": 0.1,
+        "pitch": 1.3,
+        "gain": 0.3,
+        "t": 10.27,
+        "pan": 0,
+        "seed": 285
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.8,
+        "gain": 0.16,
+        "t": 10.7,
+        "pan": 0.3,
+        "seed": 291
+      },
+      {
+        "type": "marimba",
+        "hz": 1318.5,
+        "decay": 0.12,
+        "gain": 0.26,
+        "t": 10.82,
+        "pan": 0,
+        "seed": 298
+      },
+      {
+        "type": "bubble",
+        "dur": 0.1,
+        "pitch": 1.3,
+        "gain": 0.3,
+        "t": 10.82,
+        "pan": 0,
+        "seed": 299
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.1999999999999993,
+        "pitch": 0.7,
+        "q": 0.9,
+        "gain": 0.11,
+        "t": 11,
+        "pan": 0,
+        "seed": 305
+      },
+      {
+        "type": "marimba",
+        "hz": 1318.5,
+        "decay": 0.12,
+        "gain": 0.26,
+        "t": 11.37,
+        "pan": 0,
+        "seed": 312
+      },
+      {
+        "type": "bubble",
+        "dur": 0.1,
+        "pitch": 1.3,
+        "gain": 0.3,
+        "t": 11.37,
+        "pan": 0,
+        "seed": 313
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "notes": 6,
+        "pitch": 0.9,
+        "gain": 0.34,
+        "t": 12.25,
+        "pan": 0,
+        "seed": 319
+      },
+      {
+        "type": "marimba",
+        "hz": 220,
+        "decay": 0.8,
+        "notes": [
+          0,
+          7,
+          12
+        ],
+        "step": 0.1,
+        "gain": 0.3,
+        "t": 12.25,
+        "pan": 0,
+        "seed": 320
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.6,
+        "gain": 0.16,
+        "t": 12.55,
+        "pan": -0.3,
+        "seed": 326
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.7000000000000002,
+        "gain": 0.16,
+        "t": 13.35,
+        "pan": 0,
+        "seed": 333
+      },
+      {
+        "type": "chime",
+        "dur": 0.9,
+        "notes": 3,
+        "pitch": 1.8,
+        "gain": 0.16,
+        "t": 14.15,
+        "pan": 0.3,
+        "seed": 340
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "facets.js: a seeded knobbly shell (fbm of direction), a cavity whose radius depends only on the seam angle (so hollow wall and cut-face edge fit exactly), seeded crystal points on the cavity wall (300 big + 560 druzy per half, inward-leaning, never through the cut plane), a planned crack spreading both ways from the chisel point, a planned two-stage opening, and facet glints pow(reflect(-L,n).V, sharp) from a light on a closed-form path.",
+      "planHash": "cdd11540",
+      "wowT": 7,
+      "framing": "ok (crack / halves inside the frame, never under the caption)",
+      "extent": [
+        {
+          "t": 1,
+          "x": [
+            -0.3,
+            0.33
+          ],
+          "y": [
+            -0.64,
+            0.6
+          ]
+        },
+        {
+          "t": 4,
+          "x": [
+            -0.47,
+            0.5
+          ],
+          "y": [
+            -0.86,
+            0.78
+          ]
+        },
+        {
+          "t": 8,
+          "x": [
+            -0.9,
+            0.9
+          ],
+          "y": [
+            -0.63,
+            0.88
+          ]
+        },
+        {
+          "t": 10.5,
+          "x": [
+            -195.81,
+            1.13
+          ],
+          "y": [
+            -152.24,
+            24.47
+          ]
+        },
+        {
+          "t": 14,
+          "x": [
+            -0.96,
+            0.96
+          ],
+          "y": [
+            -0.66,
+            0.91
+          ]
+        }
+      ],
+      "ease": [
+        "outCubic",
+        "inCubic",
+        "inOutCubic",
+        "outQuad",
+        "inOutSine"
+      ]
+    }
+  }
+}
