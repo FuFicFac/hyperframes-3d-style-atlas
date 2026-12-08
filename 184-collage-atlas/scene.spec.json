@@ -1,0 +1,4088 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "collage-atlas",
+    "name": "Collage atlas",
+    "description": "An engraved antique world map on warm off-white paper, seen almost from above as a real sheet on a dark desk: black ink coastlines with waterline echoes, ruled seas that thin to bare paper in the open ocean, fine diagonal hatching on land, a dashed graticule and a black-and-white graduated border. One accent only, mustard yellow, for the place that matters now and for typewriter tape strips. Collage pieces sit above the sheet with real offset shadows: a torn caption card with a FIG tag whose serif line types on, cut-out letter squares from mismatched faces that slap down one by one, loose felt-pen scribbles, and engraved ship cut-outs that ride a dashed voyage line and are left behind as faded ghosts when they are lost.",
+    "palette": {
+      "bg": "#211a15",
+      "desk": "#2b211b",
+      "paper": "#f1ede4",
+      "paperEdge": "#e2dbcb",
+      "card": "#fbf8f1",
+      "ink": "#12100d",
+      "inkSoft": "#4a443c",
+      "label": "#3b362f",
+      "mustard": "#dcaa2e",
+      "mustardDeep": "#c9951c",
+      "white": "#fbfaf5",
+      "black": "#151311",
+      "pen": "#111111",
+      "shadow": "#1a120b"
+    },
+    "world": {
+      "background": "#211a15",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "none",
+      "exposure": 1
+    },
+    "materials": {
+      "desk": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.62,
+        "metalness": 0,
+        "map": {
+          "source": "wood",
+          "size": 1024,
+          "boards": 5,
+          "seed": 184,
+          "grainFreq": 18,
+          "grainWarp": 1.6,
+          "contrast": 0.7,
+          "dark": "#1c140f",
+          "mid": "#2a1f17",
+          "light": "#3a2b20",
+          "seam": 0.5,
+          "repeat": [
+            1,
+            1
+          ],
+          "description": "dark walnut desk"
+        }
+      },
+      "piece": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.92,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fffdf9",
+        "groundColor": "#8f8172",
+        "intensity": 1.62
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fffaf2",
+        "intensity": 2.02,
+        "position": [
+          -55,
+          100,
+          -60
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "sheet": {
+      "proj": {
+        "L": -300,
+        "k": 0.75,
+        "top": 84,
+        "bot": -72
+      },
+      "margin": 10,
+      "border": 2.3,
+      "curl": {
+        "edge": 0.9,
+        "corner": 2.6,
+        "reach": 9
+      },
+      "field": {
+        "step": 0.125,
+        "pad": 10,
+        "band": 1.6
+      },
+      "coast": {
+        "w": 0.09,
+        "px": [
+          2.7,
+          3.5
+        ]
+      },
+      "echo": {
+        "offsets": [
+          0.6,
+          1.32,
+          2.2,
+          3.25,
+          4.5,
+          6
+        ],
+        "alpha": [
+          0.97,
+          0.82,
+          0.74,
+          0.66,
+          0.58,
+          0.5
+        ],
+        "widthK": [
+          1.45,
+          1.1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "px": [
+          1.3,
+          1.8
+        ],
+        "w": 0.04
+      },
+      "rules": {
+        "spacing": 1,
+        "alpha": 0.52,
+        "px": [
+          1.05,
+          1.4
+        ],
+        "w": 0.03,
+        "bare": [
+          -255,
+          -232,
+          -112,
+          -92
+        ]
+      },
+      "hatch": {
+        "spacing": 0.68,
+        "alpha": 0.86,
+        "px": [
+          1.15,
+          2.1
+        ],
+        "w": 0.05,
+        "lod": [
+          16,
+          28
+        ]
+      },
+      "grat": {
+        "every": 30,
+        "dash": 1.9,
+        "duty": 0.55,
+        "alpha": 0.6,
+        "px": [
+          1.1,
+          1.5
+        ],
+        "w": 0.045
+      },
+      "inkStrength": 1,
+      "smooth": {
+        "rounds": 2,
+        "maxSeg": 1,
+        "wobble": 0.07,
+        "seed": 7
+      },
+      "regionEdge": 2.6,
+      "creases": {
+        "x": [
+          0.5
+        ],
+        "y": [
+          0.5
+        ],
+        "dark": 0.07,
+        "light": 0.035,
+        "w": 0.55
+      },
+      "grain": {
+        "mottle": 0.085,
+        "fine": 0.035,
+        "mottleScale": 40,
+        "fineScale": 3.2,
+        "ink": 0.12
+      },
+      "angles": {
+        "North America": 2.36,
+        "South America": 0.79,
+        "Africa": 2.36,
+        "Eurasia": 0.79,
+        "Australia": 2.36,
+        "Antarctica": 0.79,
+        "Greenland": 0.79,
+        "Madagascar": 0.79,
+        "Borneo": 2.36,
+        "Sumatra": 0.79,
+        "New Guinea": 0.79,
+        "Luzon": 2.36,
+        "Mindanao": 0.79,
+        "_default": [
+          0.79,
+          2.36,
+          1.05,
+          2.09
+        ]
+      }
+    },
+    "route": {
+      "hw": 0.12,
+      "hwPx": 1.55,
+      "dash": 1.4,
+      "duty": 0.6,
+      "lift": 0.06
+    },
+    "pen": {
+      "hwPx": 1.6,
+      "lift": 0.1,
+      "alpha": 0.97,
+      "streak": 0.05
+    },
+    "ship": {
+      "aspect": 1.25,
+      "lift": 0.22,
+      "bob": 0.05,
+      "ghost": 0.95,
+      "ghostTint": "#8c867e",
+      "settle": 0.6,
+      "shadow": 0.55,
+      "alphaTest": 0.1,
+      "bow": 0.25,
+      "ghostGrow": 2
+    },
+    "square": {
+      "fall": 0.17,
+      "h0": 0.9,
+      "scale0": 1.3,
+      "lift": 0.08,
+      "settle": 0.16,
+      "shadow": 0.55
+    },
+    "strip": {
+      "drop": 0.32,
+      "h0": 0.5,
+      "lift": 0.09,
+      "shadow": 0.48
+    },
+    "shadow": {
+      "dir": [
+        0.5,
+        0.58
+      ],
+      "soft": 0.32,
+      "blurK": 0.45
+    },
+    "fonts": {
+      "card": "Baskerville, 'Big Caslon', Georgia, serif",
+      "type": "'American Typewriter', 'Courier New', monospace",
+      "engraved": "Baskerville, 'Big Caslon', Georgia, serif",
+      "cutout": [
+        {
+          "family": "'Bodoni 72'",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.82
+        },
+        {
+          "family": "Rockwell",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.78
+        },
+        {
+          "family": "Impact",
+          "weight": 400,
+          "style": "normal",
+          "k": 0.86
+        },
+        {
+          "family": "Didot",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.82
+        },
+        {
+          "family": "'American Typewriter'",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.78
+        },
+        {
+          "family": "'DIN Condensed'",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.92
+        },
+        {
+          "family": "Georgia",
+          "weight": 700,
+          "style": "italic",
+          "k": 0.8
+        },
+        {
+          "family": "'Futura'",
+          "weight": 800,
+          "style": "normal",
+          "k": 0.8
+        },
+        {
+          "family": "SuperClarendon",
+          "weight": 700,
+          "style": "normal",
+          "k": 0.74
+        }
+      ]
+    },
+    "caption": {
+      "x": 176,
+      "y": 20,
+      "w": 860,
+      "h": 150,
+      "pad": 34,
+      "rot": -1.1,
+      "cap": 58,
+      "weight": 700,
+      "color": "#1c1915",
+      "tagCap": 21,
+      "tagW": 112,
+      "tagH": 32,
+      "cps": 46,
+      "jitter": 0.25
+    },
+    "post": {
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 28,
+      "near": 2,
+      "far": 900,
+      "tilt": 15,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "serif",
+      "weight": 700,
+      "color": "#1b1814",
+      "height": 2
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.36,
+        "root": 98,
+        "brightness": 650
+      },
+      "room": {
+        "gain": 0.1
+      },
+      "key": {
+        "gain": 0.11
+      },
+      "slap": {
+        "gain": 0.42
+      },
+      "pen": {
+        "gain": 0.5
+      },
+      "fleet": {
+        "gain": 0.32,
+        "hz": 392,
+        "notes": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "step": 0.11
+      },
+      "bell": {
+        "gain": 0.34
+      }
+    },
+    "sfx": {
+      "enter": "paper",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "marimba",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "The camera looks almost straight down (15 degree tilt) at one big sheet and pans, pushes and pulls along the voyage.",
+      "A dashed ink line draws along the voyage at the speed of the lead ship; ship cut-outs ride its tip in convoy.",
+      "A lost ship stops where it was lost, settles flat onto the paper and fades to a ghost: dim, never removed.",
+      "Cut-out letter squares appear above the sheet and slap down one at a time; their shadows tighten as they land.",
+      "Felt-pen scribbles draw stroke by stroke; tape strips drop into place; the caption card types each line on."
+    ]
+  },
+  "scene": {
+    "id": "184-collage-atlas",
+    "style": "collage-atlas",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "sail",
+        "t": 0,
+        "dur": 3,
+        "label": "1519: five ships sail west"
+      },
+      {
+        "id": "south",
+        "t": 3,
+        "dur": 3,
+        "label": "South, to find a way round"
+      },
+      {
+        "id": "ocean",
+        "t": 6,
+        "dur": 3,
+        "label": "Across an ocean, unmapped"
+      },
+      {
+        "id": "captain",
+        "t": 9,
+        "dur": 3,
+        "label": "The captain dies here"
+      },
+      {
+        "id": "home",
+        "t": 12,
+        "dur": 3,
+        "label": "1522: one ship comes home"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          76.5,
+          54.4798,
+          -12.6022
+        ],
+        "target": [
+          76.5,
+          0,
+          -27.2
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.1,
+        "pos": [
+          76.5,
+          54.4799,
+          -12.6021
+        ],
+        "target": [
+          76.5,
+          0,
+          -27.2
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.2,
+        "pos": [
+          76.5,
+          54.4812,
+          -12.6018
+        ],
+        "target": [
+          76.5,
+          0,
+          -27.2
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.3,
+        "pos": [
+          76.5,
+          54.4846,
+          -12.6009
+        ],
+        "target": [
+          76.5,
+          0,
+          -27.2
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.4,
+        "pos": [
+          76.4947,
+          54.4913,
+          -12.5869
+        ],
+        "target": [
+          76.4947,
+          0,
+          -27.1879
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.5,
+        "pos": [
+          76.4796,
+          54.5024,
+          -12.5489
+        ],
+        "target": [
+          76.4796,
+          0,
+          -27.1527
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.6,
+        "pos": [
+          76.4553,
+          54.5188,
+          -12.4884
+        ],
+        "target": [
+          76.4553,
+          0,
+          -27.0967
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.7,
+        "pos": [
+          76.4228,
+          54.5418,
+          -12.4072
+        ],
+        "target": [
+          76.4228,
+          0,
+          -27.0216
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.8,
+        "pos": [
+          76.383,
+          54.5723,
+          -12.307
+        ],
+        "target": [
+          76.383,
+          0,
+          -26.9296
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 0.9,
+        "pos": [
+          76.3367,
+          54.6116,
+          -12.1895
+        ],
+        "target": [
+          76.3367,
+          0,
+          -26.8226
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "pos": [
+          76.2848,
+          54.6607,
+          -12.0563
+        ],
+        "target": [
+          76.2848,
+          0,
+          -26.7026
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.1,
+        "pos": [
+          76.2281,
+          54.7207,
+          -11.9093
+        ],
+        "target": [
+          76.2281,
+          0,
+          -26.5717
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.2,
+        "pos": [
+          76.1676,
+          54.7928,
+          -11.7501
+        ],
+        "target": [
+          76.1676,
+          0,
+          -26.4317
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.3,
+        "pos": [
+          76.104,
+          54.878,
+          -11.5803
+        ],
+        "target": [
+          76.104,
+          0,
+          -26.2848
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.4,
+        "pos": [
+          76.0383,
+          54.9776,
+          -11.4017
+        ],
+        "target": [
+          76.0383,
+          0,
+          -26.1329
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.5,
+        "pos": [
+          75.9712,
+          55.0928,
+          -11.2159
+        ],
+        "target": [
+          75.9712,
+          0,
+          -25.978
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.6,
+        "pos": [
+          75.9038,
+          55.2246,
+          -11.0247
+        ],
+        "target": [
+          75.9038,
+          0,
+          -25.822
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.7,
+        "pos": [
+          75.8367,
+          55.3744,
+          -10.8296
+        ],
+        "target": [
+          75.8367,
+          0,
+          -25.6671
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.8,
+        "pos": [
+          75.771,
+          55.5434,
+          -10.6324
+        ],
+        "target": [
+          75.771,
+          0,
+          -25.5152
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 1.9,
+        "pos": [
+          75.7074,
+          55.7328,
+          -10.4347
+        ],
+        "target": [
+          75.7074,
+          0,
+          -25.3683
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "pos": [
+          75.6469,
+          55.944,
+          -10.2382
+        ],
+        "target": [
+          75.6469,
+          0,
+          -25.2283
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.1,
+        "pos": [
+          75.5902,
+          56.1784,
+          -10.0444
+        ],
+        "target": [
+          75.5902,
+          0,
+          -25.0974
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.2,
+        "pos": [
+          75.5383,
+          56.4373,
+          -9.8551
+        ],
+        "target": [
+          75.5383,
+          0,
+          -24.9774
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.3,
+        "pos": [
+          75.492,
+          56.7222,
+          -9.6717
+        ],
+        "target": [
+          75.492,
+          0,
+          -24.8704
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.4,
+        "pos": [
+          75.4522,
+          57.0347,
+          -9.496
+        ],
+        "target": [
+          75.4522,
+          0,
+          -24.7784
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.5,
+        "pos": [
+          75.4197,
+          57.3762,
+          -9.3294
+        ],
+        "target": [
+          75.4197,
+          0,
+          -24.7033
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.6,
+        "pos": [
+          75.3976,
+          57.7486,
+          -9.1418
+        ],
+        "target": [
+          75.3976,
+          0,
+          -24.6155
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.7,
+        "pos": [
+          75.3807,
+          58.5325,
+          -8.6241
+        ],
+        "target": [
+          75.3807,
+          0,
+          -24.3079
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.8,
+        "pos": [
+          75.326,
+          60.0437,
+          -7.5993
+        ],
+        "target": [
+          75.326,
+          0,
+          -23.6879
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          75.1913,
+          62.1959,
+          -5.9672
+        ],
+        "target": [
+          75.1913,
+          0,
+          -22.6325
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "pos": [
+          74.9404,
+          64.9071,
+          -3.6109
+        ],
+        "target": [
+          74.9404,
+          0,
+          -21.0028
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.1,
+        "pos": [
+          74.5002,
+          68.0879,
+          -0.4412
+        ],
+        "target": [
+          74.5002,
+          0,
+          -18.6853
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.2,
+        "pos": [
+          73.822,
+          71.6319,
+          3.5789
+        ],
+        "target": [
+          73.822,
+          0,
+          -15.6148
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.3,
+        "pos": [
+          72.9856,
+          75.4072,
+          8.4073
+        ],
+        "target": [
+          72.9856,
+          0,
+          -11.798
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.4,
+        "pos": [
+          72.0895,
+          79.2501,
+          14.0924
+        ],
+        "target": [
+          72.0895,
+          0,
+          -7.1426
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.5,
+        "pos": [
+          70.8754,
+          82.962,
+          20.4483
+        ],
+        "target": [
+          70.8754,
+          0,
+          -1.7813
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          69.3188,
+          86.3102,
+          26.647
+        ],
+        "target": [
+          69.3188,
+          0,
+          3.5202
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.7,
+        "pos": [
+          67.9812,
+          89.0348,
+          32.5604
+        ],
+        "target": [
+          67.9812,
+          0,
+          8.7036
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.8,
+        "pos": [
+          66.3975,
+          90.8623,
+          38.2306
+        ],
+        "target": [
+          66.3975,
+          0,
+          13.8841
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 3.9,
+        "pos": [
+          64.2317,
+          91.526,
+          42.9731
+        ],
+        "target": [
+          64.2317,
+          0,
+          18.4487
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "pos": [
+          62.2431,
+          90.9993,
+          47.2631
+        ],
+        "target": [
+          62.2431,
+          0,
+          22.8799
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.1,
+        "pos": [
+          60.116,
+          89.5869,
+          51.2944
+        ],
+        "target": [
+          60.116,
+          0,
+          27.2897
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.2,
+        "pos": [
+          57.6589,
+          87.549,
+          54.9241
+        ],
+        "target": [
+          57.6589,
+          0,
+          31.4654
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.3,
+        "pos": [
+          55.3201,
+          85.1424,
+          58.4803
+        ],
+        "target": [
+          55.3201,
+          0,
+          35.6664
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.4,
+        "pos": [
+          53.079,
+          82.607,
+          61.93
+        ],
+        "target": [
+          53.079,
+          0,
+          39.7956
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.5,
+        "pos": [
+          50.9961,
+          80.1588,
+          65.2798
+        ],
+        "target": [
+          50.9961,
+          0,
+          43.8013
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          49.53,
+          77.9898,
+          68.6273
+        ],
+        "target": [
+          49.53,
+          0,
+          47.73
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.7,
+        "pos": [
+          47.639,
+          76.2717,
+          71.6211
+        ],
+        "target": [
+          47.639,
+          0,
+          51.1842
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.8,
+        "pos": [
+          45.4176,
+          74.7811,
+          73.9154
+        ],
+        "target": [
+          45.4176,
+          0,
+          53.8779
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 4.9,
+        "pos": [
+          43.4615,
+          73.281,
+          75.3462
+        ],
+        "target": [
+          43.4615,
+          0,
+          55.7106
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "pos": [
+          42.0499,
+          71.9052,
+          76.2076
+        ],
+        "target": [
+          42.0499,
+          0,
+          56.9406
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.1,
+        "pos": [
+          40.986,
+          70.7773,
+          76.7558
+        ],
+        "target": [
+          40.986,
+          0,
+          57.7911
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.2,
+        "pos": [
+          39.9999,
+          70.0149,
+          77.1368
+        ],
+        "target": [
+          39.9999,
+          0,
+          58.3764
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.3,
+        "pos": [
+          38.9647,
+          69.7341,
+          77.2959
+        ],
+        "target": [
+          38.9647,
+          0,
+          58.6107
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.4,
+        "pos": [
+          38.1274,
+          69.8428,
+          77.1479
+        ],
+        "target": [
+          38.1274,
+          0,
+          58.4336
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.5,
+        "pos": [
+          37.2746,
+          70.1769,
+          76.8332
+        ],
+        "target": [
+          37.2746,
+          0,
+          58.0294
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.6,
+        "pos": [
+          36.4116,
+          70.7506,
+          76.1482
+        ],
+        "target": [
+          36.4116,
+          0,
+          57.1906
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.7,
+        "pos": [
+          35.7315,
+          71.5805,
+          74.9723
+        ],
+        "target": [
+          35.7315,
+          0,
+          55.7923
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.8,
+        "pos": [
+          34.8769,
+          72.6865,
+          73.3715
+        ],
+        "target": [
+          34.8769,
+          0,
+          53.8952
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 5.9,
+        "pos": [
+          33.535,
+          74.0925,
+          71.443
+        ],
+        "target": [
+          33.535,
+          0,
+          51.59
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "pos": [
+          31.6753,
+          75.9937,
+          69.3519
+        ],
+        "target": [
+          31.6753,
+          0,
+          48.9895
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.1,
+        "pos": [
+          29.5684,
+          78.5093,
+          67.2644
+        ],
+        "target": [
+          29.5684,
+          0,
+          46.2279
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.2,
+        "pos": [
+          27.2748,
+          81.55,
+          65.0261
+        ],
+        "target": [
+          27.2748,
+          0,
+          43.1749
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.3,
+        "pos": [
+          25.0455,
+          85.0169,
+          62.6334
+        ],
+        "target": [
+          25.0455,
+          0,
+          39.8532
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.4,
+        "pos": [
+          22.6704,
+          88.794,
+          60.2201
+        ],
+        "target": [
+          22.6704,
+          0,
+          36.4279
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          20.0146,
+          92.7425,
+          57.8994
+        ],
+        "target": [
+          20.0146,
+          0,
+          33.0491
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.6,
+        "pos": [
+          17.0249,
+          96.6963,
+          55.6629
+        ],
+        "target": [
+          17.0249,
+          0,
+          29.7532
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.7,
+        "pos": [
+          13.6409,
+          100.4605,
+          53.491
+        ],
+        "target": [
+          13.6409,
+          0,
+          26.5727
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.8,
+        "pos": [
+          9.795,
+          103.8137,
+          51.3949
+        ],
+        "target": [
+          9.795,
+          0,
+          23.5781
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 6.9,
+        "pos": [
+          5.5596,
+          106.514,
+          49.2981
+        ],
+        "target": [
+          5.5596,
+          0,
+          20.7578
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "pos": [
+          1.0533,
+          108.3105,
+          47.0978
+        ],
+        "target": [
+          1.0533,
+          0,
+          18.0761
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.1,
+        "pos": [
+          -3.5926,
+          108.9595,
+          44.6751
+        ],
+        "target": [
+          -3.5926,
+          0,
+          15.4795
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.2,
+        "pos": [
+          -8.4724,
+          108.9575,
+          42.0716
+        ],
+        "target": [
+          -8.4724,
+          0,
+          12.8765
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.3,
+        "pos": [
+          -13.3858,
+          108.9433,
+          39.5841
+        ],
+        "target": [
+          -13.3858,
+          0,
+          10.3928
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.4,
+        "pos": [
+          -18.3299,
+          108.9049,
+          37.271
+        ],
+        "target": [
+          -18.3299,
+          0,
+          8.09
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.5,
+        "pos": [
+          -23.259,
+          108.83,
+          35.0972
+        ],
+        "target": [
+          -23.259,
+          0,
+          5.9363
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          -28.1455,
+          108.7068,
+          33.0687
+        ],
+        "target": [
+          -28.1455,
+          0,
+          3.9409
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.7,
+        "pos": [
+          -33.1517,
+          108.5231,
+          31.1307
+        ],
+        "target": [
+          -33.1517,
+          0,
+          2.052
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.8,
+        "pos": [
+          -37.8778,
+          108.2673,
+          29.4472
+        ],
+        "target": [
+          -37.8778,
+          0,
+          0.437
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 7.9,
+        "pos": [
+          -42.4681,
+          107.9279,
+          27.8965
+        ],
+        "target": [
+          -42.4681,
+          0,
+          -1.0227
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "pos": [
+          -46.7229,
+          107.4936,
+          26.5197
+        ],
+        "target": [
+          -46.7229,
+          0,
+          -2.2831
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.1,
+        "pos": [
+          -50.83,
+          106.9537,
+          25.2278
+        ],
+        "target": [
+          -50.83,
+          0,
+          -3.4304
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.2,
+        "pos": [
+          -54.7795,
+          106.2979,
+          24.0331
+        ],
+        "target": [
+          -54.7795,
+          0,
+          -4.4493
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.3,
+        "pos": [
+          -58.5583,
+          105.5167,
+          23.0818
+        ],
+        "target": [
+          -58.5583,
+          0,
+          -5.1913
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.4,
+        "pos": [
+          -62.1042,
+          104.6012,
+          22.392
+        ],
+        "target": [
+          -62.1042,
+          0,
+          -5.6358
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.5,
+        "pos": [
+          -65.3722,
+          103.3193,
+          21.7753
+        ],
+        "target": [
+          -65.3722,
+          0,
+          -5.909
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.6,
+        "pos": [
+          -68.3369,
+          101.5235,
+          21.1174
+        ],
+        "target": [
+          -68.3369,
+          0,
+          -6.0858
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.7,
+        "pos": [
+          -70.9645,
+          99.3331,
+          20.4206
+        ],
+        "target": [
+          -70.9645,
+          0,
+          -6.1956
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.8,
+        "pos": [
+          -73.2013,
+          96.8645,
+          19.7148
+        ],
+        "target": [
+          -73.2013,
+          0,
+          -6.2399
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 8.9,
+        "pos": [
+          -75.0764,
+          94.2282,
+          19.0044
+        ],
+        "target": [
+          -75.0764,
+          0,
+          -6.244
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "pos": [
+          -77.1475,
+          91.526,
+          18.3667
+        ],
+        "target": [
+          -77.1475,
+          0,
+          -6.1576
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.1,
+        "pos": [
+          -79.1305,
+          88.544,
+          17.6898
+        ],
+        "target": [
+          -79.1305,
+          0,
+          -6.0355
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.2,
+        "pos": [
+          -81.0579,
+          85.1429,
+          16.9453
+        ],
+        "target": [
+          -81.0579,
+          0,
+          -5.8687
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.3,
+        "pos": [
+          -82.8883,
+          81.5164,
+          16.1455
+        ],
+        "target": [
+          -82.8883,
+          0,
+          -5.6968
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.4,
+        "pos": [
+          -84.609,
+          77.8362,
+          15.3026
+        ],
+        "target": [
+          -84.609,
+          0,
+          -5.5535
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.5,
+        "pos": [
+          -86.2155,
+          74.2489,
+          14.4491
+        ],
+        "target": [
+          -86.2155,
+          0,
+          -5.4458
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.6,
+        "pos": [
+          -87.6976,
+          70.8765,
+          13.6244
+        ],
+        "target": [
+          -87.6976,
+          0,
+          -5.3669
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.7,
+        "pos": [
+          -89.0367,
+          67.8189,
+          12.8636
+        ],
+        "target": [
+          -89.0367,
+          0,
+          -5.3084
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.8,
+        "pos": [
+          -90.1845,
+          65.158,
+          12.1909
+        ],
+        "target": [
+          -90.1845,
+          0,
+          -5.2682
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 9.9,
+        "pos": [
+          -91.1338,
+          62.9631,
+          11.6347
+        ],
+        "target": [
+          -91.1338,
+          0,
+          -5.2362
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "pos": [
+          -91.8257,
+          61.2967,
+          11.2109
+        ],
+        "target": [
+          -91.8257,
+          0,
+          -5.2135
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.1,
+        "pos": [
+          -92.2003,
+          60.2218,
+          10.9348
+        ],
+        "target": [
+          -92.2003,
+          0,
+          -5.2016
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.2,
+        "pos": [
+          -92.25,
+          59.7264,
+          10.8036
+        ],
+        "target": [
+          -92.25,
+          0,
+          -5.2
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.3,
+        "pos": [
+          -92.2444,
+          59.3628,
+          10.7096
+        ],
+        "target": [
+          -92.2444,
+          0,
+          -5.1966
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.4,
+        "pos": [
+          -92.2285,
+          59.0479,
+          10.6347
+        ],
+        "target": [
+          -92.2285,
+          0,
+          -5.1871
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.5,
+        "pos": [
+          -92.2039,
+          58.7776,
+          10.5771
+        ],
+        "target": [
+          -92.2039,
+          0,
+          -5.1723
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.6,
+        "pos": [
+          -92.1719,
+          58.5483,
+          10.5348
+        ],
+        "target": [
+          -92.1719,
+          0,
+          -5.1531
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.7,
+        "pos": [
+          -92.134,
+          58.3563,
+          10.5061
+        ],
+        "target": [
+          -92.134,
+          0,
+          -5.1304
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.8,
+        "pos": [
+          -92.0918,
+          58.198,
+          10.489
+        ],
+        "target": [
+          -92.0918,
+          0,
+          -5.1051
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 10.9,
+        "pos": [
+          -92.0466,
+          58.0702,
+          10.4819
+        ],
+        "target": [
+          -92.0466,
+          0,
+          -5.078
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "pos": [
+          -92,
+          57.9693,
+          10.4828
+        ],
+        "target": [
+          -92,
+          0,
+          -5.05
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.1,
+        "pos": [
+          -91.9534,
+          57.8922,
+          10.4901
+        ],
+        "target": [
+          -91.9534,
+          0,
+          -5.022
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.2,
+        "pos": [
+          -91.9082,
+          57.8355,
+          10.5021
+        ],
+        "target": [
+          -91.9082,
+          0,
+          -4.9949
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.3,
+        "pos": [
+          -91.866,
+          57.7962,
+          10.5169
+        ],
+        "target": [
+          -91.866,
+          0,
+          -4.9696
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.4,
+        "pos": [
+          -91.8281,
+          57.771,
+          10.5328
+        ],
+        "target": [
+          -91.8281,
+          0,
+          -4.9469
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.5,
+        "pos": [
+          -91.7961,
+          57.7567,
+          10.5482
+        ],
+        "target": [
+          -91.7961,
+          0,
+          -4.9277
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.6,
+        "pos": [
+          -91.7715,
+          57.7503,
+          10.5613
+        ],
+        "target": [
+          -91.7715,
+          0,
+          -4.9129
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.7,
+        "pos": [
+          -91.7556,
+          57.7486,
+          10.5703
+        ],
+        "target": [
+          -91.7556,
+          0,
+          -4.9034
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.8,
+        "pos": [
+          -91.7486,
+          57.958,
+          10.6299
+        ],
+        "target": [
+          -91.7486,
+          0,
+          -4.8999
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 11.9,
+        "pos": [
+          -91.6443,
+          59.5878,
+          11.0733
+        ],
+        "target": [
+          -91.6443,
+          0,
+          -4.8932
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "pos": [
+          -91.0136,
+          62.789,
+          11.9714
+        ],
+        "target": [
+          -91.0136,
+          0,
+          -4.8529
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.1,
+        "pos": [
+          -89.2303,
+          67.588,
+          13.3713
+        ],
+        "target": [
+          -89.2303,
+          0,
+          -4.7388
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.2,
+        "pos": [
+          -85.6972,
+          74.0788,
+          15.3365
+        ],
+        "target": [
+          -85.6972,
+          0,
+          -4.5129
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.3,
+        "pos": [
+          -80.03,
+          82.4014,
+          17.929
+        ],
+        "target": [
+          -80.03,
+          0,
+          -4.1504
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.4,
+        "pos": [
+          -69.6925,
+          92.7194,
+          21.1964
+        ],
+        "target": [
+          -69.6925,
+          0,
+          -3.6477
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.5,
+        "pos": [
+          -56.085,
+          105.1913,
+          25.1623
+        ],
+        "target": [
+          -56.085,
+          0,
+          -3.0236
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.6,
+        "pos": [
+          -51.3714,
+          119.9336,
+          29.8186
+        ],
+        "target": [
+          -51.3714,
+          0,
+          -2.3175
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.7,
+        "pos": [
+          -39.8786,
+          136.9719,
+          35.119
+        ],
+        "target": [
+          -39.8786,
+          0,
+          -1.5825
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.8,
+        "pos": [
+          -28.8387,
+          156.1817,
+          40.9724
+        ],
+        "target": [
+          -28.8387,
+          0,
+          -0.8764
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.9,
+        "pos": [
+          -19.0812,
+          177.2211,
+          47.2339
+        ],
+        "target": [
+          -19.0812,
+          0,
+          -0.2523
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13,
+        "pos": [
+          -11.22,
+          199.4644,
+          53.6968
+        ],
+        "target": [
+          -11.22,
+          0,
+          0.2504
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.1,
+        "pos": [
+          -5.5528,
+          221.9518,
+          60.0847
+        ],
+        "target": [
+          -5.5528,
+          0,
+          0.6129
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.2,
+        "pos": [
+          -2.0197,
+          243.3734,
+          66.0506
+        ],
+        "target": [
+          -2.0197,
+          0,
+          0.8388
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.3,
+        "pos": [
+          -0.2364,
+          262.1123,
+          71.1857
+        ],
+        "target": [
+          -0.2364,
+          0,
+          0.9529
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.4,
+        "pos": [
+          0.3943,
+          276.3628,
+          75.0444
+        ],
+        "target": [
+          0.3943,
+          0,
+          0.9932
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.5,
+        "pos": [
+          0.4986,
+          284.3335,
+          77.1868
+        ],
+        "target": [
+          0.4986,
+          0,
+          0.9999
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.6,
+        "pos": [
+          0.5,
+          285.5827,
+          77.5216
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.7,
+        "pos": [
+          0.5,
+          285.7779,
+          77.574
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.8,
+        "pos": [
+          0.5,
+          285.9455,
+          77.6189
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.9,
+        "pos": [
+          0.5,
+          286.0874,
+          77.6569
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14,
+        "pos": [
+          0.5,
+          286.2057,
+          77.6886
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.1,
+        "pos": [
+          0.5,
+          286.3027,
+          77.7146
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.2,
+        "pos": [
+          0.5,
+          286.3803,
+          77.7354
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.3,
+        "pos": [
+          0.5,
+          286.4408,
+          77.7516
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.4,
+        "pos": [
+          0.5,
+          286.4862,
+          77.7638
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.5,
+        "pos": [
+          0.5,
+          286.5188,
+          77.7725
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.6,
+        "pos": [
+          0.5,
+          286.5407,
+          77.7783
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.7,
+        "pos": [
+          0.5,
+          286.5539,
+          77.7819
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.8,
+        "pos": [
+          0.5,
+          286.5607,
+          77.7837
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.9,
+        "pos": [
+          0.5,
+          286.5632,
+          77.7844
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0.5,
+          286.5636,
+          77.7845
+        ],
+        "target": [
+          0.5,
+          0,
+          1
+        ],
+        "fov": 28,
+        "ease": "linear"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.36,
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          15
+        ],
+        "attack": 1,
+        "release": 2,
+        "brightness": 650,
+        "seed": 3
+      },
+      {
+        "t": 0.001,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1000
+      },
+      {
+        "t": 0.04,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1001
+      },
+      {
+        "t": 0.05,
+        "type": "paper",
+        "dur": 1.4,
+        "density": 0.18,
+        "gain": 0.1,
+        "pitch": 0.7,
+        "seed": 11
+      },
+      {
+        "t": 0.064,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1002
+      },
+      {
+        "t": 0.085,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1003
+      },
+      {
+        "t": 0.108,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1004
+      },
+      {
+        "t": 0.15,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1005
+      },
+      {
+        "t": 0.174,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1006
+      },
+      {
+        "t": 0.197,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1007
+      },
+      {
+        "t": 0.217,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1008
+      },
+      {
+        "t": 0.35,
+        "type": "marimba",
+        "hz": 392,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.3,
+        "seed": 300
+      },
+      {
+        "t": 0.46,
+        "type": "marimba",
+        "hz": 440.0051229372742,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.15,
+        "seed": 301
+      },
+      {
+        "t": 0.57,
+        "type": "marimba",
+        "hz": 493.8890515587903,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0,
+        "seed": 302
+      },
+      {
+        "t": 0.6,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2000
+      },
+      {
+        "t": 0.6,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2100
+      },
+      {
+        "t": 0.65,
+        "type": "paper",
+        "dur": 0.22,
+        "density": 0.6,
+        "gain": 0.26,
+        "pitch": 1.2,
+        "seed": 2200
+      },
+      {
+        "t": 0.68,
+        "type": "marimba",
+        "hz": 587.3363741356592,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0.14999999999999997,
+        "seed": 303
+      },
+      {
+        "t": 0.74,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2001
+      },
+      {
+        "t": 0.74,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2101
+      },
+      {
+        "t": 0.79,
+        "type": "marimba",
+        "hz": 659.2627895589122,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0.3,
+        "seed": 304
+      },
+      {
+        "t": 0.88,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2002
+      },
+      {
+        "t": 0.88,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2102
+      },
+      {
+        "t": 1.02,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2003
+      },
+      {
+        "t": 1.02,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2103
+      },
+      {
+        "t": 2.97,
+        "type": "clack",
+        "gain": 0.16,
+        "pitch": 0.8,
+        "seed": 91
+      },
+      {
+        "t": 3,
+        "type": "paper",
+        "dur": 1.4,
+        "density": 0.18,
+        "gain": 0.1,
+        "pitch": 0.7,
+        "seed": 12
+      },
+      {
+        "t": 3,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1100
+      },
+      {
+        "t": 3.022,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1101
+      },
+      {
+        "t": 3.046,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1102
+      },
+      {
+        "t": 3.072,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1103
+      },
+      {
+        "t": 3.096,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1104
+      },
+      {
+        "t": 3.113,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1105
+      },
+      {
+        "t": 3.187,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1106
+      },
+      {
+        "t": 3.208,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1107
+      },
+      {
+        "t": 3.244,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1108
+      },
+      {
+        "t": 3.269,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1109
+      },
+      {
+        "t": 3.292,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1110
+      },
+      {
+        "t": 3.317,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1111
+      },
+      {
+        "t": 3.354,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1112
+      },
+      {
+        "t": 3.393,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1113
+      },
+      {
+        "t": 3.414,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1114
+      },
+      {
+        "t": 3.436,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1115
+      },
+      {
+        "t": 3.48,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1116
+      },
+      {
+        "t": 3.503,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1117
+      },
+      {
+        "t": 3.53,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1118
+      },
+      {
+        "t": 3.548,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1119
+      },
+      {
+        "t": 3.565,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1120
+      },
+      {
+        "t": 4.56,
+        "type": "penScratch",
+        "dur": 0.58,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2300
+      },
+      {
+        "t": 5.05,
+        "type": "paper",
+        "dur": 0.22,
+        "density": 0.6,
+        "gain": 0.26,
+        "pitch": 1.2,
+        "seed": 2201
+      },
+      {
+        "t": 5.12,
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2301
+      },
+      {
+        "t": 5.25,
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2302
+      },
+      {
+        "t": 5.67,
+        "type": "marimba",
+        "hz": 392,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.3,
+        "seed": 320
+      },
+      {
+        "t": 5.75,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.3,
+        "pitch": 0.7,
+        "gain": 0.16,
+        "seed": 41
+      },
+      {
+        "t": 5.78,
+        "type": "marimba",
+        "hz": 440.0051229372742,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.15,
+        "seed": 321
+      },
+      {
+        "t": 5.89,
+        "type": "marimba",
+        "hz": 493.8890515587903,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0,
+        "seed": 322
+      },
+      {
+        "t": 5.9,
+        "type": "paper",
+        "dur": 1.4,
+        "density": 0.18,
+        "gain": 0.1,
+        "pitch": 0.7,
+        "seed": 13
+      },
+      {
+        "t": 5.97,
+        "type": "clack",
+        "gain": 0.16,
+        "pitch": 0.8,
+        "seed": 92
+      },
+      {
+        "t": 6,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1200
+      },
+      {
+        "t": 6,
+        "type": "marimba",
+        "hz": 587.3363741356592,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0.14999999999999997,
+        "seed": 323
+      },
+      {
+        "t": 6.024,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1201
+      },
+      {
+        "t": 6.043,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1202
+      },
+      {
+        "t": 6.061,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1203
+      },
+      {
+        "t": 6.082,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1204
+      },
+      {
+        "t": 6.099,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1205
+      },
+      {
+        "t": 6.136,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1206
+      },
+      {
+        "t": 6.163,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1207
+      },
+      {
+        "t": 6.202,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1208
+      },
+      {
+        "t": 6.225,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1209
+      },
+      {
+        "t": 6.245,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1210
+      },
+      {
+        "t": 6.264,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1211
+      },
+      {
+        "t": 6.283,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1212
+      },
+      {
+        "t": 6.304,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1213
+      },
+      {
+        "t": 6.382,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1214
+      },
+      {
+        "t": 6.407,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1215
+      },
+      {
+        "t": 6.427,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1216
+      },
+      {
+        "t": 6.445,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1217
+      },
+      {
+        "t": 6.464,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1218
+      },
+      {
+        "t": 6.491,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1219
+      },
+      {
+        "t": 6.517,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1220
+      },
+      {
+        "t": 6.535,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1221
+      },
+      {
+        "t": 7.2,
+        "type": "paper",
+        "dur": 0.22,
+        "density": 0.6,
+        "gain": 0.26,
+        "pitch": 1.2,
+        "seed": 2202
+      },
+      {
+        "t": 7.37,
+        "type": "marimba",
+        "hz": 392,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.3,
+        "seed": 330
+      },
+      {
+        "t": 7.48,
+        "type": "marimba",
+        "hz": 440.0051229372742,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.15,
+        "seed": 331
+      },
+      {
+        "t": 7.59,
+        "type": "marimba",
+        "hz": 493.8890515587903,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": 0,
+        "seed": 332
+      },
+      {
+        "t": 8.97,
+        "type": "clack",
+        "gain": 0.16,
+        "pitch": 0.8,
+        "seed": 93
+      },
+      {
+        "t": 9,
+        "type": "paper",
+        "dur": 1.4,
+        "density": 0.18,
+        "gain": 0.1,
+        "pitch": 0.7,
+        "seed": 14
+      },
+      {
+        "t": 9,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1300
+      },
+      {
+        "t": 9.019,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1301
+      },
+      {
+        "t": 9.036,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1302
+      },
+      {
+        "t": 9.05,
+        "type": "chime",
+        "dur": 2.6,
+        "notes": 3,
+        "pitch": 0.4,
+        "gain": 0.34,
+        "seed": 77
+      },
+      {
+        "t": 9.067,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1303
+      },
+      {
+        "t": 9.088,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1304
+      },
+      {
+        "t": 9.11,
+        "type": "marimba",
+        "hz": 392,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.3,
+        "seed": 340
+      },
+      {
+        "t": 9.113,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1305
+      },
+      {
+        "t": 9.133,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1306
+      },
+      {
+        "t": 9.156,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1307
+      },
+      {
+        "t": 9.18,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1308
+      },
+      {
+        "t": 9.198,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1309
+      },
+      {
+        "t": 9.22,
+        "type": "marimba",
+        "hz": 440.0051229372742,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.15,
+        "seed": 341
+      },
+      {
+        "t": 9.227,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1310
+      },
+      {
+        "t": 9.244,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1311
+      },
+      {
+        "t": 9.27,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1312
+      },
+      {
+        "t": 9.291,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1313
+      },
+      {
+        "t": 9.327,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1314
+      },
+      {
+        "t": 9.352,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1315
+      },
+      {
+        "t": 9.369,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1316
+      },
+      {
+        "t": 9.386,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1317
+      },
+      {
+        "t": 9.55,
+        "type": "paper",
+        "dur": 0.22,
+        "density": 0.6,
+        "gain": 0.26,
+        "pitch": 1.2,
+        "seed": 2203
+      },
+      {
+        "t": 9.7,
+        "type": "penScratch",
+        "dur": 0.2,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2303
+      },
+      {
+        "t": 9.95,
+        "type": "penScratch",
+        "dur": 0.2,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2304
+      },
+      {
+        "t": 10.25,
+        "type": "penScratch",
+        "dur": 0.6,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2305
+      },
+      {
+        "t": 10.35,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2004
+      },
+      {
+        "t": 10.35,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2104
+      },
+      {
+        "t": 10.49,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2005
+      },
+      {
+        "t": 10.49,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2105
+      },
+      {
+        "t": 10.63,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2006
+      },
+      {
+        "t": 10.63,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2106
+      },
+      {
+        "t": 10.77,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2007
+      },
+      {
+        "t": 10.77,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.16,
+        "pitch": 2.4,
+        "seed": 2107
+      },
+      {
+        "t": 10.95,
+        "type": "penScratch",
+        "dur": 0.55,
+        "speed": 1.6,
+        "pitch": 1.45,
+        "gain": 0.5,
+        "seed": 2306
+      },
+      {
+        "t": 11.8,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.7,
+        "pitch": 0.6,
+        "gain": 0.2,
+        "seed": 43
+      },
+      {
+        "t": 11.85,
+        "type": "paper",
+        "dur": 1.4,
+        "density": 0.18,
+        "gain": 0.1,
+        "pitch": 0.7,
+        "seed": 15
+      },
+      {
+        "t": 11.97,
+        "type": "clack",
+        "gain": 0.16,
+        "pitch": 0.8,
+        "seed": 94
+      },
+      {
+        "t": 12,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1400
+      },
+      {
+        "t": 12.025,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1401
+      },
+      {
+        "t": 12.046,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1402
+      },
+      {
+        "t": 12.07,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1403
+      },
+      {
+        "t": 12.09,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1404
+      },
+      {
+        "t": 12.135,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1405
+      },
+      {
+        "t": 12.159,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1406
+      },
+      {
+        "t": 12.181,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1407
+      },
+      {
+        "t": 12.223,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1408
+      },
+      {
+        "t": 12.246,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1409
+      },
+      {
+        "t": 12.272,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1,
+        "seed": 1410
+      },
+      {
+        "t": 12.289,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.88,
+        "seed": 1411
+      },
+      {
+        "t": 12.323,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.0899999999999999,
+        "seed": 1412
+      },
+      {
+        "t": 12.348,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.97,
+        "seed": 1413
+      },
+      {
+        "t": 12.367,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.85,
+        "seed": 1414
+      },
+      {
+        "t": 12.39,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.06,
+        "seed": 1415
+      },
+      {
+        "t": 12.415,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.94,
+        "seed": 1416
+      },
+      {
+        "t": 12.455,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.15,
+        "seed": 1417
+      },
+      {
+        "t": 12.48,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.03,
+        "seed": 1418
+      },
+      {
+        "t": 12.504,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 0.9099999999999999,
+        "seed": 1419
+      },
+      {
+        "t": 12.526,
+        "type": "click",
+        "gain": 0.11,
+        "pitch": 1.12,
+        "seed": 1420
+      },
+      {
+        "t": 12.56,
+        "type": "marimba",
+        "hz": 392,
+        "dur": 0.9,
+        "decay": 0.32,
+        "gain": 0.32,
+        "pan": -0.3,
+        "seed": 350
+      },
+      {
+        "t": 13.15,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2008
+      },
+      {
+        "t": 13.15,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2108
+      },
+      {
+        "t": 13.25,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2009
+      },
+      {
+        "t": 13.25,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2109
+      },
+      {
+        "t": 13.35,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2010
+      },
+      {
+        "t": 13.35,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2110
+      },
+      {
+        "t": 13.45,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2011
+      },
+      {
+        "t": 13.45,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2111
+      },
+      {
+        "t": 13.55,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2012
+      },
+      {
+        "t": 13.55,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2112
+      },
+      {
+        "t": 13.65,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2013
+      },
+      {
+        "t": 13.65,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2113
+      },
+      {
+        "t": 13.75,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2014
+      },
+      {
+        "t": 13.75,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2114
+      },
+      {
+        "t": 13.85,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2015
+      },
+      {
+        "t": 13.85,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2115
+      },
+      {
+        "t": 13.95,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2016
+      },
+      {
+        "t": 13.95,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2116
+      },
+      {
+        "t": 14.05,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2017
+      },
+      {
+        "t": 14.05,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2117
+      },
+      {
+        "t": 14.15,
+        "type": "paper",
+        "dur": 0.1,
+        "density": 0.95,
+        "gain": 0.42,
+        "pitch": 1.5,
+        "seed": 2018
+      },
+      {
+        "t": 14.15,
+        "type": "thud",
+        "dur": 0.14,
+        "gain": 0.20800000000000002,
+        "pitch": 2.4,
+        "seed": 2118
+      },
+      {
+        "t": 14.3,
+        "type": "chime",
+        "dur": 1.4,
+        "notes": 4,
+        "pitch": 1,
+        "gain": 0.14,
+        "seed": 51
+      }
+    ],
+    "duck": [],
+    "notes": null
+  }
+}

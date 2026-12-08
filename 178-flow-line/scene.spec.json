@@ -1,0 +1,1463 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "flow-line",
+    "name": "Flow Line",
+    "description": "A dusty, desaturated terrain slab standing in for satellite imagery (sand, pale rock, soft relief, a deep navy sea along the south edge), seen from an oblique camera. A thick glowing mid-blue river ribbon lies in its carved valley from a mountain source to the sea; small solid blue triangles on the banks point downstream; three invented countries are split by hairline borders and named in big semi-transparent wide-tracked white caps floating over the land. Coral dam bars stamp across the river and the ribbon steps thinner below each one (an exact integer flow budget), the dry bed showing either side and the fertile strip fading where less water arrives.",
+    "palette": {
+      "bg": "#262626",
+      "sand": "#d9ceb7",
+      "sandDark": "#bfb196",
+      "sandWarm": "#cdbb98",
+      "rock": "#dedad2",
+      "rockDark": "#9d9282",
+      "bed": "#e6dece",
+      "fertile": "#a3a582",
+      "beach": "#e2d8c3",
+      "seaDeep": "#232c3e",
+      "seaShelf": "#3a5270",
+      "surf": "#8c9aa6",
+      "water": "#3d9bcb",
+      "waterCore": "#bfe6ff",
+      "marker": "#3a8fc4",
+      "dam": "#f0645a",
+      "border": "#3a3733",
+      "name": "#ffffff",
+      "cream": "#efe9d6",
+      "accent": "#e88a1c",
+      "plate": "#262626",
+      "plateText": "#efe9d6"
+    },
+    "world": {
+      "background": "#262626",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "marker": {
+        "type": "standard",
+        "baseColor": "#3a8fc4",
+        "roughness": 0.5,
+        "metalness": 0,
+        "emission": {
+          "color": "#3a8fc4",
+          "strength": 0.35
+        }
+      },
+      "dam": {
+        "type": "standard",
+        "baseColor": "#f0645a",
+        "roughness": 0.45,
+        "metalness": 0,
+        "emission": {
+          "color": "#f0645a",
+          "strength": 0.3
+        }
+      },
+      "ring": {
+        "type": "basic",
+        "baseColor": "#e88a1c"
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#f2efe8",
+        "groundColor": "#8f8472",
+        "intensity": 0.75
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff4e2",
+        "intensity": 2.45,
+        "position": [
+          -9,
+          9.5,
+          -4.5
+        ],
+        "target": [
+          0,
+          0,
+          -0.5
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 4096,
+          "extent": 9.5,
+          "near": 2,
+          "far": 40,
+          "bias": -0.0004,
+          "normalBias": 0.02
+        }
+      }
+    ],
+    "plan": {
+      "seed": 178,
+      "map": {
+        "x0": -10,
+        "x1": 12.5,
+        "z0": -10.5,
+        "z1": 7.2,
+        "cell": 0.03
+      },
+      "sea": {
+        "level": 0,
+        "coastZ": 2.75,
+        "waves": [
+          [
+            0.3,
+            0.31
+          ],
+          [
+            0.14,
+            0.83
+          ],
+          [
+            0.05,
+            2.1
+          ]
+        ],
+        "shelf": 0.28,
+        "deep": -0.14
+      },
+      "plain": {
+        "base": 0.016,
+        "rise": 0.09,
+        "cap": 0.36,
+        "noise": {
+          "amp": 0.045,
+          "scale": 1.4,
+          "octaves": 4,
+          "seed": 1781
+        }
+      },
+      "mountains": {
+        "zStart": -2,
+        "zFull": -4.3,
+        "amp": 0.85,
+        "base": 0.1,
+        "scale": 2,
+        "octaves": 4,
+        "seed": 1782,
+        "valleyClear": 0.7,
+        "crease": 0.004
+      },
+      "hills": [
+        {
+          "c": [
+            -4.4,
+            -0.3
+          ],
+          "amp": 0.13,
+          "s": [
+            1,
+            0.7
+          ]
+        },
+        {
+          "c": [
+            3.1,
+            -0.7
+          ],
+          "amp": 0.12,
+          "s": [
+            1.2,
+            0.8
+          ]
+        },
+        {
+          "c": [
+            4.2,
+            1.5
+          ],
+          "amp": 0.05,
+          "s": [
+            1.1,
+            0.5
+          ]
+        },
+        {
+          "c": [
+            -4.6,
+            1.7
+          ],
+          "amp": 0.06,
+          "s": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "c": [
+            -1.2,
+            2.1
+          ],
+          "amp": 0.12,
+          "s": [
+            0.9,
+            0.6
+          ]
+        }
+      ],
+      "valley": {
+        "guide": [
+          [
+            -1.6,
+            -4.6
+          ],
+          [
+            -1,
+            -3.7
+          ],
+          [
+            -1.5,
+            -2.8
+          ],
+          [
+            -0.7,
+            -1.95
+          ],
+          [
+            0.3,
+            -1.45
+          ],
+          [
+            0.1,
+            -0.55
+          ],
+          [
+            -0.7,
+            0.15
+          ],
+          [
+            -0.4,
+            0.95
+          ],
+          [
+            0.45,
+            1.5
+          ],
+          [
+            0.8,
+            2.15
+          ],
+          [
+            1,
+            2.75
+          ],
+          [
+            1.1,
+            3.5
+          ]
+        ],
+        "jitter": 0.14,
+        "width": 1,
+        "widthMtn": 0.55,
+        "depth": 0.1,
+        "keep": 0.8,
+        "thalweg": {
+          "width": 0.2,
+          "depth": 0.06
+        }
+      },
+      "search": {
+        "flat": 0.06,
+        "low": 3,
+        "rise": 40
+      },
+      "path": {
+        "extend": 0.45,
+        "chaikin": 2,
+        "step": 0.01,
+        "box": 8,
+        "passes": 3,
+        "levelBox": 6
+      },
+      "channel": {
+        "floor": 0.19,
+        "bankW": 0.12,
+        "bankH": 0.06,
+        "under": 0.006,
+        "sink": 0.004,
+        "dryAboveSea": 0.004,
+        "seaLift": 0.002,
+        "mouthFan": 0.2,
+        "mouthLen": 0.8,
+        "outer": 0.8,
+        "outerK": 0.45,
+        "smooth": 0.04
+      },
+      "fertile": {
+        "reach": 0.9
+      },
+      "ribbon": {
+        "w0": 0.28,
+        "taper0": 0.55,
+        "taperLen": 0.35,
+        "lift": 0.0025
+      },
+      "budget": {
+        "start": 100,
+        "dams": [
+          {
+            "at": 0.17,
+            "keep": 35,
+            "country": 0
+          },
+          {
+            "at": 0.335,
+            "keep": 25,
+            "country": 0
+          },
+          {
+            "at": 0.585,
+            "keep": 25,
+            "country": 1
+          }
+        ]
+      },
+      "front": {
+        "speed": 2.6,
+        "soft": 0.14
+      },
+      "reservoir": {
+        "len": 0.85,
+        "extra": 0.26,
+        "rise": 0.045,
+        "dur": 0.9,
+        "shape": 0.6
+      },
+      "borders": [
+        {
+          "at": 0.45,
+          "tilt": 0.08,
+          "wiggle": 0.22,
+          "scale": 1.1,
+          "seed": 21
+        },
+        {
+          "at": 0.7,
+          "tilt": -0.06,
+          "wiggle": 0.2,
+          "scale": 1,
+          "seed": 22
+        }
+      ],
+      "borderStep": 0.03,
+      "borderLift": 0.016,
+      "markers": {
+        "every": 0.38,
+        "offset": 0.15,
+        "size": 0.2,
+        "clearDam": 0.24,
+        "clearBorder": 0.1,
+        "start": 0.3,
+        "end": 0.3,
+        "lift": 0.012
+      },
+      "nameYaw": -0.62,
+      "names": [
+        {
+          "text": "TAVRO",
+          "x": 2.5,
+          "z": -1.8,
+          "halfW": 1.05,
+          "halfD": 0.18,
+          "float": 0.05
+        },
+        {
+          "text": "KELMI",
+          "x": -2.75,
+          "z": -0.4,
+          "halfW": 1.05,
+          "halfD": 0.18,
+          "float": 0.05
+        },
+        {
+          "text": "BENNA",
+          "x": 2.35,
+          "z": 1.85,
+          "halfW": 1.05,
+          "halfD": 0.18,
+          "float": 0.05
+        }
+      ]
+    },
+    "look": {
+      "patch": 1.7,
+      "patchMix": 0.85,
+      "warmMix": 0.6,
+      "rockFrom": 0.32,
+      "rockTo": 0.85,
+      "steep": [
+        0.45,
+        1.3
+      ],
+      "steepMix": 0.65,
+      "beach": 0.03,
+      "fertile": {
+        "bed": 0.19,
+        "inner": 0.24,
+        "outer": 0.62,
+        "mix": 0.45,
+        "min": 0.12
+      },
+      "wash": {
+        "mix": 0.5,
+        "emit": 0.1
+      },
+      "dim": {
+        "mix": 0.6,
+        "tone": 0.6
+      },
+      "river": {
+        "haloWidth": 0.04,
+        "halo": 0.018,
+        "haloAlpha": 0.45,
+        "fade": 0.32,
+        "flowSpeed": 0.45,
+        "streak": 0.42,
+        "streakAmt": 0.3,
+        "coreGain": 0.6,
+        "emit": 1.3,
+        "headGlow": 1,
+        "lakeDeep": 0.22
+      },
+      "sea": {
+        "shelf": 0.9,
+        "surf": 0.035
+      },
+      "beachFlat": 0.03,
+      "markerThick": 0.018,
+      "markerDim": 0.6,
+      "cavity": {
+        "k": 0.035,
+        "max": 5
+      },
+      "detail": {
+        "fine": 0.55,
+        "coarse": 2.4,
+        "fineAmt": 0.075,
+        "coarseAmt": 0.08
+      },
+      "dam": {
+        "overhang": 0.14,
+        "height": 0.075,
+        "thick": 0.065,
+        "radius": 0.012,
+        "sink": 0.004,
+        "ring0": 0.12,
+        "ring1": 0.42,
+        "ringDur": 0.55
+      },
+      "border": {
+        "width": 2,
+        "level": 1
+      },
+      "names": {
+        "fontPx": 160,
+        "tracking": 0.32,
+        "height": 0.55,
+        "opacity": 0.66,
+        "washBoost": 0.35,
+        "dimDrop": 0.3
+      },
+      "ring": {
+        "ahead": 0.12,
+        "radius": 0.42,
+        "width": 0.12,
+        "opacity": 0.95
+      }
+    },
+    "post": {
+      "bloom": {
+        "strength": 0.55,
+        "radius": 0.5,
+        "threshold": 1.15
+      },
+      "vignette": {
+        "darkness": 0.18,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.3,
+      "far": 90,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.4
+    },
+    "caption": {
+      "x": 150,
+      "y": 934,
+      "w": 820,
+      "h": 92,
+      "cap": 62,
+      "weight": 800,
+      "font": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "plate": "#262626",
+      "text": "#efe9d6",
+      "mark": "#3d9bcb",
+      "popRise": 10,
+      "popAlpha": 0.6
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "marimba",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "The river ribbon draws from the source to the sea at an even speed (pure function of t).",
+      "Bank triangles pop in (0.3 s soft outBack) in downstream order; their times come from arc length.",
+      "Each dam bar drops 0.22 s and lands with a short squash; its cut then travels downstream at a constant speed and the ribbon below steps to the next integer of the budget.",
+      "Tints cross-fade over about 1 s: the upstream country washes toward cream, the downstream one dims to its own muted tone.",
+      "Camera: slow oblique flyover drifting downstream, a push to the first dam, a settle to a near top-down wide."
+    ]
+  },
+  "scene": {
+    "id": "178-flow-line",
+    "style": "flow-line",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "river",
+        "t": 0,
+        "dur": 3,
+        "label": "A river, source to sea"
+      },
+      {
+        "id": "arrows",
+        "t": 3,
+        "dur": 3,
+        "label": "Arrows show the way down"
+      },
+      {
+        "id": "dam",
+        "t": 6,
+        "dur": 3,
+        "label": "A dam upstream"
+      },
+      {
+        "id": "more",
+        "t": 9,
+        "dur": 3,
+        "label": "Then another, and another"
+      },
+      {
+        "id": "sea",
+        "t": 12,
+        "dur": 3,
+        "label": "Less reaches the sea"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -4.0907,
+          8.1899,
+          4.1939
+        ],
+        "target": [
+          -0.3575,
+          -0.1872,
+          -0.3294
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -3.9089,
+          8.2986,
+          4.2642
+        ],
+        "target": [
+          -0.3451,
+          -0.183,
+          -0.3276
+        ],
+        "fov": 32,
+        "ease": "linear"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          -3.2119,
+          8.1637,
+          4.3467
+        ],
+        "target": [
+          -0.0255,
+          -0.077,
+          -0.0235
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 5.95,
+        "pos": [
+          -1.6593,
+          4.5408,
+          0.0726
+        ],
+        "target": [
+          -0.996,
+          0.1991,
+          -2.8938
+        ],
+        "fov": 32,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 7.2,
+        "pos": [
+          -1.6593,
+          4.5408,
+          0.0726
+        ],
+        "target": [
+          -0.996,
+          0.1991,
+          -2.8938
+        ],
+        "fov": 32,
+        "ease": "linear"
+      },
+      {
+        "t": 8.4,
+        "pos": [
+          -1.4896,
+          4.9748,
+          0.6646
+        ],
+        "target": [
+          -0.7217,
+          0.1579,
+          -2.4735
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9,
+        "pos": [
+          -1.236,
+          5.6301,
+          2.293
+        ],
+        "target": [
+          -0.3883,
+          0.0763,
+          -1.1708
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 10.6,
+        "pos": [
+          -1.236,
+          5.6301,
+          2.293
+        ],
+        "target": [
+          -0.3883,
+          0.0763,
+          -1.1708
+        ],
+        "fov": 32,
+        "ease": "linear"
+      },
+      {
+        "t": 11.7,
+        "pos": [
+          -0.873,
+          5.8333,
+          4.2357
+        ],
+        "target": [
+          0.1787,
+          0.039,
+          0.8358
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 13.2,
+        "pos": [
+          -2.9721,
+          9.721,
+          2.7188
+        ],
+        "target": [
+          -0.5735,
+          -0.0214,
+          -0.641
+        ],
+        "fov": 32,
+        "ease": "inOutSine",
+        "path": "arc"
+      },
+      {
+        "t": 15,
+        "pos": [
+          -2.8269,
+          9.4511,
+          2.5487
+        ],
+        "target": [
+          -0.56,
+          -0.0191,
+          -0.6268
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 6.82,
+        "gain": 0.3,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "attack": 1.2,
+        "release": 0.7,
+        "brightness": 1500,
+        "seed": 3
+      },
+      {
+        "t": 0,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2.8,
+        "pitch": 0.7,
+        "gain": 0.16,
+        "seed": 11
+      },
+      {
+        "t": 0.2,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": 0,
+        "seed": 200
+      },
+      {
+        "t": 0.62,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": 0.39666592418098745,
+        "seed": 201
+      },
+      {
+        "t": 1.04,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": -0.1022164408107325,
+        "seed": 202
+      },
+      {
+        "t": 1.46,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": -0.370325872931093,
+        "seed": 203
+      },
+      {
+        "t": 1.88,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": 0.19764534045544327,
+        "seed": 204
+      },
+      {
+        "t": 2.3,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.332,
+        "gain": 0.094,
+        "pan": 0.31939484504939614,
+        "seed": 205
+      },
+      {
+        "t": 2.646,
+        "type": "bubble",
+        "gain": 0.3,
+        "pitch": 0.9,
+        "seed": 13
+      },
+      {
+        "t": 2.72,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.2799498750374169,
+        "seed": 206
+      },
+      {
+        "t": 3.003,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 0.9157548183244828,
+        "pan": 0.35,
+        "seed": 400
+      },
+      {
+        "t": 3.089,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 0.9357109215354942,
+        "pan": -0.35,
+        "seed": 401
+      },
+      {
+        "t": 3.14,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.2472548448948133,
+        "seed": 207
+      },
+      {
+        "t": 3.176,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 0.9556670247465057,
+        "pan": 0.35,
+        "seed": 402
+      },
+      {
+        "t": 3.434,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.0155353343795401,
+        "pan": -0.35,
+        "seed": 403
+      },
+      {
+        "t": 3.521,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.0354914375905515,
+        "pan": 0.35,
+        "seed": 404
+      },
+      {
+        "t": 3.56,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.34366472594259834,
+        "seed": 208
+      },
+      {
+        "t": 3.779,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.0953597472235859,
+        "pan": -0.35,
+        "seed": 405
+      },
+      {
+        "t": 3.866,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.1153158504345972,
+        "pan": 0.35,
+        "seed": 406
+      },
+      {
+        "t": 3.952,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.1352719536456088,
+        "pan": -0.35,
+        "seed": 407
+      },
+      {
+        "t": 3.98,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.15869622925224547,
+        "seed": 209
+      },
+      {
+        "t": 4.038,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.1552280568566202,
+        "pan": 0.35,
+        "seed": 408
+      },
+      {
+        "t": 4.124,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.1751841600676318,
+        "pan": -0.35,
+        "seed": 409
+      },
+      {
+        "t": 4.297,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.2150963664896546,
+        "pan": 0.35,
+        "seed": 410
+      },
+      {
+        "t": 4.383,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.2350524697006662,
+        "pan": -0.35,
+        "seed": 411
+      },
+      {
+        "t": 4.4,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.38455899675182276,
+        "seed": 210
+      },
+      {
+        "t": 4.556,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.274964676122689,
+        "pan": 0.35,
+        "seed": 412
+      },
+      {
+        "t": 4.642,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.2949207793337005,
+        "pan": -0.35,
+        "seed": 413
+      },
+      {
+        "t": 4.728,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.314876882544712,
+        "pan": 0.35,
+        "seed": 414
+      },
+      {
+        "t": 4.815,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.3348329857557233,
+        "pan": -0.35,
+        "seed": 415
+      },
+      {
+        "t": 4.82,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.05959961032567952,
+        "seed": 211
+      },
+      {
+        "t": 4.901,
+        "type": "tick",
+        "gain": 0.3,
+        "pitch": 1.354789088966735,
+        "pan": 0.35,
+        "seed": 416
+      },
+      {
+        "t": 5.24,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.3999171600570677,
+        "seed": 212
+      },
+      {
+        "t": 5.66,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.043454638169630494,
+        "seed": 213
+      },
+      {
+        "t": 5.97,
+        "type": "pad",
+        "dur": 3.85,
+        "gain": 0.26,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "attack": 0.5,
+        "release": 0.7,
+        "brightness": 1100,
+        "seed": 4
+      },
+      {
+        "t": 6,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.28,
+        "pitch": 1.4,
+        "gain": 0.22,
+        "seed": 500
+      },
+      {
+        "t": 6.08,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.3887193782975453,
+        "seed": 214
+      },
+      {
+        "t": 6.22,
+        "type": "thud",
+        "gain": 0.8,
+        "pitch": 0.75,
+        "seed": 520
+      },
+      {
+        "t": 6.23,
+        "type": "rumble",
+        "dur": 0.9,
+        "gain": 0.26,
+        "pitch": 1,
+        "seed": 540
+      },
+      {
+        "t": 6.3,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.9,
+        "pitch": 0.45,
+        "gain": 0.14,
+        "seed": 560
+      },
+      {
+        "t": 6.5,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.14362334160886733,
+        "seed": 215
+      },
+      {
+        "t": 6.92,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.35170922466028975,
+        "seed": 216
+      },
+      {
+        "t": 7.34,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.23425493598971903,
+        "seed": 217
+      },
+      {
+        "t": 7.76,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": -0.29134430713263837,
+        "seed": 218
+      },
+      {
+        "t": 8.18,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.30933115582648824,
+        "seed": 219
+      },
+      {
+        "t": 8.6,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.26,
+        "gain": 0.13,
+        "pan": 0.21163307444800955,
+        "seed": 220
+      },
+      {
+        "t": 8.97,
+        "type": "pad",
+        "dur": 2.05,
+        "gain": 0.22,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "attack": 0.5,
+        "release": 0.7,
+        "brightness": 850,
+        "seed": 5
+      },
+      {
+        "t": 9,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.28,
+        "pitch": 1.4,
+        "gain": 0.22,
+        "seed": 501
+      },
+      {
+        "t": 9.02,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.291,
+        "gain": 0.115,
+        "pan": -0.3638666687334101,
+        "seed": 221
+      },
+      {
+        "t": 9.22,
+        "type": "thud",
+        "gain": 0.8,
+        "pitch": 0.7,
+        "seed": 521
+      },
+      {
+        "t": 9.23,
+        "type": "rumble",
+        "dur": 0.9,
+        "gain": 0.26,
+        "pitch": 1,
+        "seed": 541
+      },
+      {
+        "t": 9.3,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.9,
+        "pitch": 0.45,
+        "gain": 0.14,
+        "seed": 561
+      },
+      {
+        "t": 9.44,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.323,
+        "gain": 0.099,
+        "pan": -0.11786864060010303,
+        "seed": 222
+      },
+      {
+        "t": 9.5,
+        "type": "riser",
+        "dur": 1.0999999999999996,
+        "gain": 0.14,
+        "pitch": 1.2,
+        "seed": 61
+      },
+      {
+        "t": 9.86,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.323,
+        "gain": 0.099,
+        "pan": 0.39424011951625326,
+        "seed": 223
+      },
+      {
+        "t": 10.17,
+        "type": "pad",
+        "dur": 4.83,
+        "gain": 0.19,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          19
+        ],
+        "attack": 0.5,
+        "release": 1.6,
+        "brightness": 620,
+        "seed": 6
+      },
+      {
+        "t": 10.2,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.28,
+        "pitch": 1.4,
+        "gain": 0.22,
+        "seed": 502
+      },
+      {
+        "t": 10.28,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.323,
+        "gain": 0.099,
+        "pan": 0.016277302939945944,
+        "seed": 224
+      },
+      {
+        "t": 10.42,
+        "type": "thud",
+        "gain": 0.8,
+        "pitch": 0.65,
+        "seed": 522
+      },
+      {
+        "t": 10.43,
+        "type": "rumble",
+        "dur": 0.9,
+        "gain": 0.26,
+        "pitch": 1,
+        "seed": 542
+      },
+      {
+        "t": 10.5,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.9,
+        "pitch": 0.45,
+        "gain": 0.14,
+        "seed": 562
+      },
+      {
+        "t": 10.7,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.323,
+        "gain": 0.099,
+        "pan": -0.39843460124783764,
+        "seed": 225
+      },
+      {
+        "t": 11.12,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.323,
+        "gain": 0.099,
+        "pan": 0.08639490647528686,
+        "seed": 226
+      },
+      {
+        "t": 11.54,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.368,
+        "gain": 0.076,
+        "pan": 0.3761715851788024,
+        "seed": 227
+      },
+      {
+        "t": 11.96,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": -0.18333018179670635,
+        "seed": 228
+      },
+      {
+        "t": 12.3,
+        "type": "pad",
+        "bus": "sfx",
+        "dur": 1.6,
+        "gain": 0.22,
+        "root": 82.4,
+        "chord": [
+          0,
+          7
+        ],
+        "attack": 0.3,
+        "release": 1,
+        "brightness": 500,
+        "seed": 63
+      },
+      {
+        "t": 12.38,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": -0.32892941605339654,
+        "seed": 229
+      },
+      {
+        "t": 12.6,
+        "type": "marimba",
+        "hz": 330,
+        "dur": 1.2,
+        "decay": 0.5,
+        "gain": 0.32,
+        "seed": 65
+      },
+      {
+        "t": 12.8,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": 0.2680916703373499,
+        "seed": 230
+      },
+      {
+        "t": 13.22,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": 0.25984514467448044,
+        "seed": 231
+      },
+      {
+        "t": 13.64,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": -0.33505090285881106,
+        "seed": 232
+      },
+      {
+        "t": 14.06,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": -0.1735062163902736,
+        "seed": 233
+      },
+      {
+        "t": 14.48,
+        "type": "rustle",
+        "dur": 0.9,
+        "density": 0.85,
+        "pitch": 0.413,
+        "gain": 0.053,
+        "pan": 0.37976154427468045,
+        "seed": 234
+      }
+    ],
+    "duck": [],
+    "notes": null
+  }
+}

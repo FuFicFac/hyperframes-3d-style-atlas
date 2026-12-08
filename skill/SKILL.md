@@ -1,6 +1,6 @@
 ---
 name: 3d-style-atlas
-description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 165 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, snow globe, lava lamp, soap film, aurora, model railway, claw machine, peg lights, bioluminescence, orrery, topo stack, frost crystals, sandcastle, pneumatic tubes, ticker tape, holo foil, iron filings, sky lanterns, plasma globe, oscilloscope, gummy, marquetry, coin relief, wind tunnel, kaleidoscope, radar sweep, sundial, lighthouse lens, Newton's cradle, canal lock, rubber stamp, hourglass, zipper, pin-tumbler lock, tree rings, honeycomb, vinyl groove, gyroscope, punch card, pinhole camera, Archimedes screw, geode, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
+description: Make short (15–60 s) 3D animated explainers, title cards and channel graphics in a named visual style — Three.js scenes written in code, rendered to MP4 through HyperFrames with synthesized sound and optional voiceover sync. 184 styles (low-poly, paper pop-up, neon sign, soft clay, blueprint, split-flap board, voxel, marble run, studio product, liquid chrome, stained glass, subway map, circuit board, clockwork, weather map, domino run, conveyor factory, mixing console, city lights, ink wash, pin art, anamorphic, zoetrope, cymatics, ferrofluid, point cloud, thermal camera, murmuration, impossible geometry, light painting, microscope slide, ukiyo-e woodblock, cubism, kintsugi, impasto, op art, multiplane cel, mosaic, constructivist poster, flipbook, art deco, tiny planet, fireworks, UV reveal, tessellation morph, fogged glass, endless zoom, ripple interference, photoelastic stress, percolation, chromatography, tensegrity, snap-through, magnetic memory, vortex rings, reaction-diffusion, differential growth, granular sorting, schlieren, Fourier epicycles, barrier-grid animation, caustics, guilloché, risograph, linocut, pointillism, cyanotype, strange attractor, glassblowing, paper-cut light box, CT scan, snow globe, lava lamp, soap film, aurora, model railway, claw machine, peg lights, bioluminescence, orrery, topo stack, frost crystals, sandcastle, pneumatic tubes, ticker tape, holo foil, iron filings, sky lanterns, plasma globe, oscilloscope, gummy, marquetry, coin relief, wind tunnel, kaleidoscope, radar sweep, sundial, lighthouse lens, Newton's cradle, canal lock, rubber stamp, hourglass, zipper, pin-tumbler lock, tree rings, honeycomb, vinyl groove, gyroscope, punch card, pinhole camera, Archimedes screw, geode, flight arcs, treasure map, trail profile, folding map, map projection, isochrone, nautical chart, strip map, sat-nav, day-night map, relief atlas, slate network, flow line, contested hatch, region lift, chip chain, choropleth ring, marked record, collage atlas, the Why AI Matters house style, and more). Use when asked for a "3D explainer", "3D animation", "style atlas", "animate how X works", "make a clip in the <style> style", a Why AI Matters ident / lower third / chapter card / key stat, or to add a new 3D style. NOT for editing footage (use claude-cuts-video), 2D HTML motion graphics (use hyperframes), or Remotion projects (use remotion).
 ---
 
 # 3D Style Atlas
@@ -33,7 +33,7 @@ first). The scripts find the kit and the pilot folder relative to themselves, so
 
 ## Making a clip
 
-1. **Pick the style.** Read `references/STYLES.md` (all 165, with good-for / avoid-for). Match on "good for", not on taste alone.
+1. **Pick the style.** Read `references/STYLES.md` (all 184, with good-for / avoid-for). Match on "good for", not on taste alone.
    Rough map (one style can sit in several rows; read its `STYLE.md` before writing anything):
 
    | Good for | Styles |
@@ -69,6 +69,8 @@ first). The scripts find the kit and the pilot folder relative to themselves, so
    | Printmaking & image-making crafts (how a picture gets made) | risograph (three inks overprint; off-register → snap), linocut (carve, ink, press: the mirror), cyanotype (exposure dose builds the print), pointillism (pure dots mix in the eye), barrier-grid (one print holds six frames), papercut-lightbox (white layers gain depth from backlight) |
    | Simple rules, rich results (maths you can watch) | fourier-epicycles (spinning circles add up to a drawing), guilloche (two dials weave endless rosettes), strange-attractor (a hair's difference, then they part for good) |
    | Light, heat & seeing inside | caustics (lumpy glass focuses light into a picture at one height), glassblowing (glowing gather → clear glass as it cools), ct-scan (thin slices rebuild the hidden object; dial away materials) |
+   | Maps, travel & journeys (routes, distance, travel time, how maps lie) | flight-arcs (routes on a globe; the short way is curved), treasure-map (a trail drawn step by step, landmarks pop up), trail-profile (a climb turned into its elevation chart), folding-map (unfold, mark, highlight, refold), map-projection (globe → flat map; what stretches), isochrone (how far you can get; bottlenecks), nautical-chart (the indirect route that works), strip-map (one road read as a list), sat-nav (plan, miss, recompute), day-night-map (time zones, chasing the sun) |
+   | News-explainer map graphics (geopolitics, borders, supply chains, evidence) | relief-atlas (a border splits a land; whose side is this), slate-network (dependence; one choke point), flow-line (upstream decides; dams and choke points), contested-hatch (disputed, claimed by both), region-lift (focus on one country), chip-chain (who does which step, where), choropleth-ring (spread and a running count; SAMPLE data), marked-record (what the document says; the key line highlighted), collage-atlas (engraved antique map with cut-out lettering; a voyage or a historical story) |
    | Channel packaging (Why AI Matters) | wam-house (ident, lower third, chapter card, key stat, quote, end card) |
 
    Some demos are weaker than others — see "Known weaker demos" below before choosing one for an important clip.
@@ -219,7 +221,28 @@ cylinder) · tree-rings (opening reads as a small disc) · honeycomb (backlight 
 pinhole-camera (image slightly soft at the normal hole) · archimedes-screw (glass trough wall is an addition) · geode (macro crystals
 read blobby end-on; cut face casts no shadow).
 
-## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24, 125–149 and 150–165 added 2026-12-05 on the same kit)
+Styles 166–175 (added 2026-12-08, maps and journeys built by Opus 5.5 builders from `STYLE-PLANS-166-175.md`; stills reviewed, never
+watched in motion, audio never heard; no map files: all geography is drawn in code, and 166, 170 and 175 share one hand-typed,
+stylised `world-outline.js` that is not for navigation): flight-arcs (final wide is a busy tangle of arcs; coarse coastlines) ·
+treasure-map (plain yellow parchment; soft final wide; smaller caption) · trail-profile (blurry banded rock face; thin trail in the
+opening) · folding-map (pale open map, faint creases; the refold lift is staged) · map-projection (reads as a flat graphic once
+unrolled; southern discs behind the caption) · isochrone (white-on-grey opening before the colour arrives) · nautical-chart (wide
+shots mostly empty paper with a small ship) · strip-map (land outside the strip is cut away, not bent; ribbon low in the final
+frame) · sat-nav (one-block gap in the rerouted line) · day-night-map (head-on wides read only mildly 3D; speeds staged).
+Strongest of the ten: strip-map, day-night-map, trail-profile, isochrone, map-projection, sat-nav.
+
+Styles 176–184 (added 2026-12-08, news-explainer map graphics built by Opus 5.5 builders from `STYLE-PLANS-176-183.md`; the
+techniques were studied from four Vox explainer videos and one reference clip the owner sent, see `VOX-STYLE-NOTES.md`; the looks
+are original: invented places, own colours, system fonts, no brand marks; stills reviewed, never watched in motion, audio never
+heard): relief-atlas (border jagged on one crest; caption clips briefly at each change) · slate-network (near-empty dark first
+second; cratered-looking ground) · flow-line (soft blurry ground; plain brown) · contested-hatch (the valley is a round blob;
+claims creep in from the rim) · region-lift (dimmed map goes flat grey; names turn sideways in the orbit) · chip-chain (muddy
+land; chips small in the final wide) · choropleth-ring (near-static camera; plainest of the nine; SAMPLE numbers) ·
+marked-record (ghost country almost invisible; invented document, SAMPLE year) · collage-atlas (the only one on the real world
+outline: coasts simplified, the Philippines are two blobs; 10.6 MB at CRF 24; on-screen facts limited to the 1519–1522 voyage).
+Strongest of the nine: relief-atlas, collage-atlas, slate-network, region-lift.
+
+## Limits (true as of 2026-11-13, kit pass 7; styles 51–70 added 2026-11-15, 71–84 added 2026-11-18, 85–100 and 101–112 added 2026-11-23, 113–124 added 2026-11-24, 125–149 and 150–165 added 2026-12-05, 166–175 and 176–184 added 2026-12-08 on the same kit)
 
 - The Blender side has never been run — Blender isn't installed on the machine this was built on. The export and the conversion
   maths were checked; the bpy script was not executed.

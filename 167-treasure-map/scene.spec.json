@@ -1,0 +1,4183 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "treasure-map",
+    "name": "Treasure Map",
+    "description": "A thick torn parchment on a dark plank table: a sepia-ink island with a hatched shore and a compass rose; a fat red-brown dashed trail inks itself behind a quill, a blue creek floods its channel, flat ink drawings hinge up into standing paper cut-outs as the trail reaches them, and an X is struck in two brush strokes under a red wax blot.",
+    "palette": {
+      "bg": "#24170f",
+      "parchment": "#f5ebd3",
+      "parchmentBack": "#e2cfa4",
+      "stain": "#d7b47a",
+      "burn": "#7a4a1f",
+      "land": "#c8cf92",
+      "sea": "#86b4ad",
+      "sepia": "#3a2416",
+      "trail": "#93301a",
+      "trailRim": "#5e1a0c",
+      "water": "#2f6ea8",
+      "waterEdge": "#1d4a7a",
+      "xInk": "#8e1610",
+      "wax": "#b3141b",
+      "compassRed": "#a8361f",
+      "edge": "#c49a62",
+      "card": "#e2dcaf",
+      "cardEdge": "#eee2bd",
+      "caption": "#2a190d",
+      "captionInk": "#f7ead0",
+      "accent": "#b3301c"
+    },
+    "world": {
+      "background": "#24170f",
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.32,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "table": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.58,
+        "metalness": 0
+      },
+      "paper": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.9,
+        "metalness": 0
+      },
+      "paperEdge": {
+        "type": "standard",
+        "baseColor": "#c49a62",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "cardFront": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.86,
+        "metalness": 0
+      },
+      "cardBack": {
+        "type": "standard",
+        "baseColor": "#ddd3a6",
+        "roughness": 0.9,
+        "metalness": 0
+      },
+      "cardEdge": {
+        "type": "standard",
+        "baseColor": "#f2e4c0",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "nib": {
+        "type": "standard",
+        "baseColor": "#2c2118",
+        "roughness": 0.32,
+        "metalness": 0.7
+      },
+      "barrel": {
+        "type": "physical",
+        "baseColor": "#efe3c8",
+        "roughness": 0.38,
+        "metalness": 0,
+        "clearcoat": 0.5,
+        "clearcoatRoughness": 0.3
+      },
+      "vane": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.78,
+        "metalness": 0,
+        "side": "double"
+      },
+      "wax": {
+        "type": "physical",
+        "baseColor": "#b3141b",
+        "roughness": 0.34,
+        "metalness": 0,
+        "clearcoat": 0.75,
+        "clearcoatRoughness": 0.22
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fff8ee",
+        "groundColor": "#8a6f52",
+        "intensity": 1.05
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#ffe3bd",
+        "intensity": 2.45,
+        "position": [
+          -1.25,
+          0.95,
+          0.62
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 4096,
+          "extent": 1,
+          "near": 0.2,
+          "far": 4,
+          "bias": -0.0003,
+          "normalBias": 0.0022
+        }
+      },
+      {
+        "id": "rim",
+        "type": "directional",
+        "color": "#dfe8ff",
+        "intensity": 0.38,
+        "position": [
+          0.9,
+          0.7,
+          -1
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "vignette": {
+        "darkness": 0.3,
+        "offset": 1.12
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.02,
+      "far": 12,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#2a190d",
+      "height": 0.03
+    },
+    "table": {
+      "w": 4.6,
+      "d": 3.4,
+      "repeat": [
+        3.2,
+        2.4
+      ]
+    },
+    "wood": {
+      "size": 1024,
+      "boards": 5,
+      "seed": 31,
+      "grainFreq": 18,
+      "grainWarp": 1.8,
+      "contrast": 0.42,
+      "dark": "#24150c",
+      "mid": "#3d2616",
+      "light": "#573a22",
+      "seam": "#120a05"
+    },
+    "paperArt": {
+      "ppm": 2560,
+      "blotch": {
+        "res": 64,
+        "alpha": 0.7,
+        "light": "#fffaf0",
+        "dark": "#d2aa70"
+      },
+      "burn": {
+        "width": 0.085,
+        "alpha": 0.075,
+        "steps": 14,
+        "rim": 0.004,
+        "rimColor": "#6a3d17"
+      },
+      "seaBands": [
+        [
+          0.12,
+          0.09
+        ],
+        [
+          0.07,
+          0.11
+        ],
+        [
+          0.034,
+          0.15
+        ]
+      ],
+      "landAlpha": 0.58,
+      "echo": [
+        [
+          0.026,
+          0.55
+        ],
+        [
+          0.038,
+          0.36
+        ],
+        [
+          0.052,
+          0.22
+        ]
+      ],
+      "hatch": {
+        "spacing": 0.0048,
+        "len": [
+          0.005,
+          0.019
+        ],
+        "width": 0.001,
+        "alpha": 0.55
+      },
+      "coastWidth": 0.0027,
+      "bankWidth": 0.001,
+      "inkWidth": 0.0012,
+      "border": {
+        "inset": 0.038,
+        "gap": 0.0065,
+        "w1": 0.0018,
+        "w2": 0.0009
+      },
+      "trees": 18,
+      "waves": 16
+    },
+    "ink": {
+      "halfWidth": 0.0033,
+      "widen": {
+        "near": 0.55,
+        "far": 1.4,
+        "max": 1.3
+      },
+      "bloom": 0.17,
+      "wetRough": 0.3,
+      "wetFor": 1.5,
+      "xWidth": 0.0064
+    },
+    "cards": {
+      "ppm": 4300,
+      "outline": 0.0011,
+      "hatch": 0.0026,
+      "hatchW": 0.00062
+    },
+    "quill": {
+      "len": 0.22,
+      "barrelR": [
+        0.0016,
+        0.0026
+      ],
+      "lean": [
+        0.6,
+        0.77,
+        0.13
+      ],
+      "face": [
+        -0.15,
+        0.45,
+        1
+      ],
+      "vane": [
+        0.15,
+        0.218
+      ],
+      "vaneW": [
+        0.013,
+        0.008
+      ]
+    },
+    "wax": {
+      "r": 0.0175,
+      "h": 0.0058
+    },
+    "caption": {
+      "x": 84,
+      "y": 916,
+      "h": 94,
+      "cap": 40,
+      "maxW": 980,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#2a190d",
+      "ink": "#f7ead0",
+      "accent": "#c0391f",
+      "shadow": "rgba(10,5,2,0.35)",
+      "roll": 0.22
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 98,
+        "brightness": 760
+      },
+      "scratch": {
+        "gain": 0.22
+      },
+      "knock": {
+        "gain": 0.5
+      },
+      "water": {
+        "gain": 0.24
+      },
+      "drum": {
+        "gain": 0.72
+      },
+      "chime": {
+        "gain": 0.34
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "Pen: a quill whose tip follows the trail's arc length s(t) (monotone cubic through timed keys), lifting a few millimetres between dashes; it stops at the creek, hops it, strikes the X in two strokes and lifts away.",
+      "Trail: dashes are placed by arc length and drawn by the GPU from a baked nearest-point field (s, signed distance, dash phase); a dash inks in as the tip passes it, with a short ink-bloom swell and a wet sheen that dries.",
+      "Landmarks: card cut-outs that lie flat as ink drawings and hinge up about their base when the pen is closest (outBack, one overshoot past upright).",
+      "Creek: blue ink fills a pressed channel from the source in the hills to the sea, with a rounded wet front.",
+      "X: two tapered brush strokes, then a red wax blot drops and splats; the camera lifts from a low travelling shot to the whole island."
+    ]
+  },
+  "scene": {
+    "id": "167-treasure-map",
+    "style": "treasure-map",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "oak",
+        "t": 0,
+        "dur": 3,
+        "label": "Start at the old oak"
+      },
+      {
+        "id": "creek",
+        "t": 3,
+        "dur": 3,
+        "label": "Twenty paces to the creek"
+      },
+      {
+        "id": "rock",
+        "t": 6,
+        "dur": 3,
+        "label": "Round the skull rock"
+      },
+      {
+        "id": "palms",
+        "t": 9,
+        "dur": 3,
+        "label": "Through the palm grove"
+      },
+      {
+        "id": "x",
+        "t": 12,
+        "dur": 3,
+        "label": "X marks the spot"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -0.55789,
+          0.3244,
+          0.42042
+        ],
+        "target": [
+          -0.443,
+          0.01,
+          0.049
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.1,
+        "pos": [
+          -0.55852,
+          0.32508,
+          0.42319
+        ],
+        "target": [
+          -0.44312,
+          0.01074,
+          0.05039
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.2,
+        "pos": [
+          -0.56014,
+          0.32695,
+          0.43086
+        ],
+        "target": [
+          -0.44334,
+          0.01278,
+          0.05426
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.3,
+        "pos": [
+          -0.56239,
+          0.32972,
+          0.44254
+        ],
+        "target": [
+          -0.44347,
+          0.01588,
+          0.06011
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.4,
+        "pos": [
+          -0.5649,
+          0.33306,
+          0.45729
+        ],
+        "target": [
+          -0.4433,
+          0.01978,
+          0.06749
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.5,
+        "pos": [
+          -0.56728,
+          0.3367,
+          0.4742
+        ],
+        "target": [
+          -0.44265,
+          0.02424,
+          0.0759
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.6,
+        "pos": [
+          -0.56915,
+          0.34036,
+          0.49235
+        ],
+        "target": [
+          -0.44132,
+          0.029,
+          0.08488
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.7,
+        "pos": [
+          -0.57013,
+          0.34381,
+          0.51079
+        ],
+        "target": [
+          -0.43911,
+          0.03382,
+          0.09396
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.8,
+        "pos": [
+          -0.5698,
+          0.34684,
+          0.52858
+        ],
+        "target": [
+          -0.43583,
+          0.03844,
+          0.10264
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 0.9,
+        "pos": [
+          -0.56777,
+          0.34931,
+          0.54479
+        ],
+        "target": [
+          -0.43127,
+          0.04263,
+          0.11046
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "pos": [
+          -0.56362,
+          0.35109,
+          0.55847
+        ],
+        "target": [
+          -0.42524,
+          0.04611,
+          0.11695
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.1,
+        "pos": [
+          -0.55694,
+          0.35209,
+          0.56866
+        ],
+        "target": [
+          -0.41755,
+          0.04865,
+          0.12162
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.2,
+        "pos": [
+          -0.54733,
+          0.35219,
+          0.57441
+        ],
+        "target": [
+          -0.408,
+          0.05,
+          0.124
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.3,
+        "pos": [
+          -0.53512,
+          0.35159,
+          0.57687
+        ],
+        "target": [
+          -0.39666,
+          0.05048,
+          0.12478
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.4,
+        "pos": [
+          -0.52107,
+          0.35055,
+          0.57793
+        ],
+        "target": [
+          -0.38385,
+          0.05061,
+          0.125
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.5,
+        "pos": [
+          -0.50539,
+          0.34913,
+          0.5777
+        ],
+        "target": [
+          -0.36975,
+          0.05042,
+          0.12469
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.6,
+        "pos": [
+          -0.48831,
+          0.34739,
+          0.57633
+        ],
+        "target": [
+          -0.35454,
+          0.04994,
+          0.12389
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.7,
+        "pos": [
+          -0.47004,
+          0.3454,
+          0.57396
+        ],
+        "target": [
+          -0.33841,
+          0.0492,
+          0.12264
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.8,
+        "pos": [
+          -0.45081,
+          0.34319,
+          0.57072
+        ],
+        "target": [
+          -0.32153,
+          0.04823,
+          0.12096
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 1.9,
+        "pos": [
+          -0.43084,
+          0.34083,
+          0.56674
+        ],
+        "target": [
+          -0.30409,
+          0.04706,
+          0.11891
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "pos": [
+          -0.41034,
+          0.33837,
+          0.56217
+        ],
+        "target": [
+          -0.28626,
+          0.04573,
+          0.1165
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.1,
+        "pos": [
+          -0.38953,
+          0.33586,
+          0.55715
+        ],
+        "target": [
+          -0.26823,
+          0.04426,
+          0.11379
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.2,
+        "pos": [
+          -0.36864,
+          0.33335,
+          0.5518
+        ],
+        "target": [
+          -0.25018,
+          0.04268,
+          0.11079
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.3,
+        "pos": [
+          -0.34787,
+          0.33091,
+          0.54627
+        ],
+        "target": [
+          -0.23228,
+          0.04104,
+          0.10757
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.4,
+        "pos": [
+          -0.32743,
+          0.32858,
+          0.54069
+        ],
+        "target": [
+          -0.21471,
+          0.03934,
+          0.10413
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.5,
+        "pos": [
+          -0.30753,
+          0.32643,
+          0.5352
+        ],
+        "target": [
+          -0.19767,
+          0.03764,
+          0.10054
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.6,
+        "pos": [
+          -0.28838,
+          0.32452,
+          0.52995
+        ],
+        "target": [
+          -0.18132,
+          0.03595,
+          0.09681
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.7,
+        "pos": [
+          -0.27018,
+          0.3229,
+          0.52505
+        ],
+        "target": [
+          -0.16585,
+          0.03431,
+          0.09298
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.8,
+        "pos": [
+          -0.25313,
+          0.32164,
+          0.52067
+        ],
+        "target": [
+          -0.15144,
+          0.03275,
+          0.0891
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 2.9,
+        "pos": [
+          -0.23743,
+          0.3208,
+          0.51692
+        ],
+        "target": [
+          -0.13827,
+          0.03131,
+          0.0852
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -0.22327,
+          0.32045,
+          0.51395
+        ],
+        "target": [
+          -0.12652,
+          0.03,
+          0.08131
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.1,
+        "pos": [
+          -0.21076,
+          0.32082,
+          0.51157
+        ],
+        "target": [
+          -0.1164,
+          0.0287,
+          0.07691
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.2,
+        "pos": [
+          -0.19973,
+          0.32201,
+          0.50947
+        ],
+        "target": [
+          -0.10787,
+          0.02729,
+          0.07155
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.3,
+        "pos": [
+          -0.18999,
+          0.32389,
+          0.5076
+        ],
+        "target": [
+          -0.10075,
+          0.02577,
+          0.06544
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.4,
+        "pos": [
+          -0.18136,
+          0.32633,
+          0.50594
+        ],
+        "target": [
+          -0.09487,
+          0.0242,
+          0.05875
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.5,
+        "pos": [
+          -0.17366,
+          0.3292,
+          0.50445
+        ],
+        "target": [
+          -0.09003,
+          0.02259,
+          0.05168
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.6,
+        "pos": [
+          -0.1667,
+          0.33236,
+          0.50311
+        ],
+        "target": [
+          -0.08607,
+          0.02098,
+          0.04442
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.7,
+        "pos": [
+          -0.16034,
+          0.33568,
+          0.50189
+        ],
+        "target": [
+          -0.0828,
+          0.01939,
+          0.03715
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.8,
+        "pos": [
+          -0.15442,
+          0.33901,
+          0.50075
+        ],
+        "target": [
+          -0.08004,
+          0.01785,
+          0.03007
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 3.9,
+        "pos": [
+          -0.14881,
+          0.34221,
+          0.49969
+        ],
+        "target": [
+          -0.07762,
+          0.0164,
+          0.02337
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "pos": [
+          -0.14337,
+          0.34513,
+          0.49867
+        ],
+        "target": [
+          -0.07534,
+          0.01506,
+          0.01723
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.1,
+        "pos": [
+          -0.13798,
+          0.34764,
+          0.49767
+        ],
+        "target": [
+          -0.07304,
+          0.01386,
+          0.01183
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.2,
+        "pos": [
+          -0.13253,
+          0.34957,
+          0.49669
+        ],
+        "target": [
+          -0.07053,
+          0.01283,
+          0.00739
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.3,
+        "pos": [
+          -0.12691,
+          0.35079,
+          0.49571
+        ],
+        "target": [
+          -0.06762,
+          0.012,
+          0.00407
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.4,
+        "pos": [
+          -0.12198,
+          0.35147,
+          0.4948
+        ],
+        "target": [
+          -0.06515,
+          0.01134,
+          0.00182
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.5,
+        "pos": [
+          -0.11848,
+          0.35189,
+          0.49403
+        ],
+        "target": [
+          -0.06384,
+          0.01078,
+          0.0004
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          -0.11605,
+          0.35205,
+          0.49339
+        ],
+        "target": [
+          -0.06339,
+          0.01034,
+          -0.00028
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.7,
+        "pos": [
+          -0.11436,
+          0.35193,
+          0.49287
+        ],
+        "target": [
+          -0.0635,
+          0.01002,
+          -0.00028
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.8,
+        "pos": [
+          -0.11306,
+          0.35151,
+          0.49246
+        ],
+        "target": [
+          -0.06385,
+          0.00982,
+          0.0003
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.9,
+        "pos": [
+          -0.11181,
+          0.35079,
+          0.49215
+        ],
+        "target": [
+          -0.06415,
+          0.00975,
+          0.00139
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "pos": [
+          -0.11026,
+          0.34975,
+          0.49191
+        ],
+        "target": [
+          -0.06408,
+          0.00979,
+          0.0029
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.1,
+        "pos": [
+          -0.10807,
+          0.34838,
+          0.49173
+        ],
+        "target": [
+          -0.06335,
+          0.00997,
+          0.00476
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.2,
+        "pos": [
+          -0.10488,
+          0.34667,
+          0.4916
+        ],
+        "target": [
+          -0.06164,
+          0.01027,
+          0.00689
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.3,
+        "pos": [
+          -0.10035,
+          0.34463,
+          0.49148
+        ],
+        "target": [
+          -0.05865,
+          0.01071,
+          0.0092
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.4,
+        "pos": [
+          -0.09413,
+          0.34224,
+          0.49137
+        ],
+        "target": [
+          -0.05408,
+          0.01129,
+          0.01162
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.5,
+        "pos": [
+          -0.08588,
+          0.33949,
+          0.49123
+        ],
+        "target": [
+          -0.04762,
+          0.012,
+          0.01407
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.6,
+        "pos": [
+          -0.07495,
+          0.33597,
+          0.49123
+        ],
+        "target": [
+          -0.0386,
+          0.01301,
+          0.01713
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.7,
+        "pos": [
+          -0.06133,
+          0.33144,
+          0.49147
+        ],
+        "target": [
+          -0.02692,
+          0.0144,
+          0.02126
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.8,
+        "pos": [
+          -0.04559,
+          0.32618,
+          0.49184
+        ],
+        "target": [
+          -0.01315,
+          0.0161,
+          0.02617
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 5.9,
+        "pos": [
+          -0.02831,
+          0.32044,
+          0.49222
+        ],
+        "target": [
+          0.00216,
+          0.01801,
+          0.03159
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -0.01006,
+          0.31448,
+          0.49251
+        ],
+        "target": [
+          0.01844,
+          0.02005,
+          0.03723
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.1,
+        "pos": [
+          0.00859,
+          0.30856,
+          0.49263
+        ],
+        "target": [
+          0.03512,
+          0.02212,
+          0.04282
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.2,
+        "pos": [
+          0.02706,
+          0.30291,
+          0.4925
+        ],
+        "target": [
+          0.05166,
+          0.02415,
+          0.04806
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.3,
+        "pos": [
+          0.04479,
+          0.29773,
+          0.49207
+        ],
+        "target": [
+          0.06747,
+          0.02604,
+          0.05268
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.4,
+        "pos": [
+          0.0612,
+          0.29324,
+          0.49128
+        ],
+        "target": [
+          0.08201,
+          0.0277,
+          0.0564
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          0.07574,
+          0.28962,
+          0.49011
+        ],
+        "target": [
+          0.09471,
+          0.02905,
+          0.05894
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.6,
+        "pos": [
+          0.08785,
+          0.28707,
+          0.48851
+        ],
+        "target": [
+          0.105,
+          0.03,
+          0.06
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.7,
+        "pos": [
+          0.098,
+          0.28522,
+          0.48651
+        ],
+        "target": [
+          0.11332,
+          0.0306,
+          0.05986
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.8,
+        "pos": [
+          0.10714,
+          0.28361,
+          0.48419
+        ],
+        "target": [
+          0.12055,
+          0.03097,
+          0.05901
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 6.9,
+        "pos": [
+          0.11539,
+          0.28223,
+          0.48159
+        ],
+        "target": [
+          0.12684,
+          0.03115,
+          0.05753
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "pos": [
+          0.12287,
+          0.28111,
+          0.47877
+        ],
+        "target": [
+          0.13233,
+          0.03117,
+          0.05549
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.1,
+        "pos": [
+          0.12972,
+          0.28025,
+          0.47577
+        ],
+        "target": [
+          0.13718,
+          0.03106,
+          0.05295
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.2,
+        "pos": [
+          0.13605,
+          0.27967,
+          0.47264
+        ],
+        "target": [
+          0.14151,
+          0.03087,
+          0.05
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.3,
+        "pos": [
+          0.14201,
+          0.27939,
+          0.46943
+        ],
+        "target": [
+          0.14547,
+          0.03061,
+          0.0467
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.4,
+        "pos": [
+          0.14772,
+          0.27942,
+          0.46619
+        ],
+        "target": [
+          0.14921,
+          0.03033,
+          0.04313
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.5,
+        "pos": [
+          0.15329,
+          0.27977,
+          0.46297
+        ],
+        "target": [
+          0.15288,
+          0.03006,
+          0.03936
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          0.15886,
+          0.28047,
+          0.45981
+        ],
+        "target": [
+          0.1566,
+          0.02983,
+          0.03546
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.7,
+        "pos": [
+          0.16455,
+          0.28154,
+          0.45676
+        ],
+        "target": [
+          0.16053,
+          0.02968,
+          0.0315
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.8,
+        "pos": [
+          0.17048,
+          0.28298,
+          0.45388
+        ],
+        "target": [
+          0.16481,
+          0.02963,
+          0.02755
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.9,
+        "pos": [
+          0.17679,
+          0.28482,
+          0.4512
+        ],
+        "target": [
+          0.16959,
+          0.02973,
+          0.0237
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "pos": [
+          0.18358,
+          0.28707,
+          0.44877
+        ],
+        "target": [
+          0.175,
+          0.03,
+          0.02
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.1,
+        "pos": [
+          0.19052,
+          0.29017,
+          0.44634
+        ],
+        "target": [
+          0.18076,
+          0.03048,
+          0.01593
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.2,
+        "pos": [
+          0.19725,
+          0.29441,
+          0.44369
+        ],
+        "target": [
+          0.18652,
+          0.03117,
+          0.01103
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.3,
+        "pos": [
+          0.20385,
+          0.29959,
+          0.44088
+        ],
+        "target": [
+          0.19231,
+          0.03201,
+          0.00553
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.4,
+        "pos": [
+          0.21039,
+          0.30551,
+          0.43801
+        ],
+        "target": [
+          0.19818,
+          0.03297,
+          -0.00037
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.5,
+        "pos": [
+          0.21695,
+          0.31195,
+          0.43515
+        ],
+        "target": [
+          0.20416,
+          0.034,
+          -0.00647
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.6,
+        "pos": [
+          0.2236,
+          0.31872,
+          0.4324
+        ],
+        "target": [
+          0.2103,
+          0.03507,
+          -0.01255
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.7,
+        "pos": [
+          0.23043,
+          0.32559,
+          0.42985
+        ],
+        "target": [
+          0.21663,
+          0.03613,
+          -0.0184
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.8,
+        "pos": [
+          0.23751,
+          0.33234,
+          0.42761
+        ],
+        "target": [
+          0.2232,
+          0.03714,
+          -0.02381
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 8.9,
+        "pos": [
+          0.24492,
+          0.33875,
+          0.42577
+        ],
+        "target": [
+          0.23005,
+          0.03806,
+          -0.02858
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0.25274,
+          0.34458,
+          0.42445
+        ],
+        "target": [
+          0.23721,
+          0.03885,
+          -0.03249
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.1,
+        "pos": [
+          0.26106,
+          0.34959,
+          0.42378
+        ],
+        "target": [
+          0.24473,
+          0.03946,
+          -0.03534
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.2,
+        "pos": [
+          0.26994,
+          0.35354,
+          0.42386
+        ],
+        "target": [
+          0.25265,
+          0.03986,
+          -0.03691
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.3,
+        "pos": [
+          0.27948,
+          0.3562,
+          0.42482
+        ],
+        "target": [
+          0.261,
+          0.04,
+          -0.037
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.4,
+        "pos": [
+          0.28989,
+          0.35773,
+          0.42653
+        ],
+        "target": [
+          0.27002,
+          0.03993,
+          -0.03568
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.5,
+        "pos": [
+          0.30123,
+          0.35852,
+          0.42874
+        ],
+        "target": [
+          0.27981,
+          0.03973,
+          -0.03327
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.6,
+        "pos": [
+          0.31333,
+          0.35866,
+          0.43143
+        ],
+        "target": [
+          0.29024,
+          0.03941,
+          -0.0299
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.7,
+        "pos": [
+          0.32603,
+          0.35822,
+          0.43456
+        ],
+        "target": [
+          0.30118,
+          0.03898,
+          -0.02569
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.8,
+        "pos": [
+          0.33918,
+          0.3573,
+          0.43809
+        ],
+        "target": [
+          0.3125,
+          0.03846,
+          -0.02079
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 9.9,
+        "pos": [
+          0.35262,
+          0.35599,
+          0.44198
+        ],
+        "target": [
+          0.32406,
+          0.03786,
+          -0.01533
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "pos": [
+          0.36619,
+          0.35437,
+          0.44619
+        ],
+        "target": [
+          0.33573,
+          0.03719,
+          -0.00943
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.1,
+        "pos": [
+          0.37974,
+          0.35253,
+          0.4507
+        ],
+        "target": [
+          0.34738,
+          0.03645,
+          -0.00324
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.2,
+        "pos": [
+          0.3931,
+          0.35056,
+          0.45545
+        ],
+        "target": [
+          0.35888,
+          0.03568,
+          0.00311
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.3,
+        "pos": [
+          0.40615,
+          0.34855,
+          0.46041
+        ],
+        "target": [
+          0.3701,
+          0.03487,
+          0.0095
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.4,
+        "pos": [
+          0.41872,
+          0.3466,
+          0.46555
+        ],
+        "target": [
+          0.38089,
+          0.03404,
+          0.01578
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.5,
+        "pos": [
+          0.43066,
+          0.34477,
+          0.47083
+        ],
+        "target": [
+          0.39114,
+          0.0332,
+          0.02183
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.6,
+        "pos": [
+          0.44184,
+          0.34317,
+          0.47622
+        ],
+        "target": [
+          0.40071,
+          0.03236,
+          0.02751
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.7,
+        "pos": [
+          0.4521,
+          0.34188,
+          0.48168
+        ],
+        "target": [
+          0.40946,
+          0.03154,
+          0.03268
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.8,
+        "pos": [
+          0.46131,
+          0.34098,
+          0.48717
+        ],
+        "target": [
+          0.41727,
+          0.03075,
+          0.03723
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.9,
+        "pos": [
+          0.46932,
+          0.34055,
+          0.49267
+        ],
+        "target": [
+          0.424,
+          0.03,
+          0.041
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "pos": [
+          0.47578,
+          0.34057,
+          0.4987
+        ],
+        "target": [
+          0.42927,
+          0.02922,
+          0.04403
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.1,
+        "pos": [
+          0.4806,
+          0.3409,
+          0.50566
+        ],
+        "target": [
+          0.43293,
+          0.02836,
+          0.04647
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.2,
+        "pos": [
+          0.48398,
+          0.34147,
+          0.51337
+        ],
+        "target": [
+          0.43521,
+          0.02743,
+          0.04841
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.3,
+        "pos": [
+          0.48612,
+          0.34222,
+          0.52159
+        ],
+        "target": [
+          0.43632,
+          0.02647,
+          0.04991
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.4,
+        "pos": [
+          0.48722,
+          0.3431,
+          0.53012
+        ],
+        "target": [
+          0.4365,
+          0.02548,
+          0.05105
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.5,
+        "pos": [
+          0.48747,
+          0.34404,
+          0.53874
+        ],
+        "target": [
+          0.43595,
+          0.02449,
+          0.05191
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.6,
+        "pos": [
+          0.48706,
+          0.34503,
+          0.54723
+        ],
+        "target": [
+          0.43491,
+          0.02352,
+          0.05257
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.7,
+        "pos": [
+          0.4862,
+          0.34602,
+          0.55536
+        ],
+        "target": [
+          0.43359,
+          0.02259,
+          0.0531
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.8,
+        "pos": [
+          0.48508,
+          0.34699,
+          0.56291
+        ],
+        "target": [
+          0.43222,
+          0.02173,
+          0.05357
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 11.9,
+        "pos": [
+          0.48389,
+          0.34795,
+          0.56964
+        ],
+        "target": [
+          0.43101,
+          0.02096,
+          0.05406
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0.48285,
+          0.34888,
+          0.57531
+        ],
+        "target": [
+          0.43019,
+          0.02029,
+          0.05465
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.1,
+        "pos": [
+          0.4824,
+          0.34899,
+          0.5786
+        ],
+        "target": [
+          0.43042,
+          0.01978,
+          0.0553
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.2,
+        "pos": [
+          0.48365,
+          0.34466,
+          0.57434
+        ],
+        "target": [
+          0.43365,
+          0.01963,
+          0.05548
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.3,
+        "pos": [
+          0.48541,
+          0.33802,
+          0.56525
+        ],
+        "target": [
+          0.43829,
+          0.01975,
+          0.05527
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.4,
+        "pos": [
+          0.48612,
+          0.33206,
+          0.55535
+        ],
+        "target": [
+          0.44223,
+          0.01999,
+          0.05488
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.5,
+        "pos": [
+          0.48418,
+          0.32971,
+          0.54871
+        ],
+        "target": [
+          0.44336,
+          0.02024,
+          0.05452
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.6,
+        "pos": [
+          0.47788,
+          0.33395,
+          0.54935
+        ],
+        "target": [
+          0.43956,
+          0.02036,
+          0.05437
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.7,
+        "pos": [
+          0.46541,
+          0.34798,
+          0.56114
+        ],
+        "target": [
+          0.42872,
+          0.02021,
+          0.05464
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.8,
+        "pos": [
+          0.44564,
+          0.37409,
+          0.58599
+        ],
+        "target": [
+          0.40964,
+          0.01972,
+          0.05546
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 12.9,
+        "pos": [
+          0.42203,
+          0.40666,
+          0.6158
+        ],
+        "target": [
+          0.38667,
+          0.0191,
+          0.0565
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13,
+        "pos": [
+          0.39556,
+          0.44431,
+          0.64815
+        ],
+        "target": [
+          0.36106,
+          0.01841,
+          0.05766
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.1,
+        "pos": [
+          0.36659,
+          0.48674,
+          0.68209
+        ],
+        "target": [
+          0.33323,
+          0.01765,
+          0.05892
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.2,
+        "pos": [
+          0.33549,
+          0.53358,
+          0.7167
+        ],
+        "target": [
+          0.30361,
+          0.01684,
+          0.06027
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.3,
+        "pos": [
+          0.30267,
+          0.58435,
+          0.75112
+        ],
+        "target": [
+          0.27262,
+          0.01599,
+          0.06168
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.4,
+        "pos": [
+          0.26855,
+          0.63848,
+          0.78458
+        ],
+        "target": [
+          0.2407,
+          0.01511,
+          0.06314
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.5,
+        "pos": [
+          0.23357,
+          0.69529,
+          0.8164
+        ],
+        "target": [
+          0.20827,
+          0.01422,
+          0.06463
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.6,
+        "pos": [
+          0.19822,
+          0.75401,
+          0.846
+        ],
+        "target": [
+          0.17577,
+          0.01333,
+          0.06612
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.7,
+        "pos": [
+          0.16297,
+          0.81375,
+          0.87295
+        ],
+        "target": [
+          0.14362,
+          0.01245,
+          0.06759
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.8,
+        "pos": [
+          0.12833,
+          0.87355,
+          0.89693
+        ],
+        "target": [
+          0.11224,
+          0.01158,
+          0.06903
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.9,
+        "pos": [
+          0.0948,
+          0.93239,
+          0.91775
+        ],
+        "target": [
+          0.08207,
+          0.01075,
+          0.07042
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14,
+        "pos": [
+          0.06289,
+          0.98919,
+          0.93537
+        ],
+        "target": [
+          0.05353,
+          0.00997,
+          0.07172
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.1,
+        "pos": [
+          0.03312,
+          1.04282,
+          0.94984
+        ],
+        "target": [
+          0.02705,
+          0.00924,
+          0.07294
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.2,
+        "pos": [
+          0.00599,
+          1.09213,
+          0.96135
+        ],
+        "target": [
+          0.00307,
+          0.00858,
+          0.07404
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.3,
+        "pos": [
+          -0.018,
+          1.13599,
+          0.97012
+        ],
+        "target": [
+          -0.018,
+          0.008,
+          0.075
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.4,
+        "pos": [
+          -0.03436,
+          1.16604,
+          0.97536
+        ],
+        "target": [
+          -0.0323,
+          0.00761,
+          0.07565
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.5,
+        "pos": [
+          -0.04073,
+          1.17778,
+          0.97725
+        ],
+        "target": [
+          -0.03786,
+          0.00746,
+          0.07591
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.6,
+        "pos": [
+          -0.03982,
+          1.1761,
+          0.97698
+        ],
+        "target": [
+          -0.03707,
+          0.00748,
+          0.07587
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.7,
+        "pos": [
+          -0.03436,
+          1.16604,
+          0.97536
+        ],
+        "target": [
+          -0.0323,
+          0.00761,
+          0.07565
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.8,
+        "pos": [
+          -0.02709,
+          1.15266,
+          0.9731
+        ],
+        "target": [
+          -0.02595,
+          0.00778,
+          0.07536
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 14.9,
+        "pos": [
+          -0.02072,
+          1.14098,
+          0.97103
+        ],
+        "target": [
+          -0.02038,
+          0.00793,
+          0.07511
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 15,
+        "pos": [
+          -0.018,
+          1.13599,
+          0.97012
+        ],
+        "target": [
+          -0.018,
+          0.008,
+          0.075
+        ],
+        "fov": 30,
+        "ease": "linear"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "dur": 15,
+        "attack": 0.8,
+        "release": 1.6,
+        "brightness": 760,
+        "gain": 0.3,
+        "seed": 7
+      },
+      {
+        "t": 12.770000000000001,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.45,
+        "q": 1,
+        "pitch": 0.6,
+        "gain": 0.22,
+        "seed": 9
+      },
+      {
+        "type": "paper",
+        "dur": 0.55,
+        "density": 0.28,
+        "pitch": 0.9,
+        "gain": 0.3,
+        "t": 0.04,
+        "pan": 0,
+        "seed": 211
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 0.15,
+        "pan": 0,
+        "seed": 218
+      },
+      {
+        "type": "marimba",
+        "hz": 196,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 0.3794953323610628,
+        "pan": 0,
+        "seed": 225
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 0.3794953323610628,
+        "pan": 0,
+        "seed": 226
+      },
+      {
+        "type": "tick",
+        "pitch": 0.7,
+        "gain": 0.3,
+        "t": 0.51,
+        "pan": 0,
+        "seed": 232
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.2229338421005653,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 0.8374146461809195,
+        "pan": -0.4,
+        "seed": 239
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 0.8374146461809195,
+        "pan": -0.4,
+        "seed": 240
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1502628105591772,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 1.1419654379436253,
+        "pan": -0.4,
+        "seed": 246
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 1.1419654379436253,
+        "pan": -0.4,
+        "seed": 247
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12707057104218397,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 1.3497824749495573,
+        "pan": -0.4,
+        "seed": 253
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 1.3497824749495573,
+        "pan": -0.4,
+        "seed": 254
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1149671845975586,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 1.5236222901655048,
+        "pan": -0.39129069895294094,
+        "seed": 260
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 1.5236222901655048,
+        "pan": -0.39129069895294094,
+        "seed": 261
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10754109418658929,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 1.6791364492874445,
+        "pan": -0.37370132380004684,
+        "seed": 267
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 1.6791364492874445,
+        "pan": -0.37370132380004684,
+        "seed": 268
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10264819589397754,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 1.8232350589565764,
+        "pan": -0.35453555976631257,
+        "seed": 274
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 1.8232350589565764,
+        "pan": -0.35453555976631257,
+        "seed": 275
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09935022922478297,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 1.9597669186486328,
+        "pan": -0.3340391429672147,
+        "seed": 281
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 1.9597669186486328,
+        "pan": -0.3340391429672147,
+        "seed": 282
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09717477289186814,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 2.0912062088094547,
+        "pan": -0.31307298869522315,
+        "seed": 288
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 2.0912062088094547,
+        "pan": -0.31307298869522315,
+        "seed": 289
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09586838897214543,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 2.2193255716723055,
+        "pan": -0.2924805318551348,
+        "seed": 295
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 2.2193255716723055,
+        "pan": -0.2924805318551348,
+        "seed": 296
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.0952984321634771,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 2.345520958902076,
+        "pan": -0.27310178462363754,
+        "seed": 302
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 2.345520958902076,
+        "pan": -0.27310178462363754,
+        "seed": 303
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09541128117578167,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 2.4709958484698804,
+        "pan": -0.2557389124018318,
+        "seed": 309
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 2.4709958484698804,
+        "pan": -0.2557389124018318,
+        "seed": 310
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09621735473050473,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 2.5968861854124254,
+        "pan": -0.23968370639560477,
+        "seed": 316
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 2.5968861854124254,
+        "pan": -0.23968370639560477,
+        "seed": 317
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.0977939366953433,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 2.724366560642916,
+        "pan": -0.224774904085845,
+        "seed": 323
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 2.724366560642916,
+        "pan": -0.224774904085845,
+        "seed": 324
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10030742967869209,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 2.85476699624874,
+        "pan": -0.21164960820750042,
+        "seed": 330
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 2.85476699624874,
+        "pan": -0.21164960820750042,
+        "seed": 331
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10406895680832172,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 2.989735894298682,
+        "pan": -0.19768574211278092,
+        "seed": 337
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 2.989735894298682,
+        "pan": -0.19768574211278092,
+        "seed": 338
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10966612040374234,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 3.131514916453459,
+        "pan": -0.18095180855557408,
+        "seed": 344
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 3.131514916453459,
+        "pan": -0.18095180855557408,
+        "seed": 345
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11831017644536466,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 3.2834841876790786,
+        "pan": -0.16250098347479863,
+        "seed": 351
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 3.2834841876790786,
+        "pan": -0.16250098347479863,
+        "seed": 352
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.13296992460817944,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 3.4514530934829035,
+        "pan": -0.14263380086687202,
+        "seed": 358
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 3.4514530934829035,
+        "pan": -0.14263380086687202,
+        "seed": 359
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.163937661704443,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 3.647606084565589,
+        "pan": -0.12184772787943485,
+        "seed": 365
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 3.647606084565589,
+        "pan": -0.12184772787943485,
+        "seed": 366
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.24,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 3.910657372622859,
+        "pan": -0.10085568861650183,
+        "seed": 372
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 3.910657372622859,
+        "pan": -0.10085568861650183,
+        "seed": 373
+      },
+      {
+        "type": "rustle",
+        "dur": 1.55,
+        "density": 0.95,
+        "pitch": 1.6,
+        "gain": 0.24,
+        "t": 4.3,
+        "pan": 0,
+        "seed": 379
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5,
+        "pitch": 0.7,
+        "gain": 0.12,
+        "t": 4.3,
+        "pan": 0,
+        "seed": 380
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.75,
+        "gain": 0.204,
+        "t": 4.4049617280618145,
+        "pan": 0,
+        "seed": 386
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.9299999999999999,
+        "gain": 0.204,
+        "t": 4.538866849854322,
+        "pan": 0,
+        "seed": 393
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.1099999999999999,
+        "gain": 0.204,
+        "t": 4.585826391070815,
+        "pan": 0,
+        "seed": 400
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.29,
+        "gain": 0.204,
+        "t": 4.652967757822812,
+        "pan": 0,
+        "seed": 407
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.75,
+        "gain": 0.204,
+        "t": 4.7689170438483615,
+        "pan": 0,
+        "seed": 414
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.9299999999999999,
+        "gain": 0.204,
+        "t": 4.852955616231608,
+        "pan": 0,
+        "seed": 421
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.1099999999999999,
+        "gain": 0.204,
+        "t": 4.95316630148861,
+        "pan": 0,
+        "seed": 428
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.29,
+        "gain": 0.204,
+        "t": 5.023768215838021,
+        "pan": 0,
+        "seed": 435
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.75,
+        "gain": 0.204,
+        "t": 5.1092603413933615,
+        "pan": 0,
+        "seed": 442
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.9299999999999999,
+        "gain": 0.204,
+        "t": 5.171090791937229,
+        "pan": 0,
+        "seed": 449
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.1099999999999999,
+        "gain": 0.204,
+        "t": 5.234628738303269,
+        "pan": 0,
+        "seed": 456
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 1.29,
+        "gain": 0.204,
+        "t": 5.324805638752212,
+        "pan": 0,
+        "seed": 463
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.75,
+        "gain": 0.204,
+        "t": 5.449037600994508,
+        "pan": 0,
+        "seed": 470
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.39999999999999947,
+        "q": 1.4,
+        "pitch": 1.3,
+        "gain": 0.14,
+        "t": 5.45,
+        "pan": 0,
+        "seed": 477
+      },
+      {
+        "type": "bubble",
+        "dur": 0.09,
+        "pitch": 0.9299999999999999,
+        "gain": 0.204,
+        "t": 5.476263298151482,
+        "pan": 0,
+        "seed": 484
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.24,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 5.849999995287878,
+        "pan": -0.039003679324466745,
+        "seed": 491
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 5.849999995287878,
+        "pan": -0.039003679324466745,
+        "seed": 492
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.146140011147565,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 6.269101621290662,
+        "pan": -0.019119296679826918,
+        "seed": 498
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 6.269101621290662,
+        "pan": -0.019119296679826918,
+        "seed": 499
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1253483796049015,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 6.47037915067434,
+        "pan": 0.0008669683370841311,
+        "seed": 505
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 6.47037915067434,
+        "pan": 0.0008669683370841311,
+        "seed": 506
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11876862858557534,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 6.64300568352373,
+        "pan": 0.02103470708309114,
+        "seed": 512
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 6.64300568352373,
+        "pan": 0.02103470708309114,
+        "seed": 513
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11940621039378695,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 6.807252595946338,
+        "pan": 0.04147321971322915,
+        "seed": 519
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 6.807252595946338,
+        "pan": 0.04147321971322915,
+        "seed": 520
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12779030783606912,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 6.974857989693202,
+        "pan": 0.06237013783491854,
+        "seed": 526
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 6.974857989693202,
+        "pan": 0.06237013783491854,
+        "seed": 527
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 7.030000000000034,
+        "pan": 0,
+        "seed": 533
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.13962738773865666,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 7.160478116138027,
+        "pan": 0.08334584146201374,
+        "seed": 540
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 7.160478116138027,
+        "pan": 0.08334584146201374,
+        "seed": 541
+      },
+      {
+        "type": "marimba",
+        "hz": 165,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 7.259495332361097,
+        "pan": 0,
+        "seed": 547
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 7.259495332361097,
+        "pan": 0,
+        "seed": 548
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.13733633631144168,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 7.3590741987414265,
+        "pan": 0.10379357752603958,
+        "seed": 554
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 7.3590741987414265,
+        "pan": 0.10379357752603958,
+        "seed": 555
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.13524794522819358,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 7.55392176000656,
+        "pan": 0.12265606184843866,
+        "seed": 561
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 7.55392176000656,
+        "pan": 0.12265606184843866,
+        "seed": 562
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.13333811853942687,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 7.745350141559811,
+        "pan": 0.13883905745522104,
+        "seed": 568
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 7.745350141559811,
+        "pan": 0.13883905745522104,
+        "seed": 569
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1315867214563657,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 7.9336499258308955,
+        "pan": 0.1498032159367065,
+        "seed": 575
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 7.9336499258308955,
+        "pan": 0.1498032159367065,
+        "seed": 576
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12997678884469585,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 8.11907925495009,
+        "pan": 0.15634908329520902,
+        "seed": 582
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 8.11907925495009,
+        "pan": 0.15634908329520902,
+        "seed": 583
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12849391923986217,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 8.301868897502125,
+        "pan": 0.15977954304640274,
+        "seed": 589
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 8.301868897502125,
+        "pan": 0.15977954304640274,
+        "seed": 590
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1271258051386863,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 8.482226354368517,
+        "pan": 0.1602835815295335,
+        "seed": 596
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 8.482226354368517,
+        "pan": 0.1602835815295335,
+        "seed": 597
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12586186481429926,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 8.660339218153322,
+        "pan": 0.16390614385327018,
+        "seed": 603
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 8.660339218153322,
+        "pan": 0.16390614385327018,
+        "seed": 604
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12469295074601704,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 8.836377946376214,
+        "pan": 0.17031808536206575,
+        "seed": 610
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 8.836377946376214,
+        "pan": 0.17031808536206575,
+        "seed": 611
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12361111655346278,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 9.010498169586747,
+        "pan": 0.1813327972307858,
+        "seed": 617
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 9.010498169586747,
+        "pan": 0.1813327972307858,
+        "seed": 618
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12260942909398097,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 9.182842627106396,
+        "pan": 0.1982912398516352,
+        "seed": 624
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 9.182842627106396,
+        "pan": 0.1982912398516352,
+        "seed": 625
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 9.20000000000003,
+        "pan": 0,
+        "seed": 631
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12093924923292264,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 9.353492186474513,
+        "pan": 0.2180429667553851,
+        "seed": 638
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 9.353492186474513,
+        "pan": 0.2180429667553851,
+        "seed": 639
+      },
+      {
+        "type": "marimba",
+        "hz": 262,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 9.429495332361093,
+        "pan": 0,
+        "seed": 645
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 9.429495332361093,
+        "pan": 0,
+        "seed": 646
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11879693957878999,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 9.520979849271505,
+        "pan": 0.23893385155782118,
+        "seed": 652
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 9.520979849271505,
+        "pan": 0.23893385155782118,
+        "seed": 653
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 9.521193255198463,
+        "pan": 0,
+        "seed": 659
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11696928040975017,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 9.68500642512328,
+        "pan": 0.2597420734966036,
+        "seed": 666
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 9.68500642512328,
+        "pan": 0.2597420734966036,
+        "seed": 667
+      },
+      {
+        "type": "marimba",
+        "hz": 294,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 9.750688587559527,
+        "pan": 0,
+        "seed": 673
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 9.750688587559527,
+        "pan": 0,
+        "seed": 674
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11541127976805797,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 9.84608028112714,
+        "pan": 0.2800027647987616,
+        "seed": 680
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 9.84608028112714,
+        "pan": 0.2800027647987616,
+        "seed": 681
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 9.875965718463252,
+        "pan": 0,
+        "seed": 687
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11408819030420901,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 10.004638484920417,
+        "pan": 0.29910301640070486,
+        "seed": 694
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 10.004638484920417,
+        "pan": 0.29910301640070486,
+        "seed": 695
+      },
+      {
+        "type": "marimba",
+        "hz": 330,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 10.105461050824315,
+        "pan": 0,
+        "seed": 701
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 10.105461050824315,
+        "pan": 0,
+        "seed": 702
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11297294655792854,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 10.161062940234011,
+        "pan": 0.31834158891930503,
+        "seed": 708
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 10.161062940234011,
+        "pan": 0.31834158891930503,
+        "seed": 709
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11204438244747238,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 10.315692540032181,
+        "pan": 0.338013832830393,
+        "seed": 715
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 10.315692540032181,
+        "pan": 0.338013832830393,
+        "seed": 716
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11128597080381163,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 10.46883254069302,
+        "pan": 0.3581350724353953,
+        "seed": 722
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 10.46883254069302,
+        "pan": 0.3581350724353953,
+        "seed": 723
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 10.481507607474809,
+        "pan": 0,
+        "seed": 729
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.11068492239700277,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 10.620761966653692,
+        "pan": 0.37898993982581436,
+        "seed": 736
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 10.620761966653692,
+        "pan": 0.37898993982581436,
+        "seed": 737
+      },
+      {
+        "type": "marimba",
+        "hz": 392,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 10.711002939835872,
+        "pan": 0,
+        "seed": 743
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 10.711002939835872,
+        "pan": 0,
+        "seed": 744
+      },
+      {
+        "type": "paper",
+        "dur": 0.4,
+        "density": 0.22,
+        "pitch": 1.35,
+        "gain": 0.2,
+        "t": 10.740000000000036,
+        "pan": 0,
+        "seed": 750
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1102264278256304,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 10.771739605796181,
+        "pan": 0.3999308851520862,
+        "seed": 757
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 10.771739605796181,
+        "pan": 0.3999308851520862,
+        "seed": 758
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.09436224092232813,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 10.917862972745292,
+        "pan": 0.4,
+        "seed": 764
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 10.917862972745292,
+        "pan": 0.4,
+        "seed": 765
+      },
+      {
+        "type": "marimba",
+        "hz": 440,
+        "decay": 0.14,
+        "mallet": 0.85,
+        "dur": 0.45,
+        "gain": 0.5,
+        "t": 10.969495332361099,
+        "pan": 0,
+        "seed": 771
+      },
+      {
+        "type": "clack",
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 10.969495332361099,
+        "pan": 0,
+        "seed": 772
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.0860503072536578,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 11.038193923354758,
+        "pan": 0.4,
+        "seed": 778
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 11.038193923354758,
+        "pan": 0.4,
+        "seed": 779
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.08447565989384075,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 11.147306608576699,
+        "pan": 0.4,
+        "seed": 785
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 11.147306608576699,
+        "pan": 0.4,
+        "seed": 786
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.08805611009444413,
+        "speed": 1.25,
+        "pitch": 1.06,
+        "gain": 0.22,
+        "t": 11.255445890689607,
+        "pan": 0.4,
+        "seed": 792
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 11.255445890689607,
+        "pan": 0.4,
+        "seed": 793
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.10090520666381451,
+        "speed": 1.25,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 11.37185494237458,
+        "pan": 0.4,
+        "seed": 799
+      },
+      {
+        "type": "tick",
+        "pitch": 1.35,
+        "gain": 0.08800000000000001,
+        "t": 11.37185494237458,
+        "pan": 0.4,
+        "seed": 800
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.2224134974807996,
+        "speed": 1.25,
+        "pitch": 0.99,
+        "gain": 0.22,
+        "t": 11.517586502519201,
+        "pan": 0.4,
+        "seed": 806
+      },
+      {
+        "type": "tick",
+        "pitch": 1.4500000000000002,
+        "gain": 0.08800000000000001,
+        "t": 11.517586502519201,
+        "pan": 0.4,
+        "seed": 807
+      },
+      {
+        "type": "thud",
+        "dur": 0.55,
+        "pitch": 0.58,
+        "gain": 0.72,
+        "t": 12,
+        "pan": 0,
+        "seed": 813
+      },
+      {
+        "type": "rustle",
+        "dur": 0.27999999999999936,
+        "density": 0.75,
+        "pitch": 0.75,
+        "gain": 0.32,
+        "t": 12,
+        "pan": 0,
+        "seed": 814
+      },
+      {
+        "type": "thud",
+        "dur": 0.55,
+        "pitch": 0.5,
+        "gain": 0.72,
+        "t": 12.4,
+        "pan": 0,
+        "seed": 820
+      },
+      {
+        "type": "rustle",
+        "dur": 0.27999999999999936,
+        "density": 0.75,
+        "pitch": 0.75,
+        "gain": 0.32,
+        "t": 12.4,
+        "pan": 0,
+        "seed": 821
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.8300000000000001,
+        "q": 1.2,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 12.72,
+        "pan": 0,
+        "seed": 827
+      },
+      {
+        "type": "thud",
+        "dur": 0.3,
+        "pitch": 1.2,
+        "gain": 0.35,
+        "t": 12.96,
+        "pan": 0,
+        "seed": 834
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "notes": 5,
+        "pitch": 1,
+        "gain": 0.34,
+        "t": 12.96,
+        "pan": 0,
+        "seed": 835
+      },
+      {
+        "type": "marimba",
+        "hz": 262,
+        "notes": [
+          0,
+          4,
+          7,
+          12
+        ],
+        "step": 0.08,
+        "decay": 0.5,
+        "mallet": 0.4,
+        "dur": 1.6,
+        "gain": 0.3,
+        "t": 12.96,
+        "pan": 0,
+        "seed": 836
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "title": "X marks the spot",
+      "planHash": "5cc4a98d",
+      "dashes": 54,
+      "pacesToCreek": 20,
+      "standTimes": {
+        "oak": 0.15,
+        "rock": 7.03,
+        "palm1": 9.2,
+        "palm2": 9.52,
+        "palm3": 9.88,
+        "palm4": 10.48,
+        "palm5": 10.74
+      },
+      "checks": {
+        "trailCoast": 0.08292603326175944,
+        "cardCoast": 0.09680950690424676,
+        "compassCoast": 0.07248168169812828
+      },
+      "framing": {
+        "ok": true,
+        "worst": {
+          "t": 14.3,
+          "id": "island",
+          "ndc": 0.9524
+        },
+        "spans": []
+      },
+      "coverage": {
+        "worst": 0.976,
+        "at": 9.1,
+        "final": 0.997
+      },
+      "mechanism": "trail-plan.js: seeded island (polar Fourier blob) + hand-placed trail spline; dashes by arc length (20 to the creek); pen head = monotone cubic Hermite through timed keys; GPU draws dashes/creek/X from baked nearest-point fields; cards hinge up (outBack) when the pen is closest."
+    }
+  }
+}

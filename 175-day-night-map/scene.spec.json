@@ -1,0 +1,1254 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "day-night-map",
+    "name": "Day-Night Map",
+    "description": "A big equirectangular world map as a thick slab on a wall: pastel continents raised a hair with soft mountain relief, a cream margin with degree ticks. The map carries its own light: the day side bright, the night side deep blue with the land still readable and small warm bead lights at real cities, and between them a soft orange-pink dusk band whose curved shape is the exact solar terminator for a sun at 12 degrees north. A small white plane model flies just above the print, its short shadow on the map. Stylised coastlines, not for navigation.",
+    "palette": {
+      "ocean": "#a6d6ee",
+      "oceanPole": "#93c8e4",
+      "grid": "#4f8bb0",
+      "coast": "#4d6e66",
+      "lands": {
+        "North America": "#bfe399",
+        "Greenland": "#9fd9cc",
+        "South America": "#9edba6",
+        "Africa": "#f5cd78",
+        "Eurasia": "#f6e2a0",
+        "Australia": "#f3bd88",
+        "Antarctica": "#cdc2ec",
+        "islandsNA": "#bfe399",
+        "islandsEU": "#f6e2a0",
+        "islandsAF": "#f5cd78",
+        "islandsAU": "#f3bd88"
+      },
+      "nightOcean": "#172f6b",
+      "nightOceanPole": "#132862",
+      "nightLand": "#3a5ea6",
+      "nightCoast": "#86a8e0",
+      "nightGrid": "#2a4787",
+      "duskOceanWarm": "#f59a7c",
+      "duskOceanPink": "#d26ca6",
+      "duskLandWarm": "#ffa477",
+      "duskLandPink": "#ea8ab4",
+      "cityOn": "#ffc56a",
+      "cityOff": "#efe6d2",
+      "halo": "#ffb04d",
+      "trail": "#fff4dc",
+      "marker": "#ff7d33",
+      "plane": "#f7f7f3",
+      "planeGrey": "#cfd4da",
+      "planeAccent": "#2f4a7a",
+      "margin": "#f2e9d7",
+      "marginInk": "#2c3c5e",
+      "slab": "#26375a",
+      "wall": "#e8e3da",
+      "plate": "#1c2742",
+      "plateAccent": "#ff8a3d",
+      "plateText": "#fbf6ec"
+    },
+    "world": {
+      "background": "#e8e3da",
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.25,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "print": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.74,
+        "metalness": 0
+      },
+      "margin": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.8,
+        "metalness": 0
+      },
+      "slab": {
+        "type": "standard",
+        "baseColor": "#26375a",
+        "roughness": 0.42,
+        "metalness": 0
+      },
+      "wall": {
+        "type": "standard",
+        "baseColor": "#e8e3da",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "plane": {
+        "type": "physical",
+        "baseColor": "#f7f7f3",
+        "roughness": 0.3,
+        "metalness": 0,
+        "clearcoat": 0.6,
+        "clearcoatRoughness": 0.25
+      },
+      "planeGrey": {
+        "type": "standard",
+        "baseColor": "#cfd4da",
+        "roughness": 0.4,
+        "metalness": 0.1
+      },
+      "planeAccent": {
+        "type": "standard",
+        "baseColor": "#2f4a7a",
+        "roughness": 0.4,
+        "metalness": 0
+      },
+      "marker": {
+        "type": "standard",
+        "baseColor": "#ff7d33",
+        "roughness": 0.45,
+        "metalness": 0,
+        "emission": {
+          "color": "#ff7d33",
+          "strength": 0.35
+        }
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fffaf2",
+        "groundColor": "#d6cfc4",
+        "intensity": 1.05
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff3e2",
+        "intensity": 1.8,
+        "position": [
+          -4,
+          4.2,
+          4.4
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 4096,
+          "extent": 4.4,
+          "near": 0.5,
+          "far": 20,
+          "bias": -0.0004,
+          "normalBias": 0.01
+        }
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.75,
+        "radius": 0.5,
+        "threshold": 2.4
+      },
+      "vignette": {
+        "darkness": 0.16,
+        "offset": 1.2
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.05,
+      "far": 60,
+      "drift": null
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#1c2742",
+      "height": 0.08
+    },
+    "print": {
+      "k": 0.02,
+      "grid": [
+        720,
+        360
+      ],
+      "dayTexture": [
+        4096,
+        2048
+      ],
+      "nightTexture": [
+        2048,
+        1024
+      ],
+      "maskTexture": [
+        2048,
+        1024
+      ],
+      "heightTexture": [
+        1440,
+        720
+      ],
+      "coastWidth": 4.5,
+      "nightCoastWidth": 2.6,
+      "graticule": {
+        "step": 15,
+        "width": 2.6,
+        "alpha": 0.22,
+        "equatorWidth": 4.2,
+        "equatorAlpha": 0.36,
+        "nightAlpha": 0.5
+      },
+      "lift": 0.0015,
+      "relief": {
+        "land": 0.019,
+        "mountains": 0.042,
+        "blur": 2.4
+      },
+      "keyShadeBias": 0
+    },
+    "band": {
+      "day": 0.045,
+      "night": -0.08,
+      "center": 0.004,
+      "width": 0.066,
+      "widthDay": 0.03,
+      "strength": 0.9,
+      "pinkAt": -0.07,
+      "warmAt": 0.012,
+      "glow": 0.22,
+      "coastKeep": 0.35
+    },
+    "mountains": [
+      {
+        "pts": [
+          [
+            -152,
+            62
+          ],
+          [
+            -140,
+            60
+          ],
+          [
+            -130,
+            56
+          ],
+          [
+            -122,
+            50
+          ],
+          [
+            -115,
+            45
+          ],
+          [
+            -109,
+            40
+          ],
+          [
+            -106,
+            35
+          ],
+          [
+            -105,
+            30
+          ]
+        ],
+        "w": 5,
+        "h": 0.85
+      },
+      {
+        "pts": [
+          [
+            -105,
+            29
+          ],
+          [
+            -102,
+            24
+          ],
+          [
+            -99,
+            19.5
+          ],
+          [
+            -96,
+            17
+          ]
+        ],
+        "w": 3,
+        "h": 0.5
+      },
+      {
+        "pts": [
+          [
+            -75,
+            9
+          ],
+          [
+            -77,
+            1
+          ],
+          [
+            -78.5,
+            -6
+          ],
+          [
+            -75.5,
+            -13
+          ],
+          [
+            -70,
+            -18
+          ],
+          [
+            -68,
+            -25
+          ],
+          [
+            -70,
+            -33
+          ],
+          [
+            -71,
+            -40
+          ],
+          [
+            -72.5,
+            -47
+          ],
+          [
+            -73,
+            -51
+          ]
+        ],
+        "w": 3,
+        "h": 0.95
+      },
+      {
+        "pts": [
+          [
+            -84,
+            34
+          ],
+          [
+            -79,
+            38.5
+          ],
+          [
+            -73,
+            43
+          ]
+        ],
+        "w": 3,
+        "h": 0.3
+      },
+      {
+        "pts": [
+          [
+            5.5,
+            45
+          ],
+          [
+            10,
+            46.5
+          ],
+          [
+            15,
+            47.2
+          ]
+        ],
+        "w": 2.4,
+        "h": 0.5
+      },
+      {
+        "pts": [
+          [
+            -8,
+            31
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            9,
+            36
+          ]
+        ],
+        "w": 2.5,
+        "h": 0.35
+      },
+      {
+        "pts": [
+          [
+            6,
+            60
+          ],
+          [
+            12,
+            64
+          ],
+          [
+            18,
+            68.5
+          ]
+        ],
+        "w": 3,
+        "h": 0.35
+      },
+      {
+        "pts": [
+          [
+            40,
+            43.5
+          ],
+          [
+            48,
+            41.5
+          ]
+        ],
+        "w": 2,
+        "h": 0.45
+      },
+      {
+        "pts": [
+          [
+            45,
+            36
+          ],
+          [
+            51,
+            31
+          ],
+          [
+            57,
+            27
+          ]
+        ],
+        "w": 3,
+        "h": 0.35
+      },
+      {
+        "pts": [
+          [
+            60,
+            67
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            58,
+            52
+          ]
+        ],
+        "w": 2,
+        "h": 0.28
+      },
+      {
+        "pts": [
+          [
+            71,
+            36.5
+          ],
+          [
+            79,
+            33
+          ],
+          [
+            87,
+            28.5
+          ],
+          [
+            95,
+            28.5
+          ]
+        ],
+        "w": 4.5,
+        "h": 1
+      },
+      {
+        "pts": [
+          [
+            78,
+            34
+          ],
+          [
+            86,
+            33
+          ],
+          [
+            94,
+            32
+          ]
+        ],
+        "w": 9,
+        "h": 0.6
+      },
+      {
+        "pts": [
+          [
+            74,
+            41.5
+          ],
+          [
+            82,
+            43
+          ],
+          [
+            92,
+            46.5
+          ],
+          [
+            99,
+            48
+          ]
+        ],
+        "w": 3,
+        "h": 0.5
+      },
+      {
+        "pts": [
+          [
+            38.5,
+            12
+          ],
+          [
+            38,
+            6
+          ],
+          [
+            36.5,
+            -1
+          ],
+          [
+            34,
+            -8
+          ]
+        ],
+        "w": 5,
+        "h": 0.45
+      },
+      {
+        "pts": [
+          [
+            146,
+            -17
+          ],
+          [
+            150,
+            -28
+          ],
+          [
+            147.5,
+            -37
+          ]
+        ],
+        "w": 3,
+        "h": 0.3
+      },
+      {
+        "pts": [
+          [
+            -46,
+            -12
+          ],
+          [
+            -44,
+            -20
+          ]
+        ],
+        "w": 6,
+        "h": 0.25
+      },
+      {
+        "pts": [
+          [
+            -46,
+            63
+          ],
+          [
+            -41,
+            70
+          ],
+          [
+            -38,
+            76
+          ],
+          [
+            -36,
+            80
+          ]
+        ],
+        "w": 10,
+        "h": 0.9
+      },
+      {
+        "pts": [
+          [
+            -180,
+            -84
+          ],
+          [
+            180,
+            -84
+          ]
+        ],
+        "w": 14,
+        "h": 0.8
+      }
+    ],
+    "margin": {
+      "w": 0.16,
+      "h": 0.32,
+      "height": 0.03,
+      "bevel": 0.009,
+      "texture": [
+        2048,
+        1155
+      ],
+      "tick": {
+        "every": 15,
+        "major": 30,
+        "len": 0.05,
+        "majorLen": 0.085,
+        "width": 0.006
+      },
+      "rule": {
+        "inset": 0.025,
+        "width": 0.006
+      }
+    },
+    "slab": {
+      "depth": 0.14,
+      "radius": 0.03,
+      "wallGap": 0.07
+    },
+    "wall": {
+      "w": 30,
+      "h": 18
+    },
+    "cities": {
+      "radius": 0.019,
+      "flatten": 0.55,
+      "offScale": 0.2,
+      "onStrength": 5.5,
+      "offLevel": 0.75,
+      "halo": 0.085,
+      "haloStrength": 1,
+      "twinkle": 0.14,
+      "lift": 0.003
+    },
+    "trail": {
+      "spacing": 0.032,
+      "radius": 0.0085,
+      "lift": 0.004
+    },
+    "marker": {
+      "r": 0.052,
+      "tube": 0.0075,
+      "pop": 0.35
+    },
+    "plane": {
+      "length": 0.3,
+      "span": 0.3,
+      "radius": 0.019,
+      "ground": 0.024,
+      "cruise": 0.09,
+      "pitchGain": 0.35,
+      "wideScale": 1.4,
+      "wideFrom": 2.3,
+      "wideTo": 6.6
+    },
+    "shadow": {
+      "extentK": 0.62,
+      "min": 0.9,
+      "max": 4.6,
+      "dist": 8
+    },
+    "caption": {
+      "x": 104,
+      "y": 930,
+      "h": 94,
+      "radius": 18,
+      "cap": 50,
+      "weight": 800,
+      "padX": 38,
+      "accentW": 12,
+      "font": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "roll": 0.16
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "dayHz": 1700,
+        "nightHz": 650
+      },
+      "tick": {
+        "gain": 0.16
+      },
+      "engine": {
+        "gain": 0.22,
+        "hz": 92
+      },
+      "chime": {
+        "gain": 0.88
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "chime",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "The sub-solar point moves west at staged speeds; every fragment of the print computes its exact sun elevation, so the terminator is the true curved shape and the dusk band is wide at high latitudes and narrow at the equator.",
+      "City lights are raised beads at real cities; each turns on when its sun elevation drops below -3.6 degrees (and off again at dawn).",
+      "The plane flies the great circle London - Vancouver; its position is solved so the sun stays on its horizon (band-locked), with eased roll-out at both ends.",
+      "The camera is shot keys whose target can follow the plane: wide, push in, tracking, pull back."
+    ]
+  },
+  "scene": {
+    "id": "175-day-night-map",
+    "style": "day-night-map",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "night",
+        "t": 0,
+        "dur": 3,
+        "label": "Half the map is night"
+      },
+      {
+        "id": "sweep",
+        "t": 3,
+        "dur": 3,
+        "label": "The edge sweeps westward"
+      },
+      {
+        "id": "plane",
+        "t": 6,
+        "dur": 3,
+        "label": "A plane leaves at sunset"
+      },
+      {
+        "id": "chase",
+        "t": 9,
+        "dur": 3,
+        "label": "Flying west, dusk lasts"
+      },
+      {
+        "id": "lands",
+        "t": 12,
+        "dur": 3,
+        "label": "It lands: still sunset"
+      }
+    ],
+    "camera": [],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 3.6,
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 0.25,
+        "release": 1,
+        "brightness": 1186,
+        "seed": 3
+      },
+      {
+        "t": 0.337,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.34,
+        "gain": 0.16,
+        "pan": 0.153,
+        "seed": 125
+      },
+      {
+        "t": 1.477,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.43,
+        "gain": 0.16,
+        "pan": 0.118,
+        "seed": 117
+      },
+      {
+        "t": 1.5833,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 2.15,
+        "gain": 0.16,
+        "pan": 0.125,
+        "seed": 119
+      },
+      {
+        "t": 2.5327,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 2.06,
+        "gain": 0.16,
+        "pan": 0.086,
+        "seed": 116
+      },
+      {
+        "t": 2.6,
+        "type": "pad",
+        "dur": 4,
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 0.8,
+        "release": 1,
+        "brightness": 1186,
+        "seed": 4
+      },
+      {
+        "t": 3.1,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6,
+        "q": 0.8,
+        "pitch": 0.6,
+        "gain": 0.16,
+        "seed": 9
+      },
+      {
+        "t": 3.3363,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.25,
+        "gain": 0.16,
+        "pan": 0.102,
+        "seed": 122
+      },
+      {
+        "t": 3.6036,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.52,
+        "gain": 0.16,
+        "pan": 0.049,
+        "seed": 120
+      },
+      {
+        "t": 3.7881,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.97,
+        "gain": 0.16,
+        "pan": 0.096,
+        "seed": 113
+      },
+      {
+        "t": 4.3123,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.25,
+        "gain": 0.16,
+        "pan": 0.087,
+        "seed": 111
+      },
+      {
+        "t": 4.376,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.16,
+        "pan": 0.036,
+        "seed": 115
+      },
+      {
+        "t": 4.3875,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.88,
+        "gain": 0.16,
+        "pan": 0.119,
+        "seed": 110
+      },
+      {
+        "t": 4.4659,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.6099999999999999,
+        "gain": 0.16,
+        "pan": 0.029,
+        "seed": 123
+      },
+      {
+        "t": 4.6156,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.52,
+        "gain": 0.16,
+        "pan": 0.092,
+        "seed": 109
+      },
+      {
+        "t": 4.6254,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 2.15,
+        "gain": 0.16,
+        "pan": 0.067,
+        "seed": 108
+      },
+      {
+        "t": 5.4796,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.43,
+        "gain": 0.16,
+        "pan": 0.056,
+        "seed": 106
+      },
+      {
+        "t": 5.5156,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.34,
+        "gain": 0.16,
+        "pan": -0.01,
+        "seed": 114
+      },
+      {
+        "t": 5.6,
+        "type": "pad",
+        "dur": 4,
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 0.8,
+        "release": 1,
+        "brightness": 1095,
+        "seed": 5
+      },
+      {
+        "t": 5.6643,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.16,
+        "pan": 0.024,
+        "seed": 104
+      },
+      {
+        "t": 6,
+        "type": "pop",
+        "gain": 0.26,
+        "pitch": 1.2,
+        "seed": 10
+      },
+      {
+        "t": 6.1025,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 2.06,
+        "gain": 0.16,
+        "pan": 0.027,
+        "seed": 105
+      },
+      {
+        "t": 6.231,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.79,
+        "gain": 0.16,
+        "pan": 0.045,
+        "seed": 107
+      },
+      {
+        "t": 6.475748622055884,
+        "type": "servo",
+        "dur": 1.4500000000000002,
+        "hz": 69,
+        "hz2": 119.60000000000001,
+        "grit": 0.08,
+        "gain": 0.22,
+        "seed": 11
+      },
+      {
+        "t": 6.6413,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.6099999999999999,
+        "gain": 0.16,
+        "pan": -0.018,
+        "seed": 101
+      },
+      {
+        "t": 6.7231,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.97,
+        "gain": 0.16,
+        "pan": -0.047,
+        "seed": 102
+      },
+      {
+        "t": 6.725748622055884,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.9,
+        "q": 1.2,
+        "pitch": 0.9,
+        "gain": 0.2,
+        "seed": 12
+      },
+      {
+        "t": 6.7808,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.79,
+        "gain": 0.16,
+        "pan": -0.069,
+        "seed": 118
+      },
+      {
+        "t": 6.8666,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.25,
+        "gain": 0.16,
+        "pan": -0.035,
+        "seed": 100
+      },
+      {
+        "t": 6.9596,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.34,
+        "gain": 0.16,
+        "pan": -0.095,
+        "seed": 103
+      },
+      {
+        "t": 6.9936,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.88,
+        "gain": 0.16,
+        "pan": -0.156,
+        "seed": 121
+      },
+      {
+        "t": 7.725748622055884,
+        "type": "whir",
+        "dur": 4.276410404875089,
+        "hz": 119.60000000000001,
+        "hz2": 123.28,
+        "gain": 0.12100000000000001,
+        "seed": 13
+      },
+      {
+        "t": 8.5653,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.6099999999999999,
+        "gain": 0.16,
+        "pan": -0.03,
+        "seed": 112
+      },
+      {
+        "t": 8.6,
+        "type": "pad",
+        "dur": 4,
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 0.8,
+        "release": 1,
+        "brightness": 1110,
+        "seed": 6
+      },
+      {
+        "t": 10.0616,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.7,
+        "gain": 0.16,
+        "pan": -0.312,
+        "seed": 148
+      },
+      {
+        "t": 10.1546,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.43,
+        "gain": 0.16,
+        "pan": -0.288,
+        "seed": 150
+      },
+      {
+        "t": 10.3822,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 2.06,
+        "gain": 0.16,
+        "pan": -0.301,
+        "seed": 149
+      },
+      {
+        "t": 10.7299,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.79,
+        "gain": 0.16,
+        "pan": -0.307,
+        "seed": 151
+      },
+      {
+        "t": 11.3929,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.97,
+        "gain": 0.16,
+        "pan": -0.226,
+        "seed": 157
+      },
+      {
+        "t": 11.5022,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.6099999999999999,
+        "gain": 0.16,
+        "pan": -0.274,
+        "seed": 156
+      },
+      {
+        "t": 11.6,
+        "type": "pad",
+        "dur": 4,
+        "gain": 0.5,
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 0.8,
+        "release": 1,
+        "brightness": 1051,
+        "seed": 7
+      },
+      {
+        "t": 12,
+        "type": "pop",
+        "gain": 0.2,
+        "pitch": 1.4,
+        "seed": 14
+      },
+      {
+        "t": 12.002159026930974,
+        "type": "servo",
+        "dur": 1.3,
+        "hz": 119.60000000000001,
+        "hz2": 64.39999999999999,
+        "grit": 0.08,
+        "gain": 0.17600000000000002,
+        "seed": 15
+      },
+      {
+        "t": 12.0425,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.79,
+        "gain": 0.16,
+        "pan": -0.224,
+        "seed": 162
+      },
+      {
+        "t": 12.3558,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.34,
+        "gain": 0.16,
+        "pan": -0.081,
+        "seed": 158
+      },
+      {
+        "t": 12.4669,
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 1.43,
+        "gain": 0.16,
+        "pan": -0.147,
+        "seed": 161
+      },
+      {
+        "t": 13.002159026930974,
+        "type": "thud",
+        "dur": 0.3,
+        "pitch": 1.3,
+        "gain": 0.18,
+        "seed": 16
+      },
+      {
+        "t": 13.052159026930974,
+        "type": "chime",
+        "dur": 1.8,
+        "notes": 4,
+        "gain": 0.88,
+        "seed": 17
+      }
+    ],
+    "duck": [],
+    "notes": null
+  }
+}

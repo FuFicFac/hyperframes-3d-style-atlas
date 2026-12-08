@@ -1,0 +1,1439 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "flight-arcs",
+    "name": "Flight Arcs",
+    "description": "A big matte desk globe filling the frame in bright studio light: pale blue-grey ocean, warm cream land raised a hair above the sea with a soft shadow at the coast, a thin graticule and brass pole caps. Cities are small brass studs; routes are great circles drawn as glowing coral tubes that lift off the surface, highest at mid-route, each with a tiny white plane riding its leading end and a soft shadow on the globe below. A dashed ink line shows the 'straight on a flat map' path for comparison. Coastlines are hand-typed and stylised (world-outline.js), not for navigation.",
+    "palette": {
+      "bgTop": "#f6f1e9",
+      "bgBottom": "#e2dacd",
+      "ocean": "#9db6c7",
+      "oceanDeep": "#93adbf",
+      "shelf": "#b5c8d4",
+      "coastShadow": "#5f7a8d",
+      "land": "#f3e5c3",
+      "landEdge": "#e6d2a6",
+      "grid": "#5d7789",
+      "arc": "#ff6a3c",
+      "arcGlow": "#ff5426",
+      "arcAlt": "#ff8a3a",
+      "plane": "#ffffff",
+      "brass": "#c9a24e",
+      "ink": "#273444",
+      "ring": "#ff7a45",
+      "plate": "#1f2b3a",
+      "plateEdge": "#ff6a3c",
+      "plateText": "#fbf6ec"
+    },
+    "world": {
+      "background": "#ece6dc",
+      "sky": {
+        "top": "#f6f1e9",
+        "horizon": "#ece5da",
+        "horizonAt": 0.55,
+        "bottom": "#dcd4c6"
+      },
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.45,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "globe": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.82,
+        "metalness": 0
+      },
+      "brass": {
+        "type": "standard",
+        "baseColor": "#e8b955",
+        "roughness": 0.32,
+        "metalness": 0.45,
+        "emission": {
+          "color": "#7a5414",
+          "strength": 0.5
+        }
+      },
+      "arc": {
+        "type": "standard",
+        "baseColor": "#ff6a33",
+        "roughness": 0.55,
+        "metalness": 0,
+        "emission": {
+          "color": "#ff5a1f",
+          "strength": 0.8
+        }
+      },
+      "plane": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.35,
+        "metalness": 0,
+        "emission": {
+          "color": "#ffffff",
+          "strength": 0.35
+        }
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fffaf2",
+        "groundColor": "#c9c2b6",
+        "intensity": 1.05
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff5e8",
+        "intensity": 2,
+        "position": [
+          -3,
+          4,
+          4
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 3,
+          "mapSize": 2048,
+          "extent": 1.25,
+          "near": 2,
+          "far": 12,
+          "bias": -0.0006,
+          "normalBias": 0.012
+        }
+      },
+      {
+        "id": "rim",
+        "type": "directional",
+        "color": "#eef3ff",
+        "intensity": 0.9,
+        "position": [
+          2,
+          3,
+          -5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "shadowLevel": 0.55,
+    "lightRig": {
+      "key": [
+        -0.55,
+        0.62,
+        0.55
+      ],
+      "rim": [
+        0.35,
+        0.45,
+        -0.85
+      ],
+      "dist": 6
+    },
+    "globe": {
+      "radius": 1,
+      "segments": [
+        384,
+        192
+      ],
+      "texture": [
+        4096,
+        2048
+      ],
+      "heightTexture": [
+        2048,
+        1024
+      ],
+      "landHeight": 0.0065,
+      "bumpScale": 2.2,
+      "heightBlur": 3,
+      "shadowBlur": 9,
+      "shadowAlpha": 0.32,
+      "shelfBlur": 22,
+      "shelfAlpha": 0.55,
+      "grid": {
+        "step": 15,
+        "width": 2.6,
+        "alpha": 0.22,
+        "equatorWidth": 4
+      },
+      "poleCap": {
+        "radius": 0.012,
+        "height": 0.006
+      },
+      "envIntensity": 0.25
+    },
+    "arc": {
+      "k": 0.1,
+      "r0": 1.006,
+      "radius": 0.0052,
+      "heroRadius": 0.0078,
+      "radial": 10,
+      "perRad": 90,
+      "taper": 0.035,
+      "glowWidth": 0.05,
+      "glowGain": 1.2,
+      "envIntensity": 0.25,
+      "colors": [
+        "#ff6a3c",
+        "#ff7c3a",
+        "#ff5e48"
+      ]
+    },
+    "arcHalo": {
+      "inflate": 2.5,
+      "color": "#ff7a3c",
+      "alpha": 0.5,
+      "power": 1.6
+    },
+    "plane": {
+      "length": 0.05,
+      "lift": 0.0095,
+      "fade": 0.07
+    },
+    "stud": {
+      "radius": 0.019,
+      "height": 0.0095,
+      "pop": 0.35
+    },
+    "ring": {
+      "life": 0.95,
+      "r0": 0.018,
+      "r1": 0.085,
+      "width": 0.18,
+      "alpha": 0.9
+    },
+    "flatLine": {
+      "width": 6,
+      "color": "#24344a",
+      "level": 0.9,
+      "dash": [
+        0.04,
+        0.026,
+        0,
+        0
+      ],
+      "lift": 1.0105,
+      "bias": 0.012
+    },
+    "caption": {
+      "x": 470,
+      "y": 46,
+      "w": 980,
+      "h": 96,
+      "radius": 22,
+      "cap": 50,
+      "weight": 800,
+      "font": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "plate": "#1f2b3a",
+      "edge": "#ff6a3c",
+      "text": "#fbf6ec",
+      "roll": 0.28
+    },
+    "post": {
+      "bloom": {
+        "strength": 0.45,
+        "radius": 0.4,
+        "threshold": 2
+      },
+      "vignette": {
+        "darkness": 0.16,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.02,
+      "far": 30,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#273444",
+      "height": 0.06
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.42,
+        "root": 110,
+        "brightness": 900
+      },
+      "whoosh": {
+        "gain": 0.55,
+        "netGain": 0.16
+      },
+      "chime": {
+        "gain": 0.32,
+        "netGain": 0.09,
+        "scale": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          12
+        ]
+      },
+      "wash": {
+        "gain": 0.4,
+        "root": 220,
+        "brightness": 1800
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "chime",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "Each route is the great circle between two cities (slerp of unit vectors), lifted by k * theta * sin(pi u): exact geometry.",
+      "An arc grows from its origin with an ease-in-out; a tiny plane rides the tip, then keeps flying the finished arc back and forth.",
+      "The globe never moves: the camera orbits it and the studio lights follow the camera, so it reads as a globe turning under a lamp.",
+      "Network routes start when their midpoint turns toward the camera, so the bloom sweeps across the visible side."
+    ]
+  },
+  "scene": {
+    "id": "166-flight-arcs",
+    "style": "flight-arcs",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "cities",
+        "t": 0,
+        "dur": 3,
+        "label": "Two cities on a globe"
+      },
+      {
+        "id": "curved",
+        "t": 3,
+        "dur": 3,
+        "label": "The short way is curved"
+      },
+      {
+        "id": "pole",
+        "t": 6,
+        "dur": 3,
+        "label": "Over the pole, not across"
+      },
+      {
+        "id": "every",
+        "t": 9,
+        "dur": 3,
+        "label": "Add every route"
+      },
+      {
+        "id": "world",
+        "t": 12,
+        "dur": 3,
+        "label": "The world, stitched by air"
+      }
+    ],
+    "camera": [],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.42,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "attack": 1.2,
+        "release": 2,
+        "brightness": 900,
+        "seed": 3
+      },
+      {
+        "t": 0.12,
+        "type": "pop",
+        "gain": 0.28,
+        "pan": -0.3,
+        "seed": 4
+      },
+      {
+        "t": 0.14,
+        "type": "pop",
+        "gain": 0.28,
+        "pan": 0.3,
+        "seed": 5
+      },
+      {
+        "t": 3.02,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.9,
+        "q": 1.4,
+        "pitch": 1.1608438567247217,
+        "gain": 0.55,
+        "pan": 0.08980923550857278,
+        "seed": 100
+      },
+      {
+        "t": 4.92,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.32,
+        "pan": 0.10561553026236536,
+        "seed": 300
+      },
+      {
+        "t": 6.02,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2,
+        "q": 1.4,
+        "pitch": 1.025459569392875,
+        "gain": 0.55,
+        "pan": -0.046853939582319114,
+        "seed": 101
+      },
+      {
+        "t": 6.02,
+        "type": "pop",
+        "gain": 0.25,
+        "seed": 6
+      },
+      {
+        "t": 8.02,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.32,
+        "pan": -0.009080398519515625,
+        "seed": 301
+      },
+      {
+        "t": 9,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.238,
+        "q": 1.4,
+        "pitch": 1.055962208027165,
+        "gain": 0.16,
+        "pan": 0.3235376248811179,
+        "seed": 102
+      },
+      {
+        "t": 9,
+        "type": "pad",
+        "bus": "sfx",
+        "dur": 4.6,
+        "gain": 0.4,
+        "root": 220,
+        "chord": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "attack": 1.3,
+        "release": 1.6,
+        "brightness": 1800,
+        "seed": 13
+      },
+      {
+        "t": 9,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 2.6,
+        "q": 0.8,
+        "pitch": 0.6,
+        "gain": 0.3,
+        "seed": 14
+      },
+      {
+        "t": 9.023,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.234,
+        "q": 1.4,
+        "pitch": 1.058135639993441,
+        "gain": 0.16,
+        "pan": -0.5014156372984049,
+        "seed": 103
+      },
+      {
+        "t": 9.069,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.067,
+        "q": 1.4,
+        "pitch": 1.141305237789528,
+        "gain": 0.16,
+        "pan": 0.45159520877535536,
+        "seed": 104
+      },
+      {
+        "t": 9.173,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.122,
+        "q": 1.4,
+        "pitch": 1.1138552236087693,
+        "gain": 0.16,
+        "pan": 0.6064659294020244,
+        "seed": 105
+      },
+      {
+        "t": 9.219,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.894,
+        "q": 1.4,
+        "pitch": 1.2277701512600858,
+        "gain": 0.16,
+        "pan": 0.14293372445484806,
+        "seed": 106
+      },
+      {
+        "t": 9.235,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.95,
+        "q": 1.4,
+        "pitch": 1.1999998878393983,
+        "gain": 0.16,
+        "pan": 0.6522043814759874,
+        "seed": 107
+      },
+      {
+        "t": 9.33,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.258,
+        "q": 1.4,
+        "pitch": 1.0459326847138304,
+        "gain": 0.16,
+        "pan": 0.366129107351769,
+        "seed": 108
+      },
+      {
+        "t": 9.4,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.923,
+        "q": 1.4,
+        "pitch": 1.2137098169168485,
+        "gain": 0.16,
+        "pan": 0.4269326636418706,
+        "seed": 109
+      },
+      {
+        "t": 9.441,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.245,
+        "q": 1.4,
+        "pitch": 1.0525320217311003,
+        "gain": 0.16,
+        "pan": 0.5557004793900044,
+        "seed": 110
+      },
+      {
+        "t": 9.454,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.044,
+        "q": 1.4,
+        "pitch": 1.1532373601567985,
+        "gain": 0.16,
+        "pan": 0.5543344220629131,
+        "seed": 111
+      },
+      {
+        "t": 9.54,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.918,
+        "q": 1.4,
+        "pitch": 1.2160899514064074,
+        "gain": 0.16,
+        "pan": 0.5717062225828927,
+        "seed": 112
+      },
+      {
+        "t": 9.56,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.908,
+        "q": 1.4,
+        "pitch": 1.2207958664679155,
+        "gain": 0.16,
+        "pan": 0.5835901205260258,
+        "seed": 113
+      },
+      {
+        "t": 9.605,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.947,
+        "q": 1.4,
+        "pitch": 1.201693696000818,
+        "gain": 0.16,
+        "pan": 0.5447848787509001,
+        "seed": 114
+      },
+      {
+        "t": 9.722,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.088,
+        "q": 1.4,
+        "pitch": 1.1312002642137213,
+        "gain": 0.16,
+        "pan": 0.4811352601235922,
+        "seed": 115
+      },
+      {
+        "t": 9.762,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.893,
+        "q": 1.4,
+        "pitch": 1.2287421654833042,
+        "gain": 0.16,
+        "pan": 0.46810654371680643,
+        "seed": 116
+      },
+      {
+        "t": 9.795,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.874,
+        "q": 1.4,
+        "pitch": 1.2377842988827281,
+        "gain": 0.16,
+        "pan": 0.5707359462216715,
+        "seed": 117
+      },
+      {
+        "t": 9.879,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.141,
+        "q": 1.4,
+        "pitch": 1.1045038506567406,
+        "gain": 0.16,
+        "pan": 0.2765255477117643,
+        "seed": 118
+      },
+      {
+        "t": 9.892,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.119,
+        "q": 1.4,
+        "pitch": 1.1157469311396973,
+        "gain": 0.16,
+        "pan": -0.018050548814081795,
+        "seed": 119
+      },
+      {
+        "t": 9.936,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.065,
+        "q": 1.4,
+        "pitch": 1.1424639521563715,
+        "gain": 0.16,
+        "pan": -0.11244687982094018,
+        "seed": 120
+      },
+      {
+        "t": 10.026,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.016,
+        "q": 1.4,
+        "pitch": 1.1672380895920391,
+        "gain": 0.16,
+        "pan": -0.11932943973968708,
+        "seed": 121
+      },
+      {
+        "t": 10.061,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.939,
+        "q": 1.4,
+        "pitch": 1.2055874529436772,
+        "gain": 0.16,
+        "pan": -0.4332102520398847,
+        "seed": 122
+      },
+      {
+        "t": 10.113,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": -0.058966563694473714,
+        "seed": 306
+      },
+      {
+        "t": 10.136000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": 0.1703418108698296,
+        "seed": 304
+      },
+      {
+        "t": 10.14,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.107,
+        "q": 1.4,
+        "pitch": 1.1216304929927574,
+        "gain": 0.16,
+        "pan": -0.34735509736295667,
+        "seed": 123
+      },
+      {
+        "t": 10.151,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.938,
+        "q": 1.4,
+        "pitch": 1.206054934191545,
+        "gain": 0.16,
+        "pan": -0.39250081993324915,
+        "seed": 124
+      },
+      {
+        "t": 10.184999999999999,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": 0.3854527701950781,
+        "seed": 307
+      },
+      {
+        "t": 10.196,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.945,
+        "q": 1.4,
+        "pitch": 1.2024759581792948,
+        "gain": 0.16,
+        "pan": -0.4989883117743258,
+        "seed": 125
+      },
+      {
+        "t": 10.238,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": 0.18276827114379735,
+        "seed": 302
+      },
+      {
+        "t": 10.255,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.171,
+        "q": 1.4,
+        "pitch": 1.0896357695682546,
+        "gain": 0.16,
+        "pan": -0.40243067871128574,
+        "seed": 126
+      },
+      {
+        "t": 10.257,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": -0.39495890235073605,
+        "seed": 303
+      },
+      {
+        "t": 10.295,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": 0.29562607835982607,
+        "seed": 305
+      },
+      {
+        "t": 10.323,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": 0.1821257758000776,
+        "seed": 309
+      },
+      {
+        "t": 10.337,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.231,
+        "q": 1.4,
+        "pitch": 1.05960781392974,
+        "gain": 0.16,
+        "pan": -0.24168853285209435,
+        "seed": 127
+      },
+      {
+        "t": 10.37,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.103,
+        "q": 1.4,
+        "pitch": 1.1237488276829355,
+        "gain": 0.16,
+        "pan": -0.28403674548333785,
+        "seed": 128
+      },
+      {
+        "t": 10.434,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.163,
+        "q": 1.4,
+        "pitch": 1.0936578253490352,
+        "gain": 0.16,
+        "pan": -0.467651104599629,
+        "seed": 129
+      },
+      {
+        "t": 10.457999999999998,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": 0.3103514825385876,
+        "seed": 312
+      },
+      {
+        "t": 10.468,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": 0.30385594631185,
+        "seed": 313
+      },
+      {
+        "t": 10.495,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.286,
+        "q": 1.4,
+        "pitch": 1.0322158359280516,
+        "gain": 0.16,
+        "pan": -0.3680725484185389,
+        "seed": 130
+      },
+      {
+        "t": 10.498000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": 0.20823280931127133,
+        "seed": 311
+      },
+      {
+        "t": 10.552,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": 0.31043771357447203,
+        "seed": 314
+      },
+      {
+        "t": 10.569,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.122,
+        "q": 1.4,
+        "pitch": 1.113761335834742,
+        "gain": 0.16,
+        "pan": -0.3801008249146536,
+        "seed": 131
+      },
+      {
+        "t": 10.578,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.001,
+        "q": 1.4,
+        "pitch": 1.1743986064421388,
+        "gain": 0.16,
+        "pan": -0.39950911362691194,
+        "seed": 132
+      },
+      {
+        "t": 10.588000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": -0.07044508682547804,
+        "seed": 308
+      },
+      {
+        "t": 10.655000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": 0.2826092444837953,
+        "seed": 316
+      },
+      {
+        "t": 10.669,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": 0.3471103877286126,
+        "seed": 317
+      },
+      {
+        "t": 10.679,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.129,
+        "q": 1.4,
+        "pitch": 1.1103317519715548,
+        "gain": 0.16,
+        "pan": -0.25524861024114526,
+        "seed": 133
+      },
+      {
+        "t": 10.686,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": 0.1391195141211115,
+        "seed": 310
+      },
+      {
+        "t": 10.688,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.968,
+        "q": 1.4,
+        "pitch": 1.1911376182287756,
+        "gain": 0.16,
+        "pan": -0.5018638121997082,
+        "seed": 134
+      },
+      {
+        "t": 10.771,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.871,
+        "q": 1.4,
+        "pitch": 1.239471331634884,
+        "gain": 0.16,
+        "pan": -0.5372352561005809,
+        "seed": 135
+      },
+      {
+        "t": 10.809999999999999,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": 0.17289343079079406,
+        "seed": 315
+      },
+      {
+        "t": 10.835,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.927,
+        "q": 1.4,
+        "pitch": 1.2112517630799187,
+        "gain": 0.16,
+        "pan": -0.5635382837426574,
+        "seed": 136
+      },
+      {
+        "t": 10.871,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.9,
+        "q": 1.4,
+        "pitch": 1.2251895048635175,
+        "gain": 0.16,
+        "pan": -0.4465759615339468,
+        "seed": 137
+      },
+      {
+        "t": 10.924,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.131,
+        "q": 1.4,
+        "pitch": 1.1096271894284828,
+        "gain": 0.16,
+        "pan": -0.5969290413963658,
+        "seed": 138
+      },
+      {
+        "t": 10.971,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.927,
+        "q": 1.4,
+        "pitch": 1.211724959757688,
+        "gain": 0.16,
+        "pan": -0.6038159419745353,
+        "seed": 139
+      },
+      {
+        "t": 10.994,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.071,
+        "q": 1.4,
+        "pitch": 1.1396504632274007,
+        "gain": 0.16,
+        "pan": -0.5239252660035185,
+        "seed": 140
+      },
+      {
+        "t": 11,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": 0.03120264232849514,
+        "seed": 322
+      },
+      {
+        "t": 11.001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": 0.46584770447349433,
+        "seed": 320
+      },
+      {
+        "t": 11.011,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": 0.6257511470616665,
+        "seed": 319
+      },
+      {
+        "t": 11.02,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": 0.7,
+        "seed": 318
+      },
+      {
+        "t": 11.042,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": 0.5072287444999163,
+        "seed": 321
+      },
+      {
+        "t": 11.089,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": 0.13368594706558815,
+        "seed": 324
+      },
+      {
+        "t": 11.112,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.123,
+        "q": 1.4,
+        "pitch": 1.1132901589290185,
+        "gain": 0.16,
+        "pan": -0.6294801513323773,
+        "seed": 141
+      },
+      {
+        "t": 11.141,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": 0.0378492565210368,
+        "seed": 325
+      },
+      {
+        "t": 11.143,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.062,
+        "q": 1.4,
+        "pitch": 1.1438335806656135,
+        "gain": 0.16,
+        "pan": -0.5784283688155744,
+        "seed": 142
+      },
+      {
+        "t": 11.15,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.91,
+        "q": 1.4,
+        "pitch": 1.2197860049779183,
+        "gain": 0.16,
+        "pan": -0.46682463674172064,
+        "seed": 143
+      },
+      {
+        "t": 11.194,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.875,
+        "q": 1.4,
+        "pitch": 1.237522238613564,
+        "gain": 0.16,
+        "pan": -0.39845590050958013,
+        "seed": 144
+      },
+      {
+        "t": 11.247,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": 0.11894342582438457,
+        "seed": 323
+      },
+      {
+        "t": 11.297,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.922,
+        "q": 1.4,
+        "pitch": 1.2140615938332322,
+        "gain": 0.16,
+        "pan": -0.3558814263283206,
+        "seed": 145
+      },
+      {
+        "t": 11.378,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1,
+        "q": 1.4,
+        "pitch": 1.1747668654734897,
+        "gain": 0.16,
+        "pan": -0.6149324938850785,
+        "seed": 146
+      },
+      {
+        "t": 11.4,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.942,
+        "q": 1.4,
+        "pitch": 1.2042000125544332,
+        "gain": 0.16,
+        "pan": -0.6499135116922943,
+        "seed": 147
+      },
+      {
+        "t": 11.426,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": 0.19660291276640596,
+        "seed": 326
+      },
+      {
+        "t": 11.472999999999999,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": 0.08669909250018383,
+        "seed": 328
+      },
+      {
+        "t": 11.474,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.145,
+        "q": 1.4,
+        "pitch": 1.1022586488938653,
+        "gain": 0.16,
+        "pan": -0.7,
+        "seed": 148
+      },
+      {
+        "t": 11.478,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.068,
+        "q": 1.4,
+        "pitch": 1.1407782875460408,
+        "gain": 0.16,
+        "pan": -0.7,
+        "seed": 149
+      },
+      {
+        "t": 11.568,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": 0.15132202764862046,
+        "seed": 327
+      },
+      {
+        "t": 11.578999999999999,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": -0.045918094768426766,
+        "seed": 332
+      },
+      {
+        "t": 11.597,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": 0.14661781864396733,
+        "seed": 329
+      },
+      {
+        "t": 11.642000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": -0.28838201712759615,
+        "seed": 335
+      },
+      {
+        "t": 11.656,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": -0.14322760891260908,
+        "seed": 334
+      },
+      {
+        "t": 11.691,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": 0.19917335976981657,
+        "seed": 331
+      },
+      {
+        "t": 11.762,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": -0.24112812202258868,
+        "seed": 336
+      },
+      {
+        "t": 11.771,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": -0.18609567574608324,
+        "seed": 337
+      },
+      {
+        "t": 11.780999999999999,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": 0.32681842796339344,
+        "seed": 330
+      },
+      {
+        "t": 11.808,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": -0.008256909364208935,
+        "seed": 333
+      },
+      {
+        "t": 11.898,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": -0.34583780620962956,
+        "seed": 339
+      },
+      {
+        "t": 12.055,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": -0.21446083367545135,
+        "seed": 338
+      },
+      {
+        "t": 12.06,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": -0.3163434713336227,
+        "seed": 343
+      },
+      {
+        "t": 12.065,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": -0.13995267923044377,
+        "seed": 340
+      },
+      {
+        "t": 12.069,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.6299605249474366,
+        "gain": 0.09,
+        "pan": -0.2770149445018226,
+        "seed": 344
+      },
+      {
+        "t": 12.205,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": -0.39068035702042686,
+        "seed": 342
+      },
+      {
+        "t": 12.219000000000001,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.7491535384383408,
+        "gain": 0.09,
+        "pan": -0.23403861365724235,
+        "seed": 345
+      },
+      {
+        "t": 12.235,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": -0.3053847001266885,
+        "seed": 341
+      },
+      {
+        "t": 12.342,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 1,
+        "gain": 0.09,
+        "pan": -0.5537142678298079,
+        "seed": 347
+      },
+      {
+        "t": 12.378,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.8408964152537146,
+        "gain": 0.09,
+        "pan": -0.4994293525881652,
+        "seed": 346
+      },
+      {
+        "t": 12.546,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5612310241546865,
+        "gain": 0.09,
+        "pan": -0.7,
+        "seed": 349
+      },
+      {
+        "t": 12.619,
+        "type": "chime",
+        "dur": 1.4,
+        "pitch": 0.5,
+        "gain": 0.09,
+        "pan": -0.7,
+        "seed": 348
+      }
+    ],
+    "duck": [],
+    "notes": null
+  }
+}

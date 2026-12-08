@@ -1,0 +1,1735 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "trail-profile",
+    "name": "Trail Profile",
+    "description": "The climb, laid bare: a bright tabletop terrain model with a bold orange trail that switchbacks up to a saddle. A translucent curtain drops from the trail to the model's base, coloured by slope, then peels off the mountain column by column and unrolls into a flat elevation profile standing in front of the model; the steepest stretch pulses red on the chart and on the trail behind it. Wind pad, boot-step ticks, cloth swishes, a paper snap and one low note.",
+    "palette": {
+      "bg": "#e6ecef",
+      "table": "#dde2e4",
+      "plinth": "#6e4b33",
+      "plinthEdge": "#4b3222",
+      "floor": "#a8c08e",
+      "low": "#8fc46c",
+      "low2": "#acd585",
+      "mid": "#b3bd8f",
+      "rock": "#aaa59c",
+      "rockDark": "#86817a",
+      "snow": "#f8fafc",
+      "skirt": "#efe6d4",
+      "trail": "#ff7a1a",
+      "trailGuide": "#ffb27a",
+      "pin": "#ff6a12",
+      "pinStem": "#fafafa",
+      "cairn": "#9d978e",
+      "green": "#38b257",
+      "amber": "#f4a51c",
+      "red": "#e8392b",
+      "redHot": "#ff2d1f",
+      "chartInk": "#3b3530",
+      "caption": "#1f2a30",
+      "captionEdge": "#ff7a1a",
+      "captionInk": "#ffffff"
+    },
+    "world": {
+      "background": "#e6ecef",
+      "sky": null,
+      "fog": {
+        "color": "#e6ecef",
+        "near": 12,
+        "far": 30
+      },
+      "environment": "room",
+      "environmentIntensity": 0.22,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "table": {
+        "type": "standard",
+        "baseColor": "#dde2e4",
+        "roughness": 0.85,
+        "metalness": 0
+      },
+      "plinth": {
+        "type": "standard",
+        "baseColor": "#6e4b33",
+        "roughness": 0.55,
+        "metalness": 0
+      },
+      "floor": {
+        "type": "basic",
+        "baseColor": "#a8c08e"
+      },
+      "cairn": {
+        "type": "standard",
+        "baseColor": "#9d978e",
+        "roughness": 0.8,
+        "metalness": 0,
+        "flatShading": true
+      },
+      "pinHead": {
+        "type": "standard",
+        "baseColor": "#ff6a12",
+        "roughness": 0.35,
+        "metalness": 0,
+        "emission": {
+          "color": "#ff6a12",
+          "strength": 0.35
+        }
+      },
+      "pinStem": {
+        "type": "standard",
+        "baseColor": "#fafafa",
+        "roughness": 0.4,
+        "metalness": 0.1
+      },
+      "rail": {
+        "type": "standard",
+        "baseColor": "#3b3530",
+        "roughness": 0.5,
+        "metalness": 0.2
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#eef4ff",
+        "groundColor": "#cfc8bb",
+        "intensity": 0.55
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff1dc",
+        "intensity": 3.5,
+        "position": [
+          -6,
+          3.7,
+          1.6
+        ],
+        "target": [
+          0.2,
+          0.2,
+          -0.2
+        ],
+        "shadow": {
+          "softness": 2.5,
+          "mapSize": 4096,
+          "extent": 3.9,
+          "near": 0.5,
+          "far": 20,
+          "bias": -0.0004,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#dbe6ff",
+        "intensity": 0.45,
+        "position": [
+          4,
+          3,
+          3
+        ],
+        "target": [
+          0,
+          0.2,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.35,
+        "radius": 0.35,
+        "threshold": 2.2
+      },
+      "vignette": {
+        "darkness": 0.16,
+        "offset": 1.25
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.05,
+      "far": 60,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.3
+    },
+    "terrain": {
+      "bands": [
+        [
+          0,
+          "low"
+        ],
+        [
+          0.16,
+          "low2"
+        ],
+        [
+          0.32,
+          "mid"
+        ],
+        [
+          0.52,
+          "rock"
+        ],
+        [
+          0.86,
+          "snow"
+        ]
+      ],
+      "steepRock": [
+        0.85,
+        1.6
+      ],
+      "contourDark": 0.2,
+      "contourWidth": 1.15,
+      "bandStep": 0.07,
+      "skirtStrata": 0.06
+    },
+    "trail": {
+      "width": 7,
+      "guideWidth": 3,
+      "guideLevel": 0.55,
+      "redWidth": 12
+    },
+    "curtain": {
+      "opacity": 0.88,
+      "opacityFlat": 0.97,
+      "hem": 0.016,
+      "hemChart": 0.028,
+      "columnEvery": 0.1,
+      "columnDark": 0.16,
+      "shade": 0.28,
+      "gridEvery": 0.1,
+      "gridDark": 0.22,
+      "pulseGain": 0.75
+    },
+    "pin": {
+      "head": 0.034,
+      "stem": 0.085
+    },
+    "cairn": {
+      "size": 0.024
+    },
+    "caption": {
+      "x": 96,
+      "y": 912,
+      "w": 980,
+      "h": 104,
+      "cap": 44,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#1f2a30",
+      "edge": "#ff7a1a",
+      "ink": "#ffffff",
+      "roll": 0.32
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "brightness": 750,
+        "attack": 1.4,
+        "release": 2.2
+      },
+      "wind": {
+        "gain": 0.16
+      },
+      "step": {
+        "gain": 0.34
+      },
+      "cloth": {
+        "gain": 0.3
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "marimba",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "The camera orbits the model while the bold orange trail inks itself from the valley floor; cairns pop up as it passes.",
+      "A map pin runs the trail to the saddle; the camera chases it low on a smoothed rail so the switchbacks swing across the frame.",
+      "The terrain turns see-through and a curtain falls from the trail to the base level, column by column, with a small bounce.",
+      "Each column peels off on an arc and lands at its chart station: the curtain leaves the mountain and straightens into a profile.",
+      "The red (steepest) stretch pulses on the chart and on the trail on the model behind it."
+    ]
+  },
+  "scene": {
+    "id": "168-trail-profile",
+    "style": "trail-profile",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "trail",
+        "t": 0,
+        "dur": 3,
+        "label": "A trail over the ridge"
+      },
+      {
+        "id": "chase",
+        "t": 3,
+        "dur": 3,
+        "label": "Follow it up the valley"
+      },
+      {
+        "id": "curtain",
+        "t": 6,
+        "dur": 3,
+        "label": "Drop a curtain below it"
+      },
+      {
+        "id": "flatten",
+        "t": 9,
+        "dur": 3,
+        "label": "Flatten it: the profile"
+      },
+      {
+        "id": "steep",
+        "t": 12,
+        "dur": 3,
+        "label": "Steepest part, in red"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.35529,
+          3.20559,
+          2.33318
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 0.25,
+        "pos": [
+          0.32031,
+          3.20559,
+          2.34074
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 0.5,
+        "pos": [
+          0.28524,
+          3.20559,
+          2.34781
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 0.75,
+        "pos": [
+          0.25006,
+          3.20559,
+          2.35439
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 1,
+        "pos": [
+          0.2148,
+          3.20559,
+          2.36047
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 1.25,
+        "pos": [
+          0.17946,
+          3.20559,
+          2.36605
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 1.5,
+        "pos": [
+          0.14404,
+          3.20559,
+          2.37114
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 1.75,
+        "pos": [
+          0.10856,
+          3.20559,
+          2.37573
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 2,
+        "pos": [
+          0.07301,
+          3.20559,
+          2.37982
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 2.25,
+        "pos": [
+          0.03741,
+          3.20559,
+          2.38341
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 2.5,
+        "pos": [
+          0.00176,
+          3.20559,
+          2.38649
+        ],
+        "target": [
+          -0.2,
+          0.25,
+          -0.15
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 2.75,
+        "pos": [
+          -0.39068,
+          2.84011,
+          2.3116
+        ],
+        "target": [
+          -0.39764,
+          0.2328,
+          -0.04164
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -1.47339,
+          1.71496,
+          2.07079
+        ],
+        "target": [
+          -0.97577,
+          0.18073,
+          0.28961
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 3.25,
+        "pos": [
+          -2.18609,
+          0.80985,
+          1.86003
+        ],
+        "target": [
+          -1.30427,
+          0.14421,
+          0.54316
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 3.5,
+        "pos": [
+          -2.03102,
+          0.72525,
+          1.80253
+        ],
+        "target": [
+          -1.10967,
+          0.15286,
+          0.53723
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 3.75,
+        "pos": [
+          -1.726,
+          0.74732,
+          1.72268
+        ],
+        "target": [
+          -0.8108,
+          0.17805,
+          0.43007
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 4,
+        "pos": [
+          -1.37677,
+          0.78569,
+          1.58429
+        ],
+        "target": [
+          -0.46842,
+          0.2229,
+          0.26475
+        ],
+        "fov": 36,
+        "ease": "linear"
+      },
+      {
+        "t": 4.25,
+        "pos": [
+          -0.97304,
+          0.9249,
+          1.37622
+        ],
+        "target": [
+          -0.09782,
+          0.28167,
+          0.0865
+        ],
+        "fov": 36.12984,
+        "ease": "linear"
+      },
+      {
+        "t": 4.5,
+        "pos": [
+          -0.50475,
+          1.26443,
+          1.10194
+        ],
+        "target": [
+          0.26495,
+          0.33292,
+          -0.08129
+        ],
+        "fov": 36.54621,
+        "ease": "linear"
+      },
+      {
+        "t": 4.75,
+        "pos": [
+          -0.06538,
+          1.69146,
+          0.8347
+        ],
+        "target": [
+          0.56724,
+          0.38856,
+          -0.23942
+        ],
+        "fov": 37.07536,
+        "ease": "linear"
+      },
+      {
+        "t": 5,
+        "pos": [
+          0.24052,
+          2.08966,
+          0.5956
+        ],
+        "target": [
+          0.77836,
+          0.48135,
+          -0.31422
+        ],
+        "fov": 37.53999,
+        "ease": "linear"
+      },
+      {
+        "t": 5.25,
+        "pos": [
+          0.4007,
+          2.36878,
+          0.38393
+        ],
+        "target": [
+          0.75428,
+          0.55724,
+          -0.48159
+        ],
+        "fov": 37.83837,
+        "ease": "linear"
+      },
+      {
+        "t": 5.5,
+        "pos": [
+          0.34819,
+          2.54371,
+          0.44917
+        ],
+        "target": [
+          0.73619,
+          0.58778,
+          -0.55543
+        ],
+        "fov": 37.77001,
+        "ease": "linear"
+      },
+      {
+        "t": 5.75,
+        "pos": [
+          -0.71894,
+          2.86814,
+          2.31829
+        ],
+        "target": [
+          -0.05048,
+          0.37743,
+          0.04859
+        ],
+        "fov": 36.11129,
+        "ease": "linear"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -1.44339,
+          3.05535,
+          3.60687
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 6.25,
+        "pos": [
+          -1.43598,
+          3.05198,
+          3.60499
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 6.5,
+        "pos": [
+          -1.41433,
+          3.0421,
+          3.59939
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 6.75,
+        "pos": [
+          -1.38009,
+          3.02638,
+          3.59019
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 7,
+        "pos": [
+          -1.33585,
+          3.0059,
+          3.57763
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 7.25,
+        "pos": [
+          -1.28489,
+          2.98205,
+          3.56224
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 7.5,
+        "pos": [
+          -1.23088,
+          2.95645,
+          3.54479
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 7.75,
+        "pos": [
+          -1.17759,
+          2.93085,
+          3.52642
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 8,
+        "pos": [
+          -1.12859,
+          2.90699,
+          3.50848
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 8.25,
+        "pos": [
+          -1.08704,
+          2.88651,
+          3.49245
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 8.5,
+        "pos": [
+          -1.05548,
+          2.87079,
+          3.47976
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 8.75,
+        "pos": [
+          -1.03579,
+          2.86091,
+          3.47162
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 9,
+        "pos": [
+          -1.02911,
+          2.85754,
+          3.46881
+        ],
+        "target": [
+          -0.55,
+          0.22,
+          0.5
+        ],
+        "fov": 35,
+        "ease": "linear"
+      },
+      {
+        "t": 9.25,
+        "pos": [
+          -1.00749,
+          2.85546,
+          3.5045
+        ],
+        "target": [
+          -0.53845,
+          0.22378,
+          0.50735
+        ],
+        "fov": 34.85296,
+        "ease": "linear"
+      },
+      {
+        "t": 9.5,
+        "pos": [
+          -0.94446,
+          2.84941,
+          3.60856
+        ],
+        "target": [
+          -0.50476,
+          0.23481,
+          0.52879
+        ],
+        "fov": 34.42421,
+        "ease": "linear"
+      },
+      {
+        "t": 9.75,
+        "pos": [
+          -0.8453,
+          2.8399,
+          3.77225
+        ],
+        "target": [
+          -0.45177,
+          0.25215,
+          0.56251
+        ],
+        "fov": 33.74976,
+        "ease": "linear"
+      },
+      {
+        "t": 10,
+        "pos": [
+          -0.71836,
+          2.82772,
+          3.98181
+        ],
+        "target": [
+          -0.38392,
+          0.27435,
+          0.60569
+        ],
+        "fov": 32.88628,
+        "ease": "linear"
+      },
+      {
+        "t": 10.25,
+        "pos": [
+          -0.57429,
+          2.81389,
+          4.21964
+        ],
+        "target": [
+          -0.30693,
+          0.29955,
+          0.65468
+        ],
+        "fov": 31.90633,
+        "ease": "linear"
+      },
+      {
+        "t": 10.5,
+        "pos": [
+          -0.4252,
+          2.79958,
+          4.46576
+        ],
+        "target": [
+          -0.22725,
+          0.32563,
+          0.70539
+        ],
+        "fov": 30.89223,
+        "ease": "linear"
+      },
+      {
+        "t": 10.75,
+        "pos": [
+          -0.28362,
+          2.78599,
+          4.69949
+        ],
+        "target": [
+          -0.15158,
+          0.35039,
+          0.75354
+        ],
+        "fov": 29.9292,
+        "ease": "linear"
+      },
+      {
+        "t": 11,
+        "pos": [
+          -0.16145,
+          2.77427,
+          4.90119
+        ],
+        "target": [
+          -0.08628,
+          0.37176,
+          0.79509
+        ],
+        "fov": 29.09815,
+        "ease": "linear"
+      },
+      {
+        "t": 11.25,
+        "pos": [
+          -0.06894,
+          2.76539,
+          5.0539
+        ],
+        "target": [
+          -0.03684,
+          0.38794,
+          0.82655
+        ],
+        "fov": 28.46891,
+        "ease": "linear"
+      },
+      {
+        "t": 11.5,
+        "pos": [
+          -0.01387,
+          2.7601,
+          5.14481
+        ],
+        "target": [
+          -0.00741,
+          0.39757,
+          0.84528
+        ],
+        "fov": 28.09434,
+        "ease": "linear"
+      },
+      {
+        "t": 11.75,
+        "pos": [
+          0,
+          2.75872,
+          5.16762
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0,
+          2.75703,
+          5.16451
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.25,
+        "pos": [
+          0,
+          2.75299,
+          5.15712
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.5,
+        "pos": [
+          0,
+          2.74685,
+          5.14589
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 12.75,
+        "pos": [
+          0,
+          2.73895,
+          5.13142
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13,
+        "pos": [
+          0,
+          2.72974,
+          5.11456
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.25,
+        "pos": [
+          0,
+          2.71973,
+          5.09623
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.5,
+        "pos": [
+          0,
+          2.70948,
+          5.07748
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 13.75,
+        "pos": [
+          0,
+          2.69959,
+          5.05937
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14,
+        "pos": [
+          0,
+          2.6906,
+          5.04291
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.25,
+        "pos": [
+          0,
+          2.68302,
+          5.02903
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.5,
+        "pos": [
+          0,
+          2.67727,
+          5.01852
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 14.75,
+        "pos": [
+          0,
+          2.67369,
+          5.01197
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          2.67248,
+          5.00974
+        ],
+        "target": [
+          0,
+          0.4,
+          0.85
+        ],
+        "fov": 28,
+        "ease": "linear"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "brightness": 750,
+        "attack": 1.4,
+        "release": 2.2,
+        "seed": 7
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 4.6,
+        "pitch": 0.32,
+        "q": 0.55,
+        "gain": 0.16,
+        "t": 0,
+        "pan": 0,
+        "seed": 168
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.8,
+        "gain": 0.22,
+        "t": 0.09207664687208537,
+        "pan": -0.3,
+        "seed": 175
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.8300000000000001,
+        "gain": 0.22,
+        "t": 0.42638937112356795,
+        "pan": -0.22999999999999998,
+        "seed": 182
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.8600000000000001,
+        "gain": 0.22,
+        "t": 0.6734314676538731,
+        "pan": -0.15999999999999998,
+        "seed": 189
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.89,
+        "gain": 0.22,
+        "t": 0.894454712308399,
+        "pan": -0.08999999999999997,
+        "seed": 196
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.92,
+        "gain": 0.22,
+        "t": 1.100000000000001,
+        "pan": -0.019999999999999962,
+        "seed": 203
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.9500000000000001,
+        "gain": 0.22,
+        "t": 1.3055452876916012,
+        "pan": 0.050000000000000044,
+        "seed": 210
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 0.98,
+        "gain": 0.22,
+        "t": 1.5265685323461269,
+        "pan": 0.12000000000000005,
+        "seed": 217
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.01,
+        "gain": 0.22,
+        "t": 1.7736106288764315,
+        "pan": 0.19000000000000006,
+        "seed": 224
+      },
+      {
+        "type": "clack",
+        "dur": 0.08,
+        "pitch": 1.04,
+        "gain": 0.22,
+        "t": 2.1079233531279145,
+        "pan": 0.26000000000000006,
+        "seed": 231
+      },
+      {
+        "type": "pop",
+        "dur": 0.12,
+        "pitch": 0.9,
+        "gain": 0.26,
+        "t": 2.45,
+        "pan": 0,
+        "seed": 238
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.2,
+        "pitch": 0.5,
+        "q": 0.9,
+        "gain": 0.12,
+        "t": 2.55,
+        "pan": 0,
+        "seed": 245
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 4.6,
+        "pitch": 0.32,
+        "q": 0.55,
+        "gain": 0.16,
+        "t": 2.6,
+        "pan": 0,
+        "seed": 252
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 3.242396435511905,
+        "pan": 0.18,
+        "seed": 259
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 3.453491968018003,
+        "pan": -0.18,
+        "seed": 266
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 3.620857926325628,
+        "pan": 0.18,
+        "seed": 273
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 3.766944720274635,
+        "pan": -0.18,
+        "seed": 280
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 3.9005378810942504,
+        "pan": 0.18,
+        "seed": 287
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 4.026274720747114,
+        "pan": -0.18,
+        "seed": 294
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 4.147072101303573,
+        "pan": 0.18,
+        "seed": 301
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 4.265028073511846,
+        "pan": -0.18,
+        "seed": 308
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 4.381846560203202,
+        "pan": 0.18,
+        "seed": 315
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 4.499087904417058,
+        "pan": -0.18,
+        "seed": 322
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 4.618364915040109,
+        "pan": 0.18,
+        "seed": 329
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 4.741558273750645,
+        "pan": -0.18,
+        "seed": 336
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 4.871140737912352,
+        "pan": 0.18,
+        "seed": 343
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 5.01080070804794,
+        "pan": -0.18,
+        "seed": 350
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 5.166938212299282,
+        "pan": 0.18,
+        "seed": 357
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.55,
+        "gain": 0.34,
+        "t": 5.353458999349302,
+        "pan": -0.18,
+        "seed": 364
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.3,
+        "pitch": 0.75,
+        "q": 1.1,
+        "gain": 0.3,
+        "t": 5.6,
+        "pan": 0,
+        "seed": 371
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 4.6,
+        "pitch": 0.32,
+        "q": 0.55,
+        "gain": 0.16,
+        "t": 5.6,
+        "pan": 0,
+        "seed": 378
+      },
+      {
+        "type": "tick",
+        "dur": 0.035,
+        "pitch": 0.62,
+        "gain": 0.34,
+        "t": 5.619868697682218,
+        "pan": 0.18,
+        "seed": 385
+      },
+      {
+        "type": "rustle",
+        "dur": 2.6999999999999997,
+        "density": 0.5,
+        "gain": 0.3,
+        "t": 5.699999999999999,
+        "pan": 0,
+        "seed": 392
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 4.6,
+        "pitch": 0.32,
+        "q": 0.55,
+        "gain": 0.16,
+        "t": 8.6,
+        "pan": 0,
+        "seed": 399
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.7,
+        "pitch": 0.6,
+        "q": 1,
+        "gain": 0.3,
+        "t": 8.72,
+        "pan": 0,
+        "seed": 406
+      },
+      {
+        "type": "rustle",
+        "dur": 2.7,
+        "density": 0.45,
+        "gain": 0.27,
+        "t": 8.870000000000001,
+        "pan": 0,
+        "seed": 413
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.2,
+        "pitch": 0.5,
+        "q": 0.9,
+        "gain": 0.12,
+        "t": 9,
+        "pan": 0,
+        "seed": 420
+      },
+      {
+        "type": "paper",
+        "dur": 0.3,
+        "fold": true,
+        "gain": 0.8,
+        "t": 11.5,
+        "pan": 0,
+        "seed": 434
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 4.6,
+        "pitch": 0.32,
+        "q": 0.55,
+        "gain": 0.16,
+        "t": 11.6,
+        "pan": 0,
+        "seed": 427
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.3,
+        "gain": 0.45,
+        "t": 11.72,
+        "pan": 0,
+        "seed": 435
+      },
+      {
+        "type": "marimba",
+        "dur": 2.6,
+        "hz": 98,
+        "decay": 0.9,
+        "gain": 1,
+        "t": 12.05,
+        "pan": 0,
+        "seed": 441
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "terrain-plan.js: seeded height field (ridge, saddle notch, apron, ridged noise); least-cost trail on a 4 cm grid (16 headings, grade + steepness + turn cost) -> Chaikin -> 481 stations; slope by finite differences, Gaussian-smoothed, classed green/amber/red; curtain columns placed by closed forms of t (drop, peel arc, chart station).",
+      "planHash": "39544537",
+      "trail": {
+        "length": 3.87,
+        "red": [
+          2.49,
+          3.49
+        ],
+        "runs": "green amber green amber red green"
+      },
+      "times": {
+        "draw": {
+          "t0": -0.35,
+          "t1": 2.55
+        },
+        "run": {
+          "t0": 2.75,
+          "t1": 5.95
+        },
+        "pin": {
+          "in0": 2.45,
+          "in1": 2.75,
+          "out0": 6,
+          "out1": 6.3
+        },
+        "ghost": {
+          "in0": 5.4,
+          "in1": 5.9,
+          "out0": 11.5,
+          "out1": 12.1,
+          "level": 0.22
+        },
+        "drop": {
+          "t0": 5.6,
+          "span": 2.3,
+          "dur": 0.6
+        },
+        "peel": {
+          "t0": 8.72,
+          "span": 2,
+          "dur": 1
+        },
+        "chart": {
+          "t0": 11.55,
+          "t1": 11.95
+        },
+        "pulse": {
+          "t0": 11.75,
+          "period": 1
+        },
+        "stepEvery": 0.2
+      },
+      "model": {
+        "x0": -2.6,
+        "x1": 2.6,
+        "z0": -1.95,
+        "z1": 1.4,
+        "base": 0,
+        "table": -0.14,
+        "seg": [
+          260,
+          168
+        ],
+        "contour": 0.1
+      },
+      "framing": "ok (chart and the red stretch on the model in frame, 11.8-15 s)",
+      "captionRect": {
+        "x0": -0.9,
+        "x1": 0.1333333333333333,
+        "y0": -0.9074074074074074,
+        "y1": -0.6888888888888889
+      }
+    }
+  }
+}

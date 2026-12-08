@@ -1,0 +1,1040 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "folding-map",
+    "name": "Folding Map",
+    "description": "Unfold the road ahead: a printed paper road map, folded into a small packet, lands on a birch table, opens its half fold and springs its accordion out panel by panel (rigid creases, paper thickness, rounded bends), gets a red pin and a fat highlighter route, then lifts and refolds in a different order so the highlighted panel ends face up on top. The map is an invented country drawn in code: seeded towns, a Gabriel-graph road network, a sea, lakes and a river; the route is Dijkstra's shortest path.",
+    "palette": {
+      "bg": "#efe3cc",
+      "paper": "#f8f3e6",
+      "land": "#eef2dc",
+      "forest": "#cfe5b6",
+      "field": "#f6ebc6",
+      "hill": "#ecdfc3",
+      "water": "#a9d6f0",
+      "waterEdge": "#5fa7d4",
+      "river": "#86c2ea",
+      "urban": "#f7cdb6",
+      "townFill": "#ffffff",
+      "townInk": "#4b4440",
+      "city": "#cf513b",
+      "minor": "#ffffff",
+      "minorCase": "#9c9488",
+      "main": "#f7d548",
+      "mainCase": "#c2862a",
+      "highway": "#ee7744",
+      "highwayCase": "#a2432a",
+      "border": "#2f4f74",
+      "margin": "#fcf9f0",
+      "back": "#efe5d1",
+      "backGrid": "#a9c3d8",
+      "coverRed": "#e0533e",
+      "coverNavy": "#22406b",
+      "coverTeal": "#2f8f83",
+      "coverSun": "#ffd45e",
+      "coverRoad": "#f7cb47",
+      "hilite": "#d6f235",
+      "pin": "#e0302a",
+      "penBody": "#d4ee3f",
+      "penCap": "#2c7a4c",
+      "penFelt": "#e6fb52",
+      "ring": "#e0302a"
+    },
+    "world": {
+      "background": "#efe3cc",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.45,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "paperFront": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.82,
+        "metalness": 0
+      },
+      "paperBack": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.88,
+        "metalness": 0
+      },
+      "paperEdge": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.9,
+        "metalness": 0
+      },
+      "bendFront": {
+        "type": "standard",
+        "baseColor": "#f1ecd9",
+        "roughness": 0.82,
+        "metalness": 0,
+        "side": "double"
+      },
+      "bendBack": {
+        "type": "standard",
+        "baseColor": "#ece3cf",
+        "roughness": 0.88,
+        "metalness": 0,
+        "side": "double"
+      },
+      "table": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.6,
+        "metalness": 0
+      },
+      "pinHead": {
+        "type": "physical",
+        "baseColor": "#e0302a",
+        "roughness": 0.22,
+        "metalness": 0,
+        "clearcoat": 0.8,
+        "clearcoatRoughness": 0.1
+      },
+      "steel": {
+        "type": "physical",
+        "baseColor": "#d8dadf",
+        "roughness": 0.25,
+        "metalness": 0.95
+      },
+      "penBody": {
+        "type": "physical",
+        "baseColor": "#d4ee3f",
+        "roughness": 0.38,
+        "metalness": 0,
+        "clearcoat": 0.5,
+        "clearcoatRoughness": 0.25
+      },
+      "penCap": {
+        "type": "physical",
+        "baseColor": "#2c7a4c",
+        "roughness": 0.4,
+        "metalness": 0,
+        "clearcoat": 0.4,
+        "clearcoatRoughness": 0.3
+      },
+      "penFelt": {
+        "type": "standard",
+        "baseColor": "#e6fb52",
+        "roughness": 0.9,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#fffaf0",
+        "groundColor": "#d6c4a6",
+        "intensity": 1.1
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fff4e2",
+        "intensity": 3.1,
+        "position": [
+          -1.15,
+          0.88,
+          -0.38
+        ],
+        "target": [
+          0,
+          0,
+          0.05
+        ],
+        "shadow": {
+          "softness": 2.4,
+          "mapSize": 2048,
+          "extent": 0.7,
+          "near": 0.2,
+          "far": 4,
+          "bias": -0.00025,
+          "normalBias": 0.0015
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#e6edff",
+        "intensity": 0.5,
+        "position": [
+          1.1,
+          0.9,
+          1.2
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.12,
+        "radius": 0.3,
+        "threshold": 2.8
+      },
+      "vignette": {
+        "darkness": 0.12,
+        "offset": 1.25
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.02,
+      "far": 12,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.04
+    },
+    "art": {
+      "basePx": [
+        768,
+        384
+      ],
+      "panelPx": 1024,
+      "routePanelPx": 2048,
+      "backPx": 512,
+      "roadWidth": {
+        "0": 0.0019,
+        "1": 0.0029,
+        "2": 0.0038
+      },
+      "creaseWear": 0.0022
+    },
+    "hilite": {
+      "width": 0.0092,
+      "color": "#d2f22c",
+      "strength": 0.9
+    },
+    "caption": {
+      "x": 500,
+      "y": 914,
+      "w": 920,
+      "h": 104,
+      "cap": 40,
+      "capRatio": 0.71,
+      "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 800,
+      "plate": "#1f3b5c",
+      "edge": "#f2c230",
+      "ink": "#ffffff",
+      "roll": 0.13
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.3,
+        "root": 174.61,
+        "chord": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "brightness": 1100,
+        "attack": 1.2,
+        "release": 2
+      },
+      "paper": {
+        "gain": 0.55
+      },
+      "snap": {
+        "gain": 0.42
+      },
+      "thud": {
+        "gain": 0.78
+      }
+    },
+    "sfx": {
+      "enter": "paper",
+      "exit": "paper",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "chime",
+      "ui": "click",
+      "bed": "pad"
+    },
+    "motion": [
+      "Panels are rigid; every crease angle is a pure function of t, composed along a hinge chain with paper-thickness offsets.",
+      "Unfold: half fold first, then the accordion springs out (outBack overshoot) and settles to ~10 degree residual creases.",
+      "Refold in the air: the far row tucks under, then the columns roll under the route panel, which ends face up on top.",
+      "Highlighter: a multiply-blended ribbon on the route panel revealed by arc length, a pen tip riding its head."
+    ]
+  },
+  "scene": {
+    "id": "169-folding-map",
+    "style": "folding-map",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "packet",
+        "t": 0,
+        "dur": 3,
+        "label": "A map, folded small"
+      },
+      {
+        "id": "open",
+        "t": 3,
+        "dur": 3,
+        "label": "Open it: panel by panel"
+      },
+      {
+        "id": "pin",
+        "t": 6,
+        "dur": 3,
+        "label": "Mark where you are"
+      },
+      {
+        "id": "hilite",
+        "t": 9,
+        "dur": 3,
+        "label": "Highlight the way"
+      },
+      {
+        "id": "refold",
+        "t": 12,
+        "dur": 3,
+        "label": "Fold it: route on top"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -0.29216,
+          0.22302,
+          0.44838
+        ],
+        "target": [
+          -0.37275,
+          0.05176,
+          0.14542
+        ],
+        "fov": 32
+      },
+      {
+        "t": 0.5,
+        "pos": [
+          -0.29128,
+          0.1418,
+          0.4508
+        ],
+        "target": [
+          -0.37299,
+          -0.03183,
+          0.14364
+        ],
+        "fov": 32,
+        "ease": "outQuad"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -0.35019,
+          0.15962,
+          0.43514
+        ],
+        "target": [
+          -0.36205,
+          -0.02621,
+          0.13897
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.8,
+        "pos": [
+          -0.18545,
+          0.59127,
+          0.66353
+        ],
+        "target": [
+          -0.24816,
+          0.04038,
+          0.03856
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 5.45,
+        "pos": [
+          -0.00079,
+          0.90189,
+          0.6373
+        ],
+        "target": [
+          -0.00079,
+          -0.00595,
+          0.02841
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -0.00079,
+          0.90189,
+          0.6373
+        ],
+        "target": [
+          -0.00079,
+          -0.00595,
+          0.02841
+        ],
+        "fov": 32
+      },
+      {
+        "t": 6.7,
+        "pos": [
+          0.37665,
+          0.34531,
+          0.41768
+        ],
+        "target": [
+          0.35425,
+          -0.02283,
+          0.13826
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0.37665,
+          0.34531,
+          0.41768
+        ],
+        "target": [
+          0.35425,
+          -0.02283,
+          0.13826
+        ],
+        "fov": 32
+      },
+      {
+        "t": 9.450000000000001,
+        "pos": [
+          0.28787,
+          0.24876,
+          0.33287
+        ],
+        "target": [
+          0.26805,
+          -0.01194,
+          0.13534
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 10,
+        "pos": [
+          0.32187,
+          0.25174,
+          0.26319
+        ],
+        "target": [
+          0.30205,
+          -0.00897,
+          0.06566
+        ],
+        "fov": 32,
+        "ease": "linear"
+      },
+      {
+        "t": 10.6,
+        "pos": [
+          0.44346,
+          0.26238,
+          0.27932
+        ],
+        "target": [
+          0.42364,
+          0.00167,
+          0.0818
+        ],
+        "fov": 32,
+        "ease": "linear"
+      },
+      {
+        "t": 11.15,
+        "pos": [
+          0.44566,
+          0.26257,
+          0.27848
+        ],
+        "target": [
+          0.42584,
+          0.00186,
+          0.08096
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 11.85,
+        "pos": [
+          0.37188,
+          0.34738,
+          0.40449
+        ],
+        "target": [
+          0.35655,
+          -0.0101,
+          0.14932
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0.37188,
+          0.34738,
+          0.40449
+        ],
+        "target": [
+          0.35655,
+          -0.0101,
+          0.14932
+        ],
+        "fov": 32
+      },
+      {
+        "t": 12.45,
+        "pos": [
+          0.26996,
+          0.73411,
+          0.76367
+        ],
+        "target": [
+          0.10713,
+          0.22367,
+          0.03554
+        ],
+        "fov": 32,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 13.2,
+        "pos": [
+          0.37534,
+          0.50844,
+          0.50575
+        ],
+        "target": [
+          0.29435,
+          0.24349,
+          0.14357
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 13.82,
+        "pos": [
+          0.38235,
+          0.54391,
+          0.3943
+        ],
+        "target": [
+          0.35126,
+          0.25416,
+          0.13645
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 14.28,
+        "pos": [
+          0.38189,
+          0.27319,
+          0.38973
+        ],
+        "target": [
+          0.35139,
+          -0.01104,
+          0.1368
+        ],
+        "fov": 32,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0.38189,
+          0.27319,
+          0.38973
+        ],
+        "target": [
+          0.35139,
+          -0.01104,
+          0.1368
+        ],
+        "fov": 32
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.3,
+        "root": 174.61,
+        "chord": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "brightness": 1100,
+        "attack": 1.2,
+        "release": 2,
+        "seed": 7
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.36,
+        "pitch": 1.4,
+        "q": 1.2,
+        "gain": 0.1,
+        "t": 0.02,
+        "pan": 0,
+        "seed": 169
+      },
+      {
+        "type": "thud",
+        "dur": 0.4,
+        "pitch": 0.95,
+        "gain": 0.78,
+        "t": 0.38,
+        "pan": 0,
+        "seed": 176
+      },
+      {
+        "type": "paper",
+        "dur": 0.22,
+        "density": 0.6,
+        "pitch": 1.1,
+        "gain": 0.275,
+        "t": 0.38,
+        "pan": 0,
+        "seed": 177
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 0.55,
+        "gain": 0.16,
+        "t": 0.485,
+        "pan": 0,
+        "seed": 183
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 0.6000000000000001,
+        "gain": 0.12,
+        "t": 0.6950000000000001,
+        "pan": 0,
+        "seed": 190
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 0.65,
+        "gain": 0.08,
+        "t": 0.905,
+        "pan": 0,
+        "seed": 197
+      },
+      {
+        "type": "paper",
+        "dur": 0.6800000000000002,
+        "density": 0.42,
+        "pitch": 0.95,
+        "gain": 0.385,
+        "t": 3.02,
+        "pan": 0,
+        "seed": 204
+      },
+      {
+        "type": "paper",
+        "dur": 0.3,
+        "fold": true,
+        "density": 0.5,
+        "gain": 0.44000000000000006,
+        "t": 3.66,
+        "pan": 0,
+        "seed": 211
+      },
+      {
+        "type": "thud",
+        "dur": 0.22,
+        "pitch": 1.3,
+        "gain": 0.22,
+        "t": 3.66,
+        "pan": 0,
+        "seed": 212
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.2599999999999998,
+        "pitch": 0.85,
+        "q": 1.1,
+        "gain": 0.12,
+        "t": 3.66,
+        "pan": 0,
+        "seed": 218
+      },
+      {
+        "type": "paper",
+        "dur": 1.2599999999999998,
+        "density": 0.5,
+        "pitch": 1.05,
+        "gain": 0.30250000000000005,
+        "t": 3.66,
+        "pan": 0,
+        "seed": 219
+      },
+      {
+        "type": "click",
+        "dur": 0.035,
+        "pitch": 1.42,
+        "gain": 0.42,
+        "t": 4.26,
+        "pan": 0,
+        "seed": 225
+      },
+      {
+        "type": "paper",
+        "dur": 0.16,
+        "fold": true,
+        "density": 0.6,
+        "pitch": 1.2,
+        "gain": 0.275,
+        "t": 4.26,
+        "pan": 0,
+        "seed": 226
+      },
+      {
+        "type": "click",
+        "dur": 0.035,
+        "pitch": 1.54,
+        "gain": 0.42,
+        "t": 4.34,
+        "pan": 0,
+        "seed": 232
+      },
+      {
+        "type": "paper",
+        "dur": 0.16,
+        "fold": true,
+        "density": 0.6,
+        "pitch": 1.2,
+        "gain": 0.275,
+        "t": 4.34,
+        "pan": 0,
+        "seed": 233
+      },
+      {
+        "type": "click",
+        "dur": 0.035,
+        "pitch": 1.6600000000000001,
+        "gain": 0.42,
+        "t": 4.6512,
+        "pan": 0,
+        "seed": 239
+      },
+      {
+        "type": "paper",
+        "dur": 0.16,
+        "fold": true,
+        "density": 0.6,
+        "pitch": 1.2,
+        "gain": 0.275,
+        "t": 4.6512,
+        "pan": 0,
+        "seed": 240
+      },
+      {
+        "type": "paper",
+        "dur": 0.3,
+        "density": 0.3,
+        "pitch": 0.9,
+        "gain": 0.165,
+        "t": 5.15,
+        "pan": 0,
+        "seed": 246
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.3700000000000001,
+        "pitch": 1.7,
+        "q": 1.4,
+        "gain": 0.07,
+        "t": 6.08,
+        "pan": 0,
+        "seed": 253
+      },
+      {
+        "type": "click",
+        "dur": 0.025,
+        "pitch": 1.9,
+        "gain": 0.42,
+        "t": 6.45,
+        "pan": 0,
+        "seed": 260
+      },
+      {
+        "type": "thud",
+        "dur": 0.14,
+        "pitch": 1.7,
+        "gain": 0.16,
+        "t": 6.45,
+        "pan": 0,
+        "seed": 261
+      },
+      {
+        "type": "chime",
+        "dur": 1.3,
+        "notes": 3,
+        "pitch": 1,
+        "gain": 0.13,
+        "t": 6.47,
+        "pan": 0,
+        "seed": 267
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.3,
+        "pitch": 1.2,
+        "q": 1.2,
+        "gain": 0.07,
+        "t": 9,
+        "pan": 0,
+        "seed": 274
+      },
+      {
+        "type": "penScratch",
+        "dur": 1.9499999999999993,
+        "speed": 1.5,
+        "pitch": 1.6,
+        "gain": 0.5,
+        "t": 9.3,
+        "pan": 0,
+        "seed": 281
+      },
+      {
+        "type": "pop",
+        "dur": 0.09,
+        "pitch": 1.2,
+        "gain": 0.12,
+        "t": 11.27,
+        "pan": 0,
+        "seed": 288
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5000000000000003,
+        "pitch": 0.8,
+        "q": 1,
+        "gain": 0.13,
+        "t": 12,
+        "pan": 0,
+        "seed": 295
+      },
+      {
+        "type": "paper",
+        "dur": 0.40000000000000036,
+        "density": 0.45,
+        "pitch": 1,
+        "gain": 0.30250000000000005,
+        "t": 12,
+        "pan": 0,
+        "seed": 296
+      },
+      {
+        "type": "paper",
+        "dur": 0.47999999999999865,
+        "density": 0.45,
+        "pitch": 1.05,
+        "gain": 0.275,
+        "t": 12.38,
+        "pan": 0,
+        "seed": 302
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.1,
+        "gain": 0.336,
+        "t": 12.84,
+        "pan": 0,
+        "seed": 309
+      },
+      {
+        "type": "paper",
+        "dur": 0.18,
+        "fold": true,
+        "density": 0.55,
+        "pitch": 1.15,
+        "gain": 0.24750000000000003,
+        "t": 12.84,
+        "pan": 0,
+        "seed": 310
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.35,
+        "gain": 0.336,
+        "t": 13.16,
+        "pan": 0,
+        "seed": 316
+      },
+      {
+        "type": "paper",
+        "dur": 0.18,
+        "fold": true,
+        "density": 0.55,
+        "pitch": 1.15,
+        "gain": 0.24750000000000003,
+        "t": 13.16,
+        "pan": 0,
+        "seed": 317
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.35,
+        "gain": 0.336,
+        "t": 13.48,
+        "pan": 0,
+        "seed": 323
+      },
+      {
+        "type": "paper",
+        "dur": 0.18,
+        "fold": true,
+        "density": 0.55,
+        "pitch": 1.15,
+        "gain": 0.24750000000000003,
+        "t": 13.48,
+        "pan": 0,
+        "seed": 324
+      },
+      {
+        "type": "click",
+        "dur": 0.03,
+        "pitch": 1.35,
+        "gain": 0.336,
+        "t": 13.8,
+        "pan": 0,
+        "seed": 330
+      },
+      {
+        "type": "paper",
+        "dur": 0.18,
+        "fold": true,
+        "density": 0.55,
+        "pitch": 1.15,
+        "gain": 0.24750000000000003,
+        "t": 13.8,
+        "pan": 0,
+        "seed": 331
+      },
+      {
+        "type": "thud",
+        "dur": 0.42,
+        "pitch": 0.85,
+        "gain": 0.78,
+        "t": 14.28,
+        "pan": 0,
+        "seed": 337
+      },
+      {
+        "type": "paper",
+        "dur": 0.2,
+        "density": 0.6,
+        "pitch": 1.1,
+        "gain": 0.22000000000000003,
+        "t": 14.28,
+        "pan": 0,
+        "seed": 338
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "notes": 4,
+        "pitch": 1.2,
+        "gain": 0.15,
+        "t": 14.399999999999999,
+        "pan": 0,
+        "seed": 344
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "fold-plan.js: rigid 4 x 2 panels on two hinge trees (unfold: half fold then accordion; refold in the air: half fold then roll-under), thickness-offset hinge axes, Hermite crease bends; seeded Gabriel road network, Dijkstra route.",
+      "planHash": "a4078e4d",
+      "route": "S > A > B > D",
+      "checks": {
+        "tableMinY": 0,
+        "tableAt": 3.9333333333333242,
+        "penetrationHits": 0,
+        "firstHit": null
+      },
+      "framing": "ok (pin, highlighter head, route and final packet clear of the caption)",
+      "captionRect": {
+        "x0": -0.47916666666666663,
+        "x1": 0.4916666666666667,
+        "y0": -0.9111111111111112,
+        "y1": -0.6925925925925926
+      }
+    }
+  }
+}

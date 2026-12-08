@@ -1,0 +1,904 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "marked-record",
+    "name": "Marked Record",
+    "description": "Dark charcoal space with fine film grain. A loose stack of off-white paper sheets with real thickness floats at a slight tilt, throwing soft shadows on each other; far below it, a ghosted outline of an invented country at about 10 % white. The top sheet is a typed report: a small dark source-tag strip (invented archive + SAMPLE), a heavy condensed caps heading, body text as rows of grey greeked bars on a typewriter grid, and ONE readable typed sentence. The sheet lifts off the stack toward the camera, a flat coral highlighter bar wipes behind the sentence line by line, and a thin amber bar grows down beside the page while a year and a short phrase type on.",
+    "palette": {
+      "void": "#454545",
+      "paper": "#f1efe9",
+      "paperBack": "#e9e6de",
+      "edge": "#d9d5cb",
+      "ink": "#232323",
+      "greek": "#aeaaa2",
+      "rule": "#8d8a84",
+      "heading": "#262626",
+      "tag": "#2c2c2c",
+      "tagText": "#efe9d6",
+      "coral": "#f0645a",
+      "amber": "#e88a1c",
+      "cream": "#efe9d6",
+      "ghost": "#ffffff",
+      "caption": "#e4e3df",
+      "captionText": "#262626"
+    },
+    "world": {
+      "background": "#454545",
+      "sky": null,
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {},
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#e6e8ec",
+        "groundColor": "#3a3836",
+        "intensity": 1.45
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fbf8f2",
+        "intensity": 2.9,
+        "position": [
+          -4.5,
+          9,
+          3.5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 9,
+          "mapSize": 2048,
+          "extent": 5.6,
+          "near": 2,
+          "far": 24,
+          "bias": -0.0008,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "id": "rim",
+        "type": "directional",
+        "color": "#cfd8e6",
+        "intensity": 0.7,
+        "position": [
+          5,
+          3,
+          -7
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "plan": {
+      "seed": 183,
+      "page": {
+        "w": 2.1,
+        "h": 2.97,
+        "thick": 0.014,
+        "left": 0.25,
+        "right": 0.2,
+        "cols": 34,
+        "top": 0.9,
+        "pitch": 0.098,
+        "rows": 20,
+        "cap": 0.05,
+        "barH": 0.029,
+        "barRise": 0.003,
+        "inset": 0.05,
+        "indent": 4,
+        "paras": [
+          4,
+          6,
+          4,
+          3
+        ],
+        "words": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6,
+          6,
+          7,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "key": {
+        "row": 7,
+        "text": "THE RESERVOIR WILL NOT REFILL.",
+        "breakAfter": 3,
+        "lead": [
+          12,
+          17
+        ]
+      },
+      "heading": {
+        "text": "WATER BOARD REVIEW",
+        "base": 0.55,
+        "cap": 0.135,
+        "maxW": 1.6
+      },
+      "tag": {
+        "text": "TESKAR DISTRICT ARCHIVE  ·  SAMPLE",
+        "y": 0.16,
+        "h": 0.1,
+        "cap": 0.045,
+        "w": 1.42
+      },
+      "sub": {
+        "base": 0.72,
+        "words": [
+          7,
+          3,
+          5,
+          4
+        ]
+      },
+      "rule": {
+        "y": 0.635,
+        "h": 0.008
+      },
+      "fillers": [
+        1830,
+        1831,
+        1832
+      ],
+      "wipe": {
+        "at": 6.08,
+        "speed": 1,
+        "gap": 0.2,
+        "pad": 0.32,
+        "above": 0.019,
+        "below": 0.016
+      },
+      "year": {
+        "text": "1987",
+        "phrase": "Filed, then shelved",
+        "card": [
+          9,
+          9.32
+        ],
+        "bar": [
+          9.12,
+          9.5
+        ],
+        "at": 9.58,
+        "gap": 0.24,
+        "cps": 18,
+        "jitter": 0.3
+      },
+      "sheets": {
+        "n": 7,
+        "gap0": 0.045,
+        "gap1": 0.16,
+        "jitter": [
+          0.12,
+          0.08,
+          0.05
+        ],
+        "fan": [
+          [
+            -1.25,
+            0.12,
+            0.13
+          ],
+          [
+            1.35,
+            -0.18,
+            -0.11
+          ],
+          [
+            -2.15,
+            -0.3,
+            0.2
+          ],
+          [
+            2.1,
+            0.24,
+            -0.17
+          ],
+          [
+            -0.7,
+            0.4,
+            -0.07
+          ],
+          [
+            0.85,
+            -0.42,
+            0.09
+          ]
+        ]
+      },
+      "lift": {
+        "at": 3,
+        "dur": 2.5,
+        "move": [
+          0.12,
+          -0.42,
+          1.02
+        ],
+        "tilt": 0.46,
+        "spin": 0
+      },
+      "ghost": {
+        "floor": 2.6,
+        "center": [
+          -0.5,
+          -2.2
+        ],
+        "r": 4.3,
+        "lobes": 6,
+        "amp": 0.17,
+        "n": 300,
+        "lake": {
+          "at": [
+            -2.2,
+            -2.3
+          ],
+          "r": 0.6
+        },
+        "draw": [
+          0,
+          2.6
+        ]
+      }
+    },
+    "pile": {
+      "y": 0,
+      "tilt": 0.26,
+      "spin": 0.05
+    },
+    "texture": {
+      "pxPerM": 980,
+      "anisotropy": 16
+    },
+    "type": {
+      "font": "\"American Typewriter\", \"Courier New\", monospace",
+      "weight": 700,
+      "heading": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "headingWeight": 800,
+      "tagFont": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "tagWeight": 700
+    },
+    "yearBlock": {
+      "x": -0.1,
+      "z": 0.1,
+      "above": 0.2,
+      "card": {
+        "color": "#4b4b4b",
+        "edge": "#3a3a3a",
+        "t": 0.016,
+        "pad": [
+          0.1,
+          0.1
+        ],
+        "w": 1.2
+      },
+      "bar": {
+        "w": 0.028
+      },
+      "year": {
+        "cap": 0.22,
+        "font": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+        "weight": 800
+      },
+      "phrase": {
+        "cap": 0.066,
+        "font": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+        "weight": 500,
+        "dy": 0.13
+      },
+      "gapX": 0.075,
+      "sampleTag": {
+        "text": "SAMPLE",
+        "cap": 0.035,
+        "padX": 0.025,
+        "padY": 0.02,
+        "plate": "#5a5853",
+        "ink": "#efe9d6"
+      },
+      "caret": {
+        "w": 0.016,
+        "color": "#efe9d6"
+      },
+      "glow": 1
+    },
+    "highlighter": {
+      "level": 0.94,
+      "edge": 0.004,
+      "wobble": 0.0012
+    },
+    "ghostLook": {
+      "level": 0.14,
+      "width": 3.2,
+      "lakeLevel": 0.12,
+      "riverLevel": 0.09
+    },
+    "dim": {
+      "stack": 0.42,
+      "year": 0.55
+    },
+    "caption": {
+      "x": 470,
+      "y": 942,
+      "w": 980,
+      "h": 84,
+      "cap": 58,
+      "weight": 800,
+      "font": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "plate": "#e4e3df",
+      "text": "#262626",
+      "roll": 0.14
+    },
+    "post": {
+      "bloom": {
+        "strength": 0.18,
+        "radius": 0.2,
+        "threshold": 1.6
+      },
+      "vignette": {
+        "darkness": 0.34,
+        "offset": 1.1
+      },
+      "grain": {
+        "amount": 0.03,
+        "fps": 30
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.1,
+      "far": 80,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#efe9d6",
+      "height": 0.3
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.42,
+        "root": 55,
+        "brightness": 360
+      },
+      "slide": {
+        "gain": 0.42
+      },
+      "marker": {
+        "gain": 0.9,
+        "pitch": 0.55,
+        "speed": 0.55
+      },
+      "key": {
+        "gain": 0.34
+      },
+      "final": {
+        "gain": 1,
+        "hz": 98
+      }
+    },
+    "sfx": {
+      "enter": "paper",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "marimba",
+      "ui": "clack",
+      "bed": "pad"
+    },
+    "motion": [
+      "The stack drifts and slowly opens in depth (the layer gaps grow); the ghost outline strokes on far below.",
+      "The top sheet lifts off the stack toward the camera and tilts to face it; the camera pushes in until the heading reads.",
+      "A flat coral highlighter wipes left to right behind the one readable sentence at one even speed, line by line.",
+      "A thin amber bar grows down beside the page; a year, then a short phrase, type on at about 18 characters a second.",
+      "A slow pull back: the highlighted page in front, the stack fanned in depth behind it, everything else dimmed to ~40 %."
+    ]
+  },
+  "scene": {
+    "id": "183-marked-record",
+    "style": "marked-record",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "filed",
+        "t": 0,
+        "dur": 3,
+        "label": "A report, filed and dark"
+      },
+      {
+        "id": "push",
+        "t": 3,
+        "dur": 3,
+        "label": "Push in on one page"
+      },
+      {
+        "id": "mark",
+        "t": 6,
+        "dur": 3,
+        "label": "Highlight the key line"
+      },
+      {
+        "id": "stamp",
+        "t": 9,
+        "dur": 3,
+        "label": "Stamp the year it was said"
+      },
+      {
+        "id": "record",
+        "t": 12,
+        "dur": 3,
+        "label": "The record, on the record"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          1.152,
+          4.8281,
+          3.3845
+        ],
+        "target": [
+          0.1303,
+          -0.0145,
+          0.0817
+        ],
+        "fov": 30,
+        "roll": -0.1498,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          0.8895,
+          4.5885,
+          3.0262
+        ],
+        "target": [
+          0.0839,
+          0.0078,
+          -0.0023
+        ],
+        "fov": 30,
+        "roll": -0.1283,
+        "ease": "linear"
+      },
+      {
+        "t": 5.9,
+        "pos": [
+          0.5983,
+          3.6842,
+          3.0924
+        ],
+        "target": [
+          0.1247,
+          1.1253,
+          0.3924
+        ],
+        "fov": 30,
+        "roll": -0.0851,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 7.5,
+        "pos": [
+          0.0782,
+          2.5757,
+          2.5252
+        ],
+        "target": [
+          -0.0846,
+          0.7805,
+          0.7929
+        ],
+        "fov": 30,
+        "roll": -0.0231,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.15,
+        "pos": [
+          0.905,
+          3.2594,
+          3.3084
+        ],
+        "target": [
+          0.8709,
+          0.7351,
+          0.8126
+        ],
+        "fov": 30,
+        "roll": 0.0332,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 11.9,
+        "pos": [
+          0.8099,
+          3.2054,
+          3.2914
+        ],
+        "target": [
+          0.8505,
+          0.7414,
+          0.806
+        ],
+        "fov": 30,
+        "roll": 0.0535,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 15,
+        "pos": [
+          1.7117,
+          4.3796,
+          5.2674
+        ],
+        "target": [
+          0.8161,
+          0.8346,
+          0.7008
+        ],
+        "fov": 30,
+        "roll": -0.0671,
+        "ease": "inOutSine"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.42,
+        "root": 55,
+        "chord": [
+          0,
+          7,
+          12
+        ],
+        "attack": 1,
+        "release": 2,
+        "brightness": 360,
+        "seed": 3
+      },
+      {
+        "t": 0.05,
+        "type": "rustle",
+        "dur": 1.6,
+        "density": 0.22,
+        "gain": 0.12,
+        "pitch": 0.8,
+        "seed": 20
+      },
+      {
+        "t": 3,
+        "type": "paper",
+        "dur": 1.5,
+        "density": 0.5,
+        "gain": 0.42,
+        "pitch": 0.9,
+        "seed": 31
+      },
+      {
+        "t": 3.05,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.4,
+        "pitch": 0.7,
+        "gain": 0.12,
+        "seed": 32
+      },
+      {
+        "t": 6.08,
+        "type": "penScratch",
+        "dur": 0.9045882352941178,
+        "speed": 0.55,
+        "pitch": 0.55,
+        "gain": 0.9,
+        "pan": 0.15,
+        "seed": 42
+      },
+      {
+        "t": 6.08,
+        "type": "tick",
+        "gain": 0.12,
+        "pitch": 0.6,
+        "seed": 43
+      },
+      {
+        "t": 7.184588235294118,
+        "type": "penScratch",
+        "dur": 0.5648823529411765,
+        "speed": 0.55,
+        "pitch": 0.55,
+        "gain": 0.9,
+        "pan": -0.15,
+        "seed": 43
+      },
+      {
+        "t": 7.184588235294118,
+        "type": "tick",
+        "gain": 0.12,
+        "pitch": 0.6,
+        "seed": 44
+      },
+      {
+        "t": 9,
+        "type": "paper",
+        "dur": 0.3,
+        "density": 0.6,
+        "gain": 0.22,
+        "pitch": 1.3,
+        "seed": 49
+      },
+      {
+        "t": 9.02,
+        "type": "thud",
+        "dur": 0.2,
+        "gain": 0.12,
+        "pitch": 1.6,
+        "seed": 50
+      },
+      {
+        "t": 9.12,
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5,
+        "pitch": 1.4,
+        "gain": 0.12,
+        "seed": 55
+      },
+      {
+        "t": 9.58,
+        "type": "clack",
+        "gain": 0.3520394689543173,
+        "pitch": 0.8660526252724231,
+        "pan": 0.3,
+        "seed": 106
+      },
+      {
+        "t": 9.6244,
+        "type": "clack",
+        "gain": 0.31307893560500816,
+        "pitch": 0.8141052474733442,
+        "pan": 0.3,
+        "seed": 107
+      },
+      {
+        "t": 9.692,
+        "type": "clack",
+        "gain": 0.3761184022556991,
+        "pitch": 0.8981578696742654,
+        "pan": 0.3,
+        "seed": 108
+      },
+      {
+        "t": 9.7595,
+        "type": "clack",
+        "gain": 0.33715786890638993,
+        "pitch": 0.8462104918751866,
+        "pan": 0.3,
+        "seed": 109
+      },
+      {
+        "t": 9.8487,
+        "type": "click",
+        "gain": 0.18,
+        "pitch": 0.8,
+        "seed": 70
+      },
+      {
+        "t": 10.0387,
+        "type": "clack",
+        "gain": 0.35203946665069086,
+        "pitch": 1.0188854378834367,
+        "pan": 0.3,
+        "seed": 110
+      },
+      {
+        "t": 10.104,
+        "type": "clack",
+        "gain": 0.3130789333013818,
+        "pitch": 0.9577708757668734,
+        "pan": 0.3,
+        "seed": 111
+      },
+      {
+        "t": 10.1483,
+        "type": "clack",
+        "gain": 0.37611839995207264,
+        "pitch": 1.05665631365031,
+        "pan": 0.3,
+        "seed": 112
+      },
+      {
+        "t": 10.2127,
+        "type": "clack",
+        "gain": 0.33715786660276353,
+        "pitch": 0.9955417515337468,
+        "pan": 0.3,
+        "seed": 113
+      },
+      {
+        "t": 10.272,
+        "type": "clack",
+        "gain": 0.29819733325345443,
+        "pitch": 0.9344271894171834,
+        "pan": 0.3,
+        "seed": 114
+      },
+      {
+        "t": 10.3115,
+        "type": "clack",
+        "gain": 0.3612367999041453,
+        "pitch": 1.0333126273006201,
+        "pan": 0.3,
+        "seed": 115
+      },
+      {
+        "t": 10.5251,
+        "type": "clack",
+        "gain": 0.3853157332055271,
+        "pitch": 1.0710835030674934,
+        "pan": 0.3,
+        "seed": 116
+      },
+      {
+        "t": 10.5772,
+        "type": "clack",
+        "gain": 0.346355199856218,
+        "pitch": 1.0099689409509303,
+        "pan": 0.3,
+        "seed": 117
+      },
+      {
+        "t": 10.637,
+        "type": "clack",
+        "gain": 0.30739466650690883,
+        "pitch": 0.9488543788343669,
+        "pan": 0.3,
+        "seed": 118
+      },
+      {
+        "t": 10.6884,
+        "type": "clack",
+        "gain": 0.37043413315759977,
+        "pitch": 1.0477398167178036,
+        "pan": 0.3,
+        "seed": 119
+      },
+      {
+        "t": 10.7931,
+        "type": "clack",
+        "gain": 0.2925130664589815,
+        "pitch": 0.9255106924846769,
+        "pan": 0.3,
+        "seed": 120
+      },
+      {
+        "t": 10.8495,
+        "type": "clack",
+        "gain": 0.3555525331096724,
+        "pitch": 1.0243961303681135,
+        "pan": 0.3,
+        "seed": 121
+      },
+      {
+        "t": 10.9198,
+        "type": "clack",
+        "gain": 0.3165919997603633,
+        "pitch": 0.9632815682515502,
+        "pan": 0.3,
+        "seed": 122
+      },
+      {
+        "t": 10.9739,
+        "type": "clack",
+        "gain": 0.37963146641105416,
+        "pitch": 1.0621670061349868,
+        "pan": 0.3,
+        "seed": 123
+      },
+      {
+        "t": 11.04,
+        "type": "clack",
+        "gain": 0.340670933061745,
+        "pitch": 1.0010524440184236,
+        "pan": 0.3,
+        "seed": 124
+      },
+      {
+        "t": 11.1121,
+        "type": "clack",
+        "gain": 0.3017103997124359,
+        "pitch": 0.9399378819018602,
+        "pan": 0.3,
+        "seed": 125
+      },
+      {
+        "t": 11.1757,
+        "type": "clack",
+        "gain": 0.3647498663631268,
+        "pitch": 1.038823319785297,
+        "pan": 0.3,
+        "seed": 126
+      },
+      {
+        "t": 12,
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.8,
+        "pitch": 0.5,
+        "gain": 0.14,
+        "seed": 80
+      },
+      {
+        "t": 12.1,
+        "type": "marimba",
+        "hz": 98,
+        "decay": 1.1,
+        "dur": 2.6,
+        "mallet": 0.3,
+        "gain": 1,
+        "seed": 81
+      },
+      {
+        "t": 12.1,
+        "type": "pluck",
+        "hz": 49,
+        "decay": 2.2,
+        "dur": 2.8,
+        "bright": 0.25,
+        "gain": 0.7,
+        "seed": 82
+      }
+    ],
+    "duck": [],
+    "notes": null
+  }
+}

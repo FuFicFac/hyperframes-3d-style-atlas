@@ -1,0 +1,1387 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "choropleth-ring",
+    "name": "Choropleth Ring",
+    "description": "Same map, bigger number: an invented continent of exactly forty grey region tiles on a charcoal slab fills in two coloured waves (ochre, then khaki-yellow) that travel tile to tile along the region graph, while a white counter ring floating over the sea counts up in step, one segment per region; then the first figure slides into a smaller dim ring and the main ring shows the new total. Pad bed, a soft rising tick per tile, a chime when each count lands, a low swell at the swap.",
+    "palette": {
+      "bg": "#2a2a2a",
+      "slab": "#454545",
+      "slabEdge": "#232323",
+      "tile": "#949492",
+      "tileSide": "#6c6c6a",
+      "ochre": "#c68e58",
+      "khaki": "#cac46c",
+      "accent": "#ece898",
+      "ringWhite": "#f2f0ea",
+      "ringFace": "#353535",
+      "segOff": "#4c4c4c",
+      "paper": "#e4e3df",
+      "ink": "#262626",
+      "sampleTag": "#cfcdc9",
+      "white": "#ffffff"
+    },
+    "world": {
+      "background": "#2a2a2a",
+      "sky": null,
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.1,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {},
+    "lights": [
+      {
+        "id": "sky",
+        "type": "hemisphere",
+        "color": "#f1f1ef",
+        "groundColor": "#555555",
+        "intensity": 0.78
+      },
+      {
+        "id": "sun",
+        "type": "directional",
+        "color": "#fffaf3",
+        "intensity": 2.35,
+        "position": [
+          -5.5,
+          5.6,
+          -4.8
+        ],
+        "target": [
+          -0.3,
+          0,
+          0.1
+        ],
+        "shadow": {
+          "softness": 1.6,
+          "mapSize": 4096,
+          "extent": 5.8,
+          "near": 0.5,
+          "far": 26,
+          "bias": -0.0004,
+          "normalBias": 0.02
+        }
+      },
+      {
+        "id": "fill",
+        "type": "directional",
+        "color": "#eef1f6",
+        "intensity": 1.05,
+        "position": [
+          1.2,
+          2.4,
+          6.5
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.25
+      }
+    },
+    "camera": {
+      "fov": 30,
+      "near": 0.2,
+      "far": 60,
+      "drift": {
+        "amp": 0,
+        "speed": 0.2
+      }
+    },
+    "text": {
+      "font": "\"Avenir Next Condensed\", \"DIN Condensed\", \"Arial Narrow\", sans-serif",
+      "weight": 800,
+      "color": "#ffffff",
+      "height": 0.12,
+      "descr": "\"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "slab": {
+      "mottle": 0.05,
+      "mottleScale": 1.6,
+      "grat": {
+        "every": 1,
+        "level": 0.06,
+        "width": 1.1
+      },
+      "roughness": 0.92
+    },
+    "tiles": {
+      "roughness": 0.86,
+      "rim": {
+        "width": 0.016,
+        "level": 0.32
+      },
+      "flashRim": {
+        "width": 0.03,
+        "level": 0.55
+      },
+      "wallDark": 0.95,
+      "wallFoot": 0.72,
+      "wallGlow": 0.2,
+      "dimTo": 0.92,
+      "dimMix": 0.34
+    },
+    "ring": {
+      "facePx": 1024,
+      "label": "REGIONS",
+      "labelCap": 0.085,
+      "labelY": 0.4,
+      "numCap": 0.33,
+      "numY": -0.02,
+      "plusCap": 0.13,
+      "plusY": -0.48,
+      "smallLabel": "BEFORE",
+      "smallLabelCap": 0.075,
+      "smallLabelY": 0.42,
+      "smallNumCap": 0.2,
+      "smallNumY": -0.04,
+      "stroke": 0.012,
+      "sampleCap": 0.06,
+      "shadow": {
+        "opacity": 0.55,
+        "soft": 0.22
+      }
+    },
+    "caption": {
+      "x": 96,
+      "y": 918,
+      "w": 820,
+      "h": 96,
+      "cap": 44,
+      "capRatio": 0.7,
+      "roll": 0.12,
+      "plate": "#e4e3df",
+      "ink": "#262626"
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.36,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.4,
+        "release": 2.2
+      },
+      "tick": {
+        "gain": 0.5
+      },
+      "note": {
+        "gain": 0.16,
+        "base": 262
+      },
+      "chime": {
+        "gain": 0.46
+      },
+      "whoosh": {
+        "gain": 0.32
+      }
+    },
+    "sfx": {
+      "enter": "whoosh",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "chime",
+      "emphasis": "riser",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "The camera drifts and pushes slowly (a few per cent), toward each wave's seed region, then pulls back to the wide.",
+      "A wave travels along the region graph: each tile rises 5 cm with a short ease-out and cross-fades from grey to its wave's flat colour, a light rim flaring on its edge.",
+      "The ring counts in step with the tiles: its numeral steps and pulses and one of its forty rim segments lights per region.",
+      "At the swap the old figure slides out of the main ring on an arc into a smaller ring beside it and dims; \"+20\" rises into the main slot and folds shut, and the new total opens out of the fold in the accent colour.",
+      "Earlier colour is dimmed toward its own grey while the next wave runs, never removed, and comes back for the final wide."
+    ]
+  },
+  "scene": {
+    "id": "182-choropleth-ring",
+    "style": "choropleth-ring",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "map",
+        "t": 0,
+        "dur": 3,
+        "label": "A map of forty regions"
+      },
+      {
+        "id": "wave1",
+        "t": 3,
+        "dur": 3,
+        "label": "First wave: twelve turn"
+      },
+      {
+        "id": "wave2",
+        "t": 6,
+        "dur": 3,
+        "label": "Second wave: twenty more"
+      },
+      {
+        "id": "swap",
+        "t": 9,
+        "dur": 3,
+        "label": "The first count shrinks"
+      },
+      {
+        "id": "hero",
+        "t": 12,
+        "dur": 3,
+        "label": "Same map, bigger number"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          -0.18078,
+          8.37259,
+          5.93428
+        ],
+        "target": [
+          0.02,
+          0,
+          0.2
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3,
+        "pos": [
+          -0.1606,
+          8.20761,
+          5.80297
+        ],
+        "target": [
+          -0.02,
+          0,
+          0.18
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 4.6,
+        "pos": [
+          -0.22121,
+          8.07243,
+          5.55365
+        ],
+        "target": [
+          -0.14,
+          0,
+          0.14
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6,
+        "pos": [
+          -0.19392,
+          8.03921,
+          5.53171
+        ],
+        "target": [
+          -0.14,
+          0,
+          0.14
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 7.6,
+        "pos": [
+          0.17358,
+          7.98938,
+          5.53829
+        ],
+        "target": [
+          0.12,
+          0,
+          0.18
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9,
+        "pos": [
+          0.20004,
+          7.95616,
+          5.51568
+        ],
+        "target": [
+          0.12,
+          0,
+          0.18
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 10.5,
+        "pos": [
+          0.43228,
+          7.88973,
+          5.53006
+        ],
+        "target": [
+          0.3,
+          0,
+          0.24
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 12,
+        "pos": [
+          0.45823,
+          7.86481,
+          5.51263
+        ],
+        "target": [
+          0.3,
+          0,
+          0.24
+        ],
+        "fov": 30,
+        "ease": "linear"
+      },
+      {
+        "t": 13.8,
+        "pos": [
+          0.24832,
+          8.33135,
+          6.00496
+        ],
+        "target": [
+          0.02,
+          0,
+          0.3
+        ],
+        "fov": 30,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0.2743,
+          8.24886,
+          5.94727
+        ],
+        "target": [
+          0.02,
+          0,
+          0.3
+        ],
+        "fov": 30,
+        "ease": "linear"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "dur": 15,
+        "gain": 0.36,
+        "root": 110,
+        "chord": [
+          0,
+          7,
+          12,
+          15,
+          19
+        ],
+        "brightness": 760,
+        "attack": 1.4,
+        "release": 2.2,
+        "seed": 7
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.9,
+        "pitch": 0.7,
+        "q": 1,
+        "gain": 0.22399999999999998,
+        "t": 0.2,
+        "pan": 0,
+        "seed": 182
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.762,
+        "gain": 0.5,
+        "t": 3,
+        "pan": -0.21169242239392727,
+        "seed": 189
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 262,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 3,
+        "pan": -0.21169242239392727,
+        "seed": 190
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6,
+        "pitch": 0.45,
+        "q": 0.8,
+        "gain": 0.1,
+        "t": 3.05,
+        "pan": 0,
+        "seed": 196
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.774,
+        "gain": 0.5,
+        "t": 3.356,
+        "pan": -0.10353894278082376,
+        "seed": 203
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 294.0850566570557,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 3.356,
+        "pan": -0.10353894278082376,
+        "seed": 204
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.786,
+        "gain": 0.5,
+        "t": 3.534,
+        "pan": -0.3274106280193239,
+        "seed": 210
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 330.09931507245676,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 3.534,
+        "pan": -0.3274106280193239,
+        "seed": 211
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.798,
+        "gain": 0.5,
+        "t": 3.712,
+        "pan": -0.23804477225672896,
+        "seed": 217
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 392.55645414169055,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 3.712,
+        "pan": -0.23804477225672896,
+        "seed": 218
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.81,
+        "gain": 0.5,
+        "t": 3.89,
+        "pan": -0.22083424242424263,
+        "seed": 224
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 440.62972159294645,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 3.89,
+        "pan": -0.22083424242424263,
+        "seed": 225
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.8220000000000001,
+        "gain": 0.5,
+        "t": 4.068,
+        "pan": -0.0642887989203778,
+        "seed": 231
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 524,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.068,
+        "pan": -0.0642887989203778,
+        "seed": 232
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.834,
+        "gain": 0.5,
+        "t": 4.246,
+        "pan": -0.3574923327582888,
+        "seed": 238
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 588.1701133141114,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.246,
+        "pan": -0.3574923327582888,
+        "seed": 239
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.846,
+        "gain": 0.5,
+        "t": 4.424,
+        "pan": -0.1054120198265182,
+        "seed": 245
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 660.1986301449135,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.424,
+        "pan": -0.1054120198265182,
+        "seed": 246
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.858,
+        "gain": 0.5,
+        "t": 4.609,
+        "pan": -0.17140481879729189,
+        "seed": 252
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 785.1129082833811,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.609,
+        "pan": -0.17140481879729189,
+        "seed": 253
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.87,
+        "gain": 0.5,
+        "t": 4.795,
+        "pan": -0.3574989191526157,
+        "seed": 259
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 881.2594431858929,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.795,
+        "pan": -0.3574989191526157,
+        "seed": 260
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.882,
+        "gain": 0.5,
+        "t": 4.98,
+        "pan": -0.4427813436029104,
+        "seed": 266
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1048,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 4.98,
+        "pan": -0.4427813436029104,
+        "seed": 267
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.894,
+        "gain": 0.5,
+        "t": 5.165,
+        "pan": 0.011916862131873707,
+        "seed": 273
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1176.3402266282226,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 5.165,
+        "pan": 0.011916862131873707,
+        "seed": 274
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 0.75,
+        "gain": 0.46,
+        "t": 5.369,
+        "pan": 0,
+        "seed": 280
+      },
+      {
+        "type": "blip",
+        "dur": 0.06,
+        "pitch": 0.75,
+        "notes": [
+          0,
+          7
+        ],
+        "gain": 0.16,
+        "t": 6,
+        "pan": 0,
+        "seed": 287
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.906,
+        "gain": 0.5,
+        "t": 6,
+        "pan": 0.2634679512131827,
+        "seed": 294
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 327.5,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6,
+        "pan": 0.2634679512131827,
+        "seed": 295
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.6,
+        "pitch": 0.45,
+        "q": 0.8,
+        "gain": 0.1,
+        "t": 6.05,
+        "pan": 0,
+        "seed": 301
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.918,
+        "gain": 0.5,
+        "t": 6.24,
+        "pan": 0.23966428571428575,
+        "seed": 308
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 327.5,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.24,
+        "pan": 0.23966428571428575,
+        "seed": 309
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.9299999999999999,
+        "gain": 0.5,
+        "t": 6.361,
+        "pan": 0.3657609075043628,
+        "seed": 315
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 367.6063208213197,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.361,
+        "pan": 0.3657609075043628,
+        "seed": 316
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.942,
+        "gain": 0.5,
+        "t": 6.481,
+        "pan": 0.15223805570927876,
+        "seed": 322
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 367.6063208213197,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.481,
+        "pan": 0.15223805570927876,
+        "seed": 323
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.954,
+        "gain": 0.5,
+        "t": 6.601,
+        "pan": 0.22253790955862443,
+        "seed": 329
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 412.624143840571,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.601,
+        "pan": 0.22253790955862443,
+        "seed": 330
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.966,
+        "gain": 0.5,
+        "t": 6.721,
+        "pan": 0.12540496139313295,
+        "seed": 336
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 490.6955676771132,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.721,
+        "pan": 0.12540496139313295,
+        "seed": 337
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.978,
+        "gain": 0.5,
+        "t": 6.841,
+        "pan": 0.3739065370070233,
+        "seed": 343
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 490.6955676771132,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.841,
+        "pan": 0.3739065370070233,
+        "seed": 344
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 0.99,
+        "gain": 0.5,
+        "t": 6.962,
+        "pan": 0.06842877492877499,
+        "seed": 350
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 550.7871519911831,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 6.962,
+        "pan": 0.06842877492877499,
+        "seed": 351
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.002,
+        "gain": 0.5,
+        "t": 7.072,
+        "pan": 0.34686877882981326,
+        "seed": 357
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 550.7871519911831,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.072,
+        "pan": 0.34686877882981326,
+        "seed": 358
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.014,
+        "gain": 0.5,
+        "t": 7.183,
+        "pan": 0.46950236445617505,
+        "seed": 364
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 655,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.183,
+        "pan": 0.46950236445617505,
+        "seed": 365
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.026,
+        "gain": 0.5,
+        "t": 7.293,
+        "pan": 0.27679406323578876,
+        "seed": 371
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 735.2126416426394,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.293,
+        "pan": 0.27679406323578876,
+        "seed": 372
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.038,
+        "gain": 0.5,
+        "t": 7.404,
+        "pan": 0.07137807606263973,
+        "seed": 378
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 735.2126416426394,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.404,
+        "pan": 0.07137807606263973,
+        "seed": 379
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.05,
+        "gain": 0.5,
+        "t": 7.514,
+        "pan": 0.49069541231126584,
+        "seed": 385
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 825.248287681142,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.514,
+        "pan": 0.49069541231126584,
+        "seed": 386
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.062,
+        "gain": 0.5,
+        "t": 7.625,
+        "pan": 0.1569995864350703,
+        "seed": 392
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 825.248287681142,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.625,
+        "pan": 0.1569995864350703,
+        "seed": 393
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.074,
+        "gain": 0.5,
+        "t": 7.736,
+        "pan": -0.0060564987221614075,
+        "seed": 399
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 981.3911353542264,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.736,
+        "pan": -0.0060564987221614075,
+        "seed": 400
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.086,
+        "gain": 0.5,
+        "t": 7.846,
+        "pan": 0.22400774663932563,
+        "seed": 406
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1101.5743039823662,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.846,
+        "pan": 0.22400774663932563,
+        "seed": 407
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.098,
+        "gain": 0.5,
+        "t": 7.957,
+        "pan": 0.01678616751269028,
+        "seed": 413
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1101.5743039823662,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 7.957,
+        "pan": 0.01678616751269028,
+        "seed": 414
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.1099999999999999,
+        "gain": 0.5,
+        "t": 8.067,
+        "pan": 0.5,
+        "seed": 420
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1310,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 8.067,
+        "pan": 0.5,
+        "seed": 421
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.1219999999999999,
+        "gain": 0.5,
+        "t": 8.212,
+        "pan": 0.4780523196403026,
+        "seed": 427
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1310,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 8.212,
+        "pan": 0.4780523196403026,
+        "seed": 428
+      },
+      {
+        "type": "tick",
+        "dur": 0.022,
+        "pitch": 1.134,
+        "gain": 0.5,
+        "t": 8.356,
+        "pan": 0.3350531729428174,
+        "seed": 434
+      },
+      {
+        "type": "marimba",
+        "dur": 0.5,
+        "hz": 1470.4252832852783,
+        "decay": 0.16,
+        "mallet": 0.3,
+        "gain": 0.16,
+        "t": 8.356,
+        "pan": 0.3350531729428174,
+        "seed": 435
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "pitch": 1,
+        "gain": 0.46,
+        "t": 8.56,
+        "pan": 0,
+        "seed": 441
+      },
+      {
+        "type": "pad",
+        "dur": 1.6,
+        "root": 55,
+        "chord": [
+          0,
+          7,
+          12
+        ],
+        "brightness": 420,
+        "attack": 0.7,
+        "release": 0.8,
+        "gain": 0.55,
+        "bus": "sfx",
+        "t": 8.75,
+        "pan": 0,
+        "seed": 448
+      },
+      {
+        "type": "rumble",
+        "dur": 1.6,
+        "pitch": 0.8,
+        "gain": 0.22,
+        "t": 8.75,
+        "pan": 0,
+        "seed": 449
+      },
+      {
+        "type": "pop",
+        "dur": 0.1,
+        "pitch": 0.8,
+        "gain": 0.22,
+        "t": 9,
+        "pan": 0,
+        "seed": 455
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.95,
+        "pitch": 0.9,
+        "q": 1.3,
+        "gain": 0.32,
+        "t": 9.08,
+        "pan": 0.35,
+        "seed": 462
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 1.19,
+        "gain": 0.46,
+        "t": 9.948,
+        "pan": 0.35,
+        "seed": 469
+      },
+      {
+        "type": "marimba",
+        "dur": 1.6,
+        "hz": 392,
+        "decay": 0.5,
+        "notes": [
+          0,
+          4,
+          7
+        ],
+        "step": 0.07,
+        "gain": 0.4,
+        "t": 9.948,
+        "pan": 0.35,
+        "seed": 470
+      },
+      {
+        "type": "tick",
+        "dur": 0.03,
+        "pitch": 0.7,
+        "gain": 0.5,
+        "t": 10.03,
+        "pan": 0,
+        "seed": 476
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 1.6,
+        "pitch": 0.5,
+        "q": 0.8,
+        "gain": 0.12,
+        "t": 12.05,
+        "pan": 0,
+        "seed": 483
+      },
+      {
+        "type": "marimba",
+        "dur": 1.8,
+        "hz": 196,
+        "decay": 0.6,
+        "notes": [
+          0,
+          7,
+          12
+        ],
+        "step": 0.11,
+        "gain": 0.3,
+        "t": 13.600000000000001,
+        "pan": 0,
+        "seed": 490
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "mechanism": "spread-plan.js: forty seeds (best-candidate + Lloyd) give a warped Voronoi partition of a seeded star-shaped continent; tiles = cell minus a hairline gap, clipped by the coast; neighbours share >= 7 cm of border; wave one = BFS from a western seed to exactly 12, wave two = BFS from an eastern seed through untouched tiles to exactly 20; flip times (integer ms) from each tile's BFS layer; counters count the same table.",
+      "planHash": "be887dea",
+      "waves": [
+        {
+          "seed": 35,
+          "order": [
+            35,
+            20,
+            36,
+            12,
+            7,
+            30,
+            17,
+            28,
+            29,
+            33,
+            2,
+            27
+          ],
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "ms": [
+            3000,
+            3356,
+            3534,
+            3712,
+            3890,
+            4068,
+            4246,
+            4424,
+            4609,
+            4795,
+            4980,
+            5165
+          ]
+        },
+        {
+          "seed": 22,
+          "order": [
+            22,
+            34,
+            23,
+            26,
+            11,
+            8,
+            3,
+            39,
+            32,
+            15,
+            38,
+            4,
+            9,
+            16,
+            14,
+            31,
+            21,
+            37,
+            24,
+            1
+          ],
+          "layers": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "ms": [
+            6000,
+            6240,
+            6361,
+            6481,
+            6601,
+            6721,
+            6841,
+            6962,
+            7072,
+            7183,
+            7293,
+            7404,
+            7514,
+            7625,
+            7736,
+            7846,
+            7957,
+            8067,
+            8212,
+            8356
+          ]
+        }
+      ],
+      "grey": [
+        0,
+        5,
+        6,
+        10,
+        13,
+        18,
+        19,
+        25
+      ],
+      "minFlipGapMs": 110,
+      "framing": "ok (main ring from 0.6 s, each wave's tiles during its wave, small ring from 9 s, all 40 tiles in the final wide; caption clear)",
+      "captionRect": {
+        "x0": -0.9,
+        "x1": -0.033333333333333326,
+        "y0": -0.9037037037037037,
+        "y1": -0.7
+      }
+    }
+  }
+}
