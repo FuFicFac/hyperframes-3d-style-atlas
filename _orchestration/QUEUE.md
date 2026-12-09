@@ -218,4 +218,23 @@ Plans: `STYLE-PLANS-188-190.md`; launch prompt: `LAUNCH-188-190.md`. Three Opus 
 | 189 | nixie-tubes | ten stacked wire numerals per glass tube, one cathode glowing; counter lands on 000190 | DONE — passed checks, stills reviewed by orchestrator (9.2 MB, CRF 22, audio mean −21.3 / max −1.9 dB; glass, stack and glow read; back-of-stack digits partly hidden, one-frame ghost per switch) |
 | 190 | slide-puzzle | fifteen wooden tiles and one gap; a real 28-move solution completes a sunrise picture | DONE — passed checks, stills reviewed by orchestrator (5.0 MB, CRF 22, audio mean −25.2 / max −1.6 dB; bright, fills the frame; beat-3 top-down crops the bottom row; label 3 shortened to fit 26 characters) |
 
-Run 11 closed 2026-12-08 — the atlas is at 190. Index, gallery (links line re-inserted), contact sheet, `SKILL.md` and `skill/` updated. Not watched in motion; audio measured, not heard. Runs 10 and 11 (185–190) are NOT committed or pushed.
+Run 11 closed 2026-12-08 — the atlas is at 190. Index, gallery (links line re-inserted), contact sheet, `SKILL.md` and `skill/` updated. Not watched in motion; audio measured, not heard. Runs 10 and 11 (185–190) were committed and pushed on 2026-12-09 as 3a92152.
+
+## Run 12 (2026-12-09): 191–200, ten art styles not used before
+
+Plans: `STYLE-PLANS-191-200.md`; launch prompt: `LAUNCH-191-200.md`. Opus 5.5 builders at extra-high effort, four at a time.
+
+| # | id | Signature mechanic | Status |
+|---|---|---|---|
+| 191 | art-nouveau | gilded whiplash vines grow round a panel; a lily opens | DONE — passed checks, stills reviewed by orchestrator (8.3 MB, CRF 22, −21.5 / −2.0; lily in the halo reads well; bare opening; audio is MP4 mean / max dB) |
+| 192 | bauhaus | three primary solids snap flat, then stack and balance | DONE — passed checks, stills reviewed by orchestrator (2.5 MB, CRF 22, −23.0 / −2.7; one fix round (hero framing, label 1 reworded); table casts no shadow; audio is MP4 mean / max dB) |
+| 193 | de-stijl | black bars divide a white slab; three cells fill | DONE — passed checks, stills reviewed by orchestrator (2.1 MB, CRF 22, −22.3 / −2.1; lacquer rising into the grid reads; slab ~60 % of frame; audio is MP4 mean / max dB) |
+| 194 | batik | wax lines, dye floods and stops, wax lifts | DONE — passed checks, stills reviewed by orchestrator (9.9 MB, CRF 26, −20.7 / −1.9; dye stopping at wax reads clearly; dark final cloth; audio is MP4 mean / max dB) |
+| 195 | fresco | day-patches plastered, painted wet, drying pale | DONE — passed checks, stills reviewed by orchestrator (10.0 MB, CRF 25, −22.0 / −1.6; wet/dry change reads; plain opening; audio is MP4 mean / max dB) |
+| 196 | pop-halftone | dot sheets slide into register; black sheet locks the panel | DONE — passed checks, stills reviewed by orchestrator (9.9 MB, CRF 25, −24.7 / −2.0; standout; worst PSNR 27.4 dB in wides; audio is MP4 mean / max dB) |
+| 197 | stencil-spray | cards sprayed on brick and lifted | DONE — passed checks, stills reviewed by orchestrator (7.0 MB, CRF 22, −21.2 / −2.3; fuzzy card beside crisp shape reads; cards crowd the final wide; audio is MP4 mean / max dB) |
+| 198 | scratchboard | a blade scratches a white owl out of black | DONE — passed checks, stills reviewed by orchestrator (8.3 MB, CRF 22, −22.4 / −2.7; bold lines; dark opening; audio is MP4 mean / max dB) |
+| 199 | illuminated-initial | gold leaf laid and burnished on a vellum initial | DONE — passed checks, stills reviewed by orchestrator (9.5 MB, CRF 24, −21.2 / −2.1; matte-to-mirror gold reads; gold washes out in one low shot; audio is MP4 mean / max dB) |
+| 200 | cloisonne | brass wire cells, enamel paste, firing to glass: "200" | DONE — passed checks, stills reviewed by orchestrator (9.4 MB, CRF 24, −21.4 / −2.8; strong hero; stopped once by the weekly usage limit and resumed; audio is MP4 mean / max dB) |
+
+Run 12 closed 2026-12-09 — the atlas is at 200. Index (one id rule for the ten), gallery (links line re-inserted), contact sheet, `SKILL.md` (count, good-for row, 191–200 paragraph, Limits heading), `style-authoring.md` (one new determinism trap from 191) and `skill/` updated. Not watched in motion; audio measured, not heard. NOT committed or pushed.

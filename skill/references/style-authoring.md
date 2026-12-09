@@ -193,6 +193,11 @@ node "$SK/scripts/export-blender.mjs" <proj>                        # optional: 
 
 ## 5. Determinism traps (each one shipped at least once)
 
+- [ ] **Stale bounding spheres change draw order.** three.js depth-sorts transparent objects (and objects sharing a material)
+      by a bounding sphere it computes once. Geometry whose vertices change every frame keeps the sphere of whichever frame
+      rendered first, so draw order depends on seek history; the in-page deep check can miss it and it only shows between
+      separate page loads. Call `geometry.computeBoundingSphere()` after rewriting positions, or set an explicit `renderOrder`.
+      (Found by 191 art-nouveau, 2026-12-09.)
 - [ ] **Stale matrices.** `stage.camera` is not in the scene graph and the renderer only refreshes world matrices inside
       `render()`. Reading `camera.matrixWorld` / `obj.matrixWorld` / `project()` in renderAt BEFORE that reads the previous seek's
       pose. Use `stage.sync()` after moving things, `worldPoint(obj, local)`, or `obj.updateWorldMatrix(true, false)` (parents

@@ -1,0 +1,2530 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "illuminated-initial",
+    "name": "Illuminated initial",
+    "description": "A vellum manuscript page on an oak desk: ruling and pen-stroke text write themselves, a big initial is inked, raised gesso is gilded with crooked gold-leaf squares and burnished from crinkled matte to mirror, then blue and vermilion grounds flood in, white filigree and green vines curl into the margin.",
+    "palette": {
+      "bg": "#1a120c",
+      "desk": "#4a3322",
+      "vellum": "#f3e8cf",
+      "vellumShade": "#e4d2ae",
+      "rule": "#b48e72",
+      "ink": "#2a1b12",
+      "rubric": "#b5301d",
+      "bole": "#b8614a",
+      "gold": "#ffd27a",
+      "goldMatte": "#c9a24f",
+      "blue": "#2447a6",
+      "blueDeep": "#172f78",
+      "red": "#d2432a",
+      "redDeep": "#a52d1c",
+      "white": "#fbf6e8",
+      "green": "#3f7d39",
+      "greenLight": "#6fa64b",
+      "greenDark": "#21461f",
+      "berryRed": "#c8382a",
+      "berryBlue": "#2b4fb0",
+      "caption": "#f7eed6",
+      "plate": "#1d2c62",
+      "accent": "#d9ae4c"
+    },
+    "world": {
+      "background": "#1a120c",
+      "fog": null,
+      "environment": null,
+      "toneMapping": "neutral",
+      "exposure": 1.06,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "desk": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.62,
+        "metalness": 0
+      },
+      "pageEdge": {
+        "type": "standard",
+        "baseColor": "#e9dbbd",
+        "roughness": 0.8,
+        "metalness": 0
+      },
+      "wood": {
+        "type": "standard",
+        "baseColor": "#c08a55",
+        "roughness": 0.5,
+        "metalness": 0
+      },
+      "brass": {
+        "type": "standard",
+        "baseColor": "#c9a04e",
+        "roughness": 0.28,
+        "metalness": 1
+      },
+      "agate": {
+        "type": "physical",
+        "baseColor": "#b07434",
+        "roughness": 0.14,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.05
+      },
+      "shell": {
+        "type": "standard",
+        "baseColor": "#e9cdb6",
+        "roughness": 0.5,
+        "metalness": 0
+      },
+      "shellGold": {
+        "type": "standard",
+        "baseColor": "#e9bf62",
+        "roughness": 0.38,
+        "metalness": 1
+      },
+      "quillVane": {
+        "type": "standard",
+        "baseColor": "#d8cbb4",
+        "roughness": 0.75,
+        "metalness": 0,
+        "side": "double"
+      },
+      "quillShaft": {
+        "type": "standard",
+        "baseColor": "#e8dcc0",
+        "roughness": 0.4,
+        "metalness": 0
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fff5e6",
+        "groundColor": "#6a4a30",
+        "intensity": 1.15
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff2dc",
+        "intensity": 3.2,
+        "position": [
+          -0.62,
+          0.62,
+          -0.38
+        ],
+        "target": [
+          0.02,
+          0,
+          0.02
+        ],
+        "shadow": {
+          "softness": 2,
+          "mapSize": 4096,
+          "extent": 0.34,
+          "near": 0.05,
+          "far": 3,
+          "bias": -0.00012,
+          "normalBias": 0.0006
+        }
+      },
+      {
+        "id": "front",
+        "type": "directional",
+        "color": "#ffe8cc",
+        "intensity": 0.55,
+        "position": [
+          0.3,
+          0.55,
+          0.8
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "studio": {
+      "size": 256,
+      "sigma": 0.012,
+      "room": {
+        "w": 30,
+        "h": 18,
+        "d": 30,
+        "color": "#140d08"
+      },
+      "panels": [
+        {
+          "id": "window",
+          "kind": "softbox",
+          "size": [
+            7,
+            7
+          ],
+          "pos": [
+            -2.5,
+            6.2,
+            -10.5
+          ],
+          "intensity": 1.9,
+          "color": "#ffe6c2",
+          "soft": 0.25
+        },
+        {
+          "id": "sky",
+          "kind": "softbox",
+          "size": [
+            9,
+            4.5
+          ],
+          "pos": [
+            1,
+            8.2,
+            -6
+          ],
+          "intensity": 1.45,
+          "color": "#ffe6c0",
+          "soft": 0.35
+        },
+        {
+          "id": "window2",
+          "kind": "softbox",
+          "size": [
+            3.2,
+            6
+          ],
+          "pos": [
+            5,
+            5.5,
+            -10
+          ],
+          "intensity": 2,
+          "color": "#ffe7c6",
+          "soft": 0.3
+        },
+        {
+          "id": "side",
+          "kind": "strip",
+          "size": [
+            0.9,
+            9
+          ],
+          "pos": [
+            -10,
+            3.5,
+            2
+          ],
+          "intensity": 3.2,
+          "color": "#ffd9a6",
+          "soft": 0.3
+        },
+        {
+          "id": "ceiling",
+          "kind": "card",
+          "size": [
+            16,
+            12
+          ],
+          "pos": [
+            0,
+            8.6,
+            2
+          ],
+          "intensity": 0.9,
+          "gradient": [
+            [
+              0,
+              "#4a3622"
+            ],
+            [
+              0.6,
+              "#b8946a"
+            ],
+            [
+              1,
+              "#f6e0bc"
+            ]
+          ]
+        },
+        {
+          "id": "front",
+          "kind": "card",
+          "size": [
+            16,
+            6
+          ],
+          "pos": [
+            0,
+            1.5,
+            12
+          ],
+          "intensity": 0.5,
+          "gradient": [
+            [
+              0,
+              "#100a06"
+            ],
+            [
+              0.6,
+              "#6a5038"
+            ],
+            [
+              1,
+              "#d8b88c"
+            ]
+          ]
+        },
+        {
+          "id": "rim",
+          "kind": "strip",
+          "size": [
+            0.7,
+            7
+          ],
+          "pos": [
+            9.5,
+            2.6,
+            -4
+          ],
+          "intensity": 2.4,
+          "color": "#eaf0ff",
+          "soft": 0.3
+        }
+      ],
+      "sweep": {
+        "size": [
+          12,
+          0.5
+        ],
+        "radius": 10,
+        "from": 0.4,
+        "to": 2.4,
+        "intensity": 0,
+        "color": "#ffffff",
+        "soft": 0.35
+      },
+      "quantum": 0.002
+    },
+    "envIntensity": {
+      "page": 0.55,
+      "gold": 1.25,
+      "paint": 0.4,
+      "props": 0.8
+    },
+    "post": {
+      "bloom": {
+        "strength": 0.3,
+        "radius": 0.35,
+        "threshold": 1.7
+      },
+      "vignette": {
+        "darkness": 0.28,
+        "offset": 1.1
+      }
+    },
+    "camera": {
+      "fov": 32,
+      "near": 0.01,
+      "far": 6,
+      "drift": {
+        "amp": 0.0006,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "serif",
+      "weight": 700,
+      "color": "#f7eed6",
+      "height": 0.03
+    },
+    "page": {
+      "gridFine": 0.0004,
+      "gridCoarse": 0.004,
+      "fine": [
+        -0.07,
+        0.07
+      ],
+      "vellum": "#f3e8cf",
+      "vellum2": "#e7d6b2",
+      "mottle": 0.06,
+      "follicle": 0.05,
+      "roughness": 0.6,
+      "ruleColor": "#a87a5c",
+      "ruleAlpha": 0.72,
+      "ink": "#2a1b12",
+      "rubric": "#b5301d",
+      "inkRough": 0.45
+    },
+    "gold": {
+      "color": "#ffd27a",
+      "matte": "#c4a050",
+      "bole": "#cf9c86",
+      "roughMatte": 0.5,
+      "roughMirror": 0.1,
+      "crinkle": 0.7,
+      "crinkleScale": 52,
+      "seam": 0.55,
+      "burnSoft": 0.1,
+      "sparkle": 0.35
+    },
+    "paint": {
+      "blue": "#2447a6",
+      "blueDeep": "#162c72",
+      "red": "#d2432a",
+      "redDeep": "#9e2a19",
+      "white": "#fbf6e8",
+      "rough": 0.72,
+      "wetEdge": 0.28,
+      "wetTime": 0.3,
+      "soft": 0.03,
+      "brush": 0.06
+    },
+    "vineLook": {
+      "green": "#3f7d39",
+      "greenLight": "#6fa64b",
+      "greenDark": "#1f4320",
+      "leafBlue": "#2b4fb0",
+      "leafRed": "#c8442c",
+      "berryRed": "#c8382a",
+      "berryBlue": "#2b4fb0",
+      "lift": 0.00022
+    },
+    "leafLook": {
+      "rough": 0.3,
+      "crinkle": 0.4,
+      "color": "#dcb562"
+    },
+    "burnisher": {
+      "handleLen": 0.095,
+      "handleR": 0.0055,
+      "ferrule": 0.011,
+      "toothLen": 0.03,
+      "toothR": 0.0044,
+      "pitch": 0.95,
+      "yaw": 0.95
+    },
+    "desk": {
+      "w": 2.2,
+      "d": 1.6,
+      "woodRepeat": [
+        2,
+        2
+      ]
+    },
+    "wood": {
+      "size": 1024,
+      "boards": 4,
+      "seed": 23,
+      "grainFreq": 22,
+      "grainWarp": 1.5,
+      "contrast": 0.32,
+      "dark": "#3a2617",
+      "mid": "#56391f",
+      "light": "#6e4a2b",
+      "seam": "#24170d"
+    },
+    "props": {
+      "shell": {
+        "pos": [
+          -0.075,
+          -0.168
+        ],
+        "r": 0.034,
+        "yaw": 0.5
+      },
+      "quill": {
+        "from": [
+          0.03,
+          -0.142
+        ],
+        "to": [
+          0.27,
+          -0.205
+        ],
+        "vane": 0.028
+      }
+    },
+    "caption": {
+      "w": 860,
+      "h": 92,
+      "y": 946,
+      "cap": 42,
+      "font": "\"Palatino\", \"Palatino Linotype\", \"Book Antiqua\", \"Hoefler Text\", Georgia, serif",
+      "weight": 700,
+      "plate": "#1d2c62",
+      "ink": "#f7eed6",
+      "rule": "#d9ae4c",
+      "mark": "#d2432a",
+      "shadow": "rgba(10,6,2,0.45)",
+      "roll": 0.3,
+      "lead": 0.2
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.36,
+        "root": 146.83,
+        "brightness": 620
+      },
+      "room": {
+        "gain": 0.12
+      },
+      "scratch": {
+        "gain": 0.16,
+        "pitch": 1.1
+      },
+      "ink": {
+        "gain": 0.3
+      },
+      "rule": {
+        "gain": 0.12
+      },
+      "tap": {
+        "gain": 0.2
+      },
+      "flutter": {
+        "gain": 0.06
+      },
+      "rub": {
+        "gain": 0.42
+      },
+      "paint": {
+        "gain": 0.28
+      },
+      "dot": {
+        "gain": 0.08
+      },
+      "bell": {
+        "gain": 0.6,
+        "hz": 293.66
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "tick",
+      "emphasis": "marimba",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "Ruling lines draw left to right, staggered; four vertical bounding rules run top to bottom.",
+      "Text rows write themselves at one even pace for the whole film (pen-stroke minims, ascenders, joins; not readable).",
+      "The letter's outline is inked by arc length (marching-squares contour of its signed distance field).",
+      "A gesso bed swells inside the outline; gold-leaf squares flutter down (closed-form sway, tilt, spin) and their overhang crumbles off.",
+      "A burnisher zig-zags along each stroke; each texel switches from crinkled matte to mirror at its first-contact time.",
+      "Blue and vermilion flood in by geodesic distance; white lines draw, dots pop; vines grow by arc length and leaves pop."
+    ]
+  },
+  "scene": {
+    "id": "199-illuminated-initial",
+    "style": "illuminated-initial",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "rule",
+        "t": 0,
+        "dur": 3,
+        "label": "Ruled page, one big letter"
+      },
+      {
+        "id": "leaf",
+        "t": 3,
+        "dur": 3,
+        "label": "Gold leaf goes on first"
+      },
+      {
+        "id": "rub",
+        "t": 6,
+        "dur": 3,
+        "label": "Rub it until it shines"
+      },
+      {
+        "id": "paint",
+        "t": 9,
+        "dur": 3,
+        "label": "Blue, red, white lines"
+      },
+      {
+        "id": "gold",
+        "t": 12,
+        "dur": 3,
+        "label": "Gold on the first letter"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "fov": 32,
+        "pos": [
+          0.0596,
+          0.28652,
+          0.20393
+        ],
+        "target": [
+          0.05,
+          0,
+          0.012
+        ]
+      },
+      {
+        "t": 2.85,
+        "fov": 32,
+        "pos": [
+          0.012,
+          0.22716,
+          0.18027
+        ],
+        "target": [
+          0.012,
+          0,
+          0
+        ],
+        "ease": "inOutSine"
+      },
+      {
+        "t": 3.9,
+        "fov": 32,
+        "pos": [
+          -0.02518,
+          0.17025,
+          0.19667
+        ],
+        "target": [
+          0,
+          0.012,
+          0.018
+        ],
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 6,
+        "fov": 32,
+        "pos": [
+          -0.02518,
+          0.17025,
+          0.19667
+        ],
+        "target": [
+          0,
+          0.012,
+          0.018
+        ]
+      },
+      {
+        "t": 6.9,
+        "fov": 32,
+        "pos": [
+          0.02656,
+          0.09509,
+          0.18261
+        ],
+        "target": [
+          0,
+          0.004,
+          0.018
+        ],
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.9,
+        "fov": 32,
+        "pos": [
+          0.02517,
+          0.0903,
+          0.17395
+        ],
+        "target": [
+          0,
+          0.004,
+          0.018
+        ],
+        "ease": "inOutSine"
+      },
+      {
+        "t": 9.9,
+        "fov": 32,
+        "pos": [
+          0.01798,
+          0.24915,
+          0.16281
+        ],
+        "target": [
+          0.028,
+          0,
+          -0.004
+        ],
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 12,
+        "fov": 32,
+        "pos": [
+          0.01798,
+          0.24915,
+          0.16281
+        ],
+        "target": [
+          0.028,
+          0,
+          -0.004
+        ]
+      },
+      {
+        "t": 12.8,
+        "fov": 32,
+        "pos": [
+          0.01903,
+          0.28983,
+          0.26972
+        ],
+        "target": [
+          0.087,
+          0,
+          0.05
+        ],
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "fov": 32,
+        "pos": [
+          0.14463,
+          0.29437,
+          0.26662
+        ],
+        "target": [
+          0.087,
+          0,
+          0.05
+        ],
+        "ease": "inOutSine",
+        "path": "arc"
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "root": 146.83,
+        "chord": [
+          0,
+          7,
+          10,
+          14
+        ],
+        "dur": 15,
+        "attack": 1.2,
+        "release": 2,
+        "brightness": 620,
+        "gain": 0.36,
+        "seed": 7
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8,
+        "speed": 1.7,
+        "pitch": 1.5,
+        "gain": 0.12,
+        "t": 0,
+        "pan": 0,
+        "seed": 199
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0,
+        "pan": 0,
+        "seed": 206
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8099999999999999,
+        "speed": 0.75,
+        "pitch": 0.95,
+        "gain": 0.18,
+        "t": 0.04,
+        "pan": -0.468,
+        "seed": 213
+      },
+      {
+        "type": "penScratch",
+        "dur": 1.8435434746571218,
+        "speed": 0.75,
+        "pitch": 0.95,
+        "gain": 0.3,
+        "t": 0.06,
+        "pan": -0.27306250000000004,
+        "seed": 220
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.066,
+        "pan": 0,
+        "seed": 227
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.81,
+        "speed": 0.75,
+        "pitch": 0.95,
+        "gain": 0.18,
+        "t": 0.09,
+        "pan": -0.4488,
+        "seed": 234
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.132,
+        "pan": 0,
+        "seed": 241
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.19799999999999998,
+        "pan": 0,
+        "seed": 248
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.264,
+        "pan": 0,
+        "seed": 255
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.32999999999999996,
+        "pan": 0,
+        "seed": 262
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.39599999999999996,
+        "pan": 0,
+        "seed": 269
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.46199999999999997,
+        "pan": 0,
+        "seed": 276
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.528,
+        "pan": 0,
+        "seed": 283
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4412371821734342,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 0.55,
+        "pan": 0.43311538081895556,
+        "seed": 290
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.594,
+        "pan": 0,
+        "seed": 297
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.6599999999999999,
+        "pan": 0,
+        "seed": 304
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.726,
+        "pan": 0,
+        "seed": 311
+      },
+      {
+        "type": "tick",
+        "pitch": 1.7,
+        "gain": 0.05,
+        "t": 0.7919999999999999,
+        "pan": 0,
+        "seed": 318
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4585601412454312,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 1.0512371821734343,
+        "pan": 0.44240489385940607,
+        "seed": 325
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4602188595423895,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 1.5697973234188654,
+        "pan": 0.4432943888461451,
+        "seed": 332
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4464565253428785,
+        "speed": 0.75,
+        "pitch": 0.95,
+        "gain": 0.3,
+        "t": 1.9535434746571219,
+        "pan": -0.0541875,
+        "seed": 339
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4431196794936021,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 2.0900161829612545,
+        "pan": 0.4341248782917392,
+        "seed": 346
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.16999999999999993,
+        "speed": 0.75,
+        "pitch": 0.95,
+        "gain": 0.18,
+        "t": 2.45,
+        "pan": -0.1030625,
+        "seed": 353
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.4515150014546858,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 2.593135862454857,
+        "pan": 0.4386269066410605,
+        "seed": 360
+      },
+      {
+        "type": "squish",
+        "dur": 0.36,
+        "pitch": 0.7,
+        "gain": 0.16,
+        "t": 3,
+        "pan": 0,
+        "seed": 367
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5500000000000002,
+        "q": 1.2,
+        "pitch": 0.6,
+        "gain": 0.1,
+        "t": 3,
+        "pan": 0,
+        "seed": 368
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.0589708479517137,
+        "pan": -0.32121786105676847,
+        "seed": 374
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.46130789974251574,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 3.1046508639095425,
+        "pan": 0.44387839144631286,
+        "seed": 381
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.1892691745130537,
+        "pan": -0.1969731233100189,
+        "seed": 388
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.1900842530254656,
+        "pan": -0.08835779395729436,
+        "seed": 395
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.337133932950071,
+        "pan": 0.029191383251025604,
+        "seed": 402
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.340215129028877,
+        "pan": 0.09784392337084288,
+        "seed": 409
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.4140270989740684,
+        "pan": -0.36906460620108944,
+        "seed": 416
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.4358835518564868,
+        "pan": -0.24002966850102686,
+        "seed": 423
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.459624209719918,
+        "pan": -0.08910315166977395,
+        "seed": 430
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.620079564260046,
+        "pan": 0.08294770964858228,
+        "seed": 437
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.44245183505229946,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 3.625958763652058,
+        "pan": 0.43376674377091695,
+        "seed": 444
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.6327794336960326,
+        "pan": 0.14607358919213256,
+        "seed": 451
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.668987481182055,
+        "pan": -0.2791072404786929,
+        "seed": 458
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.7112535325506024,
+        "pan": -0.3567882180452463,
+        "seed": 465
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.755338215332895,
+        "pan": 0.0866677221961028,
+        "seed": 472
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 3.82,
+        "pan": -0.32121786105676847,
+        "seed": 479
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 3.82,
+        "pan": -0.32121786105676847,
+        "seed": 480
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 3.879655172413793,
+        "pan": -0.1969731233100189,
+        "seed": 486
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 3.879655172413793,
+        "pan": -0.1969731233100189,
+        "seed": 487
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.8804112866946396,
+        "pan": 0.1573295660064286,
+        "seed": 493
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 3.939310344827586,
+        "pan": -0.08835779395729436,
+        "seed": 500
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 3.939310344827586,
+        "pan": -0.08835779395729436,
+        "seed": 501
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.9529987601544065,
+        "pan": -0.32200283403015617,
+        "seed": 507
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 3.970602119650756,
+        "pan": -0.07616757567303878,
+        "seed": 514
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 3.998965517241379,
+        "pan": 0.09784392337084288,
+        "seed": 521
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 3.998965517241379,
+        "pan": 0.09784392337084288,
+        "seed": 522
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.058620689655172,
+        "pan": -0.24002966850102686,
+        "seed": 528
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.058620689655172,
+        "pan": -0.24002966850102686,
+        "seed": 529
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.065129384525634,
+        "pan": -0.0042849844327875605,
+        "seed": 535
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.076761846008534,
+        "pan": -0.18328298233313892,
+        "seed": 542
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.110191723600769,
+        "pan": 0.13847728601600928,
+        "seed": 549
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.118275862068965,
+        "pan": 0.029191383251025604,
+        "seed": 556
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.118275862068965,
+        "pan": 0.029191383251025604,
+        "seed": 557
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.45934339077413533,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 4.128410598704358,
+        "pan": 0.4428249148662435,
+        "seed": 563
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.177931034482758,
+        "pan": -0.08910315166977395,
+        "seed": 570
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.177931034482758,
+        "pan": -0.08910315166977395,
+        "seed": 571
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.2230508152513515,
+        "pan": 0.07490606073270199,
+        "seed": 577
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.237586206896552,
+        "pan": -0.36906460620108944,
+        "seed": 584
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.237586206896552,
+        "pan": -0.36906460620108944,
+        "seed": 585
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.2972413793103446,
+        "pan": 0.14607358919213256,
+        "seed": 591
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.2972413793103446,
+        "pan": 0.14607358919213256,
+        "seed": 592
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.317126332798186,
+        "pan": -0.1968311075428456,
+        "seed": 598
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.356896551724137,
+        "pan": -0.2791072404786929,
+        "seed": 605
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.356896551724137,
+        "pan": -0.2791072404786929,
+        "seed": 606
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.395174569615548,
+        "pan": -0.34638833459780866,
+        "seed": 612
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.40935084686454,
+        "pan": -0.4051724333448544,
+        "seed": 619
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.416551724137931,
+        "pan": 0.08294770964858228,
+        "seed": 626
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.416551724137931,
+        "pan": 0.08294770964858228,
+        "seed": 627
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.44013174743801,
+        "pan": 0.27397087483176163,
+        "seed": 633
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.445381575849405,
+        "pan": 0.1953249567903667,
+        "seed": 640
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.476206896551724,
+        "pan": -0.3567882180452463,
+        "seed": 647
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.476206896551724,
+        "pan": -0.3567882180452463,
+        "seed": 648
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.535862068965517,
+        "pan": 0.0866677221961028,
+        "seed": 654
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.535862068965517,
+        "pan": 0.0866677221961028,
+        "seed": 655
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.59551724137931,
+        "pan": -0.07616757567303878,
+        "seed": 661
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.59551724137931,
+        "pan": -0.07616757567303878,
+        "seed": 662
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.639948272491356,
+        "pan": -0.2775230024713662,
+        "seed": 668
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.46052340916893364,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 4.647753989478494,
+        "pan": 0.44345770492369774,
+        "seed": 675
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.655172413793103,
+        "pan": 0.1573295660064286,
+        "seed": 682
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.655172413793103,
+        "pan": 0.1573295660064286,
+        "seed": 683
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.714827586206896,
+        "pan": -0.18328298233313892,
+        "seed": 689
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.714827586206896,
+        "pan": -0.18328298233313892,
+        "seed": 690
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.7234756352930685,
+        "pan": -0.23067239777398257,
+        "seed": 696
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.77448275862069,
+        "pan": -0.32200283403015617,
+        "seed": 703
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.77448275862069,
+        "pan": -0.32200283403015617,
+        "seed": 704
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.813540428315996,
+        "pan": 0.25747078122195033,
+        "seed": 710
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.8341379310344825,
+        "pan": -0.0042849844327875605,
+        "seed": 717
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.8341379310344825,
+        "pan": -0.0042849844327875605,
+        "seed": 718
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.857664184504076,
+        "pan": 0.17715220850804853,
+        "seed": 724
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.893793103448276,
+        "pan": 0.07490606073270199,
+        "seed": 731
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.893793103448276,
+        "pan": 0.07490606073270199,
+        "seed": 732
+      },
+      {
+        "type": "paper",
+        "dur": 0.5,
+        "density": 0.14,
+        "pitch": 1.7,
+        "gain": 0.06,
+        "t": 4.900794816948474,
+        "pan": 0.3555177288119499,
+        "seed": 738
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 4.953448275862069,
+        "pan": 0.13847728601600928,
+        "seed": 745
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 4.953448275862069,
+        "pan": 0.13847728601600928,
+        "seed": 746
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.013103448275862,
+        "pan": -0.34638833459780866,
+        "seed": 752
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.013103448275862,
+        "pan": -0.34638833459780866,
+        "seed": 753
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.072758620689655,
+        "pan": 0.1953249567903667,
+        "seed": 759
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.072758620689655,
+        "pan": 0.1953249567903667,
+        "seed": 760
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.132413793103448,
+        "pan": -0.1968311075428456,
+        "seed": 766
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.132413793103448,
+        "pan": -0.1968311075428456,
+        "seed": 767
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7901396170079282,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 5.168277398647427,
+        "pan": 0.24821584701351823,
+        "seed": 773
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.192068965517241,
+        "pan": -0.4051724333448544,
+        "seed": 780
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.192068965517241,
+        "pan": -0.4051724333448544,
+        "seed": 781
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.251724137931034,
+        "pan": 0.27397087483176163,
+        "seed": 787
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.251724137931034,
+        "pan": 0.27397087483176163,
+        "seed": 788
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.311379310344828,
+        "pan": -0.2775230024713662,
+        "seed": 794
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.311379310344828,
+        "pan": -0.2775230024713662,
+        "seed": 795
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.3710344827586205,
+        "pan": -0.23067239777398257,
+        "seed": 801
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.3710344827586205,
+        "pan": -0.23067239777398257,
+        "seed": 802
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.430689655172413,
+        "pan": 0.25747078122195033,
+        "seed": 808
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.430689655172413,
+        "pan": 0.25747078122195033,
+        "seed": 809
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.490344827586206,
+        "pan": 0.17715220850804853,
+        "seed": 815
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.490344827586206,
+        "pan": 0.17715220850804853,
+        "seed": 816
+      },
+      {
+        "type": "tick",
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 5.55,
+        "pan": 0.3555177288119499,
+        "seed": 822
+      },
+      {
+        "type": "paper",
+        "dur": 0.08,
+        "density": 0.4,
+        "pitch": 1.25,
+        "gain": 0.05,
+        "t": 5.55,
+        "pan": 0.3555177288119499,
+        "seed": 823
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.4199999999999998,
+        "q": 1.3,
+        "pitch": 0.8,
+        "gain": 0.16,
+        "t": 6,
+        "pan": 0,
+        "seed": 829
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8061778898213525,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 6.018417015655356,
+        "pan": 0.25681644139392307,
+        "seed": 836
+      },
+      {
+        "type": "rustle",
+        "dur": 0.4679339973004488,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 6.3,
+        "pan": 0.0092,
+        "seed": 843
+      },
+      {
+        "type": "servo",
+        "dur": 0.4679339973004488,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 6.3,
+        "pan": 0.0092,
+        "seed": 844
+      },
+      {
+        "type": "chime",
+        "dur": 1.6,
+        "sparkle": true,
+        "notes": 5,
+        "pitch": 1,
+        "gain": 0.14,
+        "t": 6.55,
+        "pan": 0,
+        "seed": 850
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 6.767933997300449,
+        "pan": 0,
+        "seed": 857
+      },
+      {
+        "type": "rustle",
+        "dur": 0.08485215877324404,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 6.867933997300448,
+        "pan": 0.1564,
+        "seed": 864
+      },
+      {
+        "type": "servo",
+        "dur": 0.08485215877324404,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 6.867933997300448,
+        "pan": 0.1564,
+        "seed": 865
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8028358863991016,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 6.884594905476708,
+        "pan": 0.2550242773506325,
+        "seed": 871
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 6.952786156073692,
+        "pan": 0,
+        "seed": 878
+      },
+      {
+        "type": "rustle",
+        "dur": 0.20484634531393464,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 7.052786156073692,
+        "pan": 0.1242,
+        "seed": 885
+      },
+      {
+        "type": "servo",
+        "dur": 0.20484634531393464,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 7.052786156073692,
+        "pan": 0.1242,
+        "seed": 886
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 7.257632501387627,
+        "pan": 0,
+        "seed": 892
+      },
+      {
+        "type": "rustle",
+        "dur": 0.5712362961475081,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 7.357632501387626,
+        "pan": -0.16559999999999997,
+        "seed": 899
+      },
+      {
+        "type": "servo",
+        "dur": 0.5712362961475081,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 7.357632501387626,
+        "pan": -0.16559999999999997,
+        "seed": 900
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7921576485021333,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 7.747430791875809,
+        "pan": 0.24929802528361328,
+        "seed": 906
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 7.928868797535134,
+        "pan": 0,
+        "seed": 913
+      },
+      {
+        "type": "rustle",
+        "dur": 0.09105820120998764,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 8.028868797535134,
+        "pan": -0.4462,
+        "seed": 920
+      },
+      {
+        "type": "servo",
+        "dur": 0.09105820120998764,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 8.028868797535134,
+        "pan": -0.4462,
+        "seed": 921
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 8.119926998745122,
+        "pan": 0,
+        "seed": 927
+      },
+      {
+        "type": "rustle",
+        "dur": 0.014103579100495978,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 8.219926998745121,
+        "pan": -0.37260000000000004,
+        "seed": 934
+      },
+      {
+        "type": "servo",
+        "dur": 0.014103579100495978,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 8.219926998745121,
+        "pan": -0.37260000000000004,
+        "seed": 935
+      },
+      {
+        "type": "tick",
+        "pitch": 0.9,
+        "gain": 0.07,
+        "t": 8.234030577845617,
+        "pan": 0,
+        "seed": 941
+      },
+      {
+        "type": "rustle",
+        "dur": 0.16596942215438126,
+        "density": 0.95,
+        "pitch": 0.55,
+        "gain": 0.42,
+        "t": 8.334030577845617,
+        "pan": -0.2392,
+        "seed": 948
+      },
+      {
+        "type": "servo",
+        "dur": 0.16596942215438126,
+        "hz": 680,
+        "hz2": 790,
+        "grit": 0.08,
+        "gain": 0.025,
+        "t": 8.334030577845617,
+        "pan": -0.2392,
+        "seed": 949
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.46999999999999964,
+        "q": 1.2,
+        "pitch": 0.75,
+        "gain": 0.14,
+        "t": 8.5,
+        "pan": 0,
+        "seed": 955
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8088828446230938,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 8.599588440377943,
+        "pan": 0.25826698531082365,
+        "seed": 962
+      },
+      {
+        "type": "rustle",
+        "dur": 0.8499999999999996,
+        "density": 0.45,
+        "pitch": 0.42,
+        "gain": 0.28,
+        "t": 9,
+        "pan": 0,
+        "seed": 969
+      },
+      {
+        "type": "penScratch",
+        "dur": 1.3499999999999996,
+        "speed": 0.5,
+        "pitch": 0.8,
+        "gain": 0.06,
+        "t": 9.25,
+        "pan": -0.25207405252411264,
+        "seed": 976
+      },
+      {
+        "type": "penScratch",
+        "dur": 2.25,
+        "speed": 0.5,
+        "pitch": 0.8,
+        "gain": 0.06,
+        "t": 9.35,
+        "pan": -0.37950041627104797,
+        "seed": 983
+      },
+      {
+        "type": "penScratch",
+        "dur": 2.299999999999999,
+        "speed": 0.5,
+        "pitch": 0.8,
+        "gain": 0.06,
+        "t": 9.4,
+        "pan": 0.6,
+        "seed": 990
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.434931506849315,
+        "pan": 0,
+        "seed": 997
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.441836734693878,
+        "pan": 0,
+        "seed": 1004
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8080561136544677,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 9.468471285001035,
+        "pan": 0.25782364719046746,
+        "seed": 1011
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.492369477911646,
+        "pan": 0,
+        "seed": 1018
+      },
+      {
+        "type": "rustle",
+        "dur": 0.6500000000000004,
+        "density": 0.45,
+        "pitch": 0.58,
+        "gain": 0.28,
+        "t": 9.5,
+        "pan": 0,
+        "seed": 1025
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.695039806830309,
+        "pan": 0,
+        "seed": 1032
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.726996228727325,
+        "pan": 0,
+        "seed": 1039
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 9.87668254267072,
+        "pan": 0,
+        "seed": 1046
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.031869957765341,
+        "pan": 0,
+        "seed": 1053
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.075676684760573,
+        "pan": 0,
+        "seed": 1060
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8499999999999996,
+        "speed": 0.9,
+        "pitch": 1.55,
+        "gain": 0.08,
+        "t": 10.1,
+        "pan": 0,
+        "seed": 1067
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.330272072604227,
+        "pan": 0,
+        "seed": 1074
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7950807973818854,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 10.336527398655504,
+        "pan": 0.2508655767351156,
+        "seed": 1081
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.382439386644055,
+        "pan": 0,
+        "seed": 1088
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.428807956889695,
+        "pan": 0,
+        "seed": 1095
+      },
+      {
+        "type": "tick",
+        "pitch": 1.3,
+        "gain": 0.08,
+        "t": 10.45,
+        "pan": 0,
+        "seed": 1102
+      },
+      {
+        "type": "tick",
+        "pitch": 1.42,
+        "gain": 0.08,
+        "t": 10.58,
+        "pan": 0,
+        "seed": 1109
+      },
+      {
+        "type": "tick",
+        "pitch": 1.54,
+        "gain": 0.08,
+        "t": 10.71,
+        "pan": 0,
+        "seed": 1116
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.722245856195483,
+        "pan": 0,
+        "seed": 1123
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 10.792039385450542,
+        "pan": 0,
+        "seed": 1130
+      },
+      {
+        "type": "tick",
+        "pitch": 1.6600000000000001,
+        "gain": 0.08,
+        "t": 10.840000000000002,
+        "pan": 0,
+        "seed": 1137
+      },
+      {
+        "type": "tick",
+        "pitch": 1.3,
+        "gain": 0.08,
+        "t": 10.970000000000002,
+        "pan": 0,
+        "seed": 1144
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 11.074992098486614,
+        "pan": 0,
+        "seed": 1151
+      },
+      {
+        "type": "tick",
+        "pitch": 1.42,
+        "gain": 0.08,
+        "t": 11.100000000000003,
+        "pan": 0,
+        "seed": 1158
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7922647071171163,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 11.19160819603739,
+        "pan": 0.249355435937061,
+        "seed": 1165
+      },
+      {
+        "type": "tick",
+        "pitch": 1.54,
+        "gain": 0.08,
+        "t": 11.230000000000004,
+        "pan": 0,
+        "seed": 1172
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 11.279411949802528,
+        "pan": 0,
+        "seed": 1179
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 11.39896660889374,
+        "pan": 0,
+        "seed": 1186
+      },
+      {
+        "type": "pop",
+        "pitch": 1.9,
+        "gain": 0.035,
+        "t": 11.49968075189161,
+        "pan": 0,
+        "seed": 1193
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7865549547208417,
+        "speed": 1.25,
+        "pitch": 1.2000000000000002,
+        "gain": 0.16,
+        "t": 12.043872903154506,
+        "pan": 0.24629355608602055,
+        "seed": 1200
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.7972258176117162,
+        "speed": 1.25,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 12.890427857875347,
+        "pan": 0.2520158532735659,
+        "seed": 1207
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.8023463245129339,
+        "speed": 1.25,
+        "pitch": 1.1500000000000001,
+        "gain": 0.16,
+        "t": 13.747653675487063,
+        "pan": 0.25476174763462045,
+        "seed": 1214
+      },
+      {
+        "t": 12.15,
+        "type": "marimba",
+        "hz": 293.66,
+        "notes": [
+          0,
+          3,
+          7,
+          10,
+          12,
+          14
+        ],
+        "step": 0.26,
+        "decay": 0.9,
+        "mallet": 0.3,
+        "dur": 2.8,
+        "gain": 0.6,
+        "seed": 31
+      },
+      {
+        "t": 12.2,
+        "type": "chime",
+        "dur": 2.4,
+        "notes": 4,
+        "pitch": 0.9,
+        "gain": 0.1,
+        "seed": 33
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "title": "Gold on the first letter",
+      "planHash": "d96d4575",
+      "leaves": 30,
+      "lanes": [
+        [
+          "legR",
+          6.3,
+          6.768
+        ],
+        [
+          "footR",
+          6.868,
+          6.953
+        ],
+        [
+          "bar",
+          7.053,
+          7.258
+        ],
+        [
+          "legL",
+          7.358,
+          7.929
+        ],
+        [
+          "footL",
+          8.029,
+          8.12
+        ],
+        [
+          "barb",
+          8.22,
+          8.234
+        ],
+        [
+          "cross",
+          8.334,
+          8.5
+        ]
+      ],
+      "burnEnd": 8.5,
+      "rowsPace": 0.3575,
+      "framing": {
+        "ok": true,
+        "worst": {
+          "t": 8.833333,
+          "id": "panel",
+          "ndc": 0.817
+        },
+        "spans": []
+      },
+      "mechanism": "initial-plan.js: letter = smooth union of polygons (signed distance field); outline = marching-squares contour timed by arc length; gesso bed = profile of the SDF x swell; leaf squares = greedy seeded cover, closed-form flutter; burnish = first-passage time of the contact disc along zig-zag lanes; grounds = Dijkstra geodesic flood per field piece; filigree = offset contour, inner rule, spiral curls and dot trefoils; vines = turtle curves by arc length."
+    }
+  }
+}

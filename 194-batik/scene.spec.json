@@ -1,0 +1,1281 @@
+{
+  "format": "3d-style-atlas/spec@1",
+  "conventions": {
+    "units": "metres (1 unit = 1 m)",
+    "axes": "Y-up, right-handed; camera looks down -Z by default; ground is the XZ plane at y = 0",
+    "color": "sRGB hex strings",
+    "angles": "radians (Euler XYZ order for rotation)",
+    "lightIntensity": "three.js physical units (directional/hemisphere/ambient: lux-like; spot/point: candela, decay 2)",
+    "time": "seconds from composition start",
+    "easing": "named functions from kit/time.js `ease` (formulas in references/kit-api.md)",
+    "camera": "fov is vertical field of view in degrees (three.js convention); sensor-agnostic"
+  },
+  "style": {
+    "id": "batik",
+    "name": "Batik",
+    "description": "Wax-resist dyeing on a stretched cotton cloth: a copper wax pen lays glossy raised wax lines and dots, indigo wicks in from one edge and stops dead at the wax, a second wax and a brown bath turn the open blue nearly black, and a hot bar melts the wax away to leave cream, blue and dark with fine crackle.",
+    "palette": {
+      "bg": "#efe6d6",
+      "wall": "#f1e9da",
+      "table": "#d9c09a",
+      "cloth": "#f2e8d2",
+      "wax": "#c9882c",
+      "waxHot": "#ffd98a",
+      "indigo": "#2d4a86",
+      "brown": "#7a4518",
+      "copper": "#c47a45",
+      "bamboo": "#d9bb7f",
+      "frame": "#b98a58",
+      "plate": "#203765",
+      "caption": "#f7eedb",
+      "accent": "#e0a23a"
+    },
+    "world": {
+      "background": "#efe6d6",
+      "fog": null,
+      "environment": "room",
+      "environmentIntensity": 0.5,
+      "toneMapping": "neutral",
+      "exposure": 1,
+      "shadowType": "auto"
+    },
+    "materials": {
+      "table": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.7,
+        "metalness": 0
+      },
+      "wall": {
+        "type": "standard",
+        "baseColor": "#efe5d3",
+        "roughness": 0.95,
+        "metalness": 0
+      },
+      "frame": {
+        "type": "standard",
+        "baseColor": "#ffffff",
+        "roughness": 0.62,
+        "metalness": 0
+      },
+      "copper": {
+        "type": "standard",
+        "baseColor": "#c97c47",
+        "roughness": 0.28,
+        "metalness": 0.95
+      },
+      "brass": {
+        "type": "standard",
+        "baseColor": "#d4a650",
+        "roughness": 0.3,
+        "metalness": 0.9
+      },
+      "bamboo": {
+        "type": "standard",
+        "baseColor": "#d9bb7f",
+        "roughness": 0.55,
+        "metalness": 0
+      },
+      "iron": {
+        "type": "standard",
+        "baseColor": "#b9bdc2",
+        "roughness": 0.3,
+        "metalness": 0.92
+      },
+      "enamel": {
+        "type": "standard",
+        "baseColor": "#f4efe6",
+        "roughness": 0.3,
+        "metalness": 0
+      },
+      "enamelRim": {
+        "type": "standard",
+        "baseColor": "#203765",
+        "roughness": 0.3,
+        "metalness": 0
+      },
+      "waxPool": {
+        "type": "physical",
+        "baseColor": "#e3a43e",
+        "roughness": 0.12,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.08,
+        "emission": {
+          "color": "#c9782a",
+          "strength": 0.35
+        }
+      }
+    },
+    "lights": [
+      {
+        "id": "fill",
+        "type": "hemisphere",
+        "color": "#fff6e8",
+        "groundColor": "#d8c29e",
+        "intensity": 0.95
+      },
+      {
+        "id": "key",
+        "type": "directional",
+        "color": "#fff0d8",
+        "intensity": 2.7,
+        "position": [
+          -1.4,
+          1.75,
+          1.1
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadow": {
+          "softness": 2,
+          "mapSize": 2048,
+          "extent": 1.05,
+          "near": 0.2,
+          "far": 6,
+          "bias": -0.0002,
+          "normalBias": 0.002
+        }
+      },
+      {
+        "id": "sheen",
+        "type": "directional",
+        "color": "#f4f6ff",
+        "intensity": 0.75,
+        "position": [
+          0.6,
+          1.2,
+          -1.6
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "post": {
+      "bloom": {
+        "strength": 0.35,
+        "radius": 0.35,
+        "threshold": 2.6
+      },
+      "vignette": {
+        "darkness": 0.2,
+        "offset": 1.15
+      }
+    },
+    "camera": {
+      "fov": 34,
+      "near": 0.03,
+      "far": 12,
+      "drift": {
+        "amp": 0,
+        "speed": 0.3
+      }
+    },
+    "text": {
+      "font": "sans",
+      "weight": 800,
+      "color": "#f7eedb",
+      "height": 0.03
+    },
+    "cloth": {
+      "W": 1.44,
+      "H": 0.84,
+      "y": 0.085,
+      "drape": 0.095,
+      "railR": 0.022,
+      "segPerM": 620,
+      "waxPx": 1000,
+      "dyePx": 500,
+      "color": "#f3e9d3",
+      "weave": {
+        "pitch": 0.0036,
+        "depth": 0.035,
+        "normal": 0.09,
+        "fadePx": 0.24
+      },
+      "mottle": 0.06
+    },
+    "motif": {
+      "a": 0.48,
+      "b": 0.42,
+      "leafL": 0.34,
+      "leafW": 0.185,
+      "leafAsym": 0.22,
+      "gap": 0.013,
+      "midIn": 0.04,
+      "midOut": 0.045,
+      "midBow": 0.006,
+      "veins": 3,
+      "veinReach": 0.6,
+      "stalk": 0.042,
+      "stalkGap": 0.004,
+      "stalkBend": 0.012,
+      "rOutline": 0.0037,
+      "rMid": 0.0031,
+      "rVein": 0.0025,
+      "rStalk": 0.0031,
+      "dotSpacing": 0.034,
+      "rDot": 0.0052,
+      "rNode": 0.0078,
+      "margin": 0.014,
+      "rosette": {
+        "inset": 0.085,
+        "r": 0.0085,
+        "ring": 0.024,
+        "n": 6,
+        "rp": 0.005
+      },
+      "tilt": 0,
+      "hero": [
+        1.2,
+        0.21
+      ],
+      "seed": 1947
+    },
+    "waxLook": {
+      "tint": [
+        0.8,
+        0.56,
+        0.24
+      ],
+      "scatter": [
+        0.075,
+        0.042,
+        0.008
+      ],
+      "tint2": 0.75,
+      "hot": "#ffcf73",
+      "height1": 0.0021,
+      "height2": 0.0013,
+      "profile": 0.38,
+      "cover": 1,
+      "cover2": 0.9,
+      "rough": 0.12,
+      "grow": 0.07,
+      "grow2": 0.12,
+      "edge2": 0.0035,
+      "normalGain": 1.6,
+      "shadeLen": 0.0014,
+      "shade": 0.2
+    },
+    "dyeLook": {
+      "absIndigo": [
+        2.9,
+        2.05,
+        0.84
+      ],
+      "absBrown": [
+        0.28,
+        1,
+        2.3
+      ],
+      "ramp": 0.45,
+      "fringe": 0.5,
+      "tide": 0.32,
+      "wetRough": 0.4,
+      "dryRough": 0.66,
+      "wetDark": 0.12,
+      "crack": 0.62,
+      "mottle": 0.07
+    },
+    "dyeField": {
+      "rowAmp": 0.55,
+      "rowScale": 0.011,
+      "colAmp": 0.35,
+      "colScale": 0.016,
+      "blotchAmp": 0.4,
+      "blotchScale": 0.05,
+      "entryJitter": 0.035
+    },
+    "crackle": {
+      "cell": 0.015,
+      "warp": 0.004,
+      "warpScale": 0.045,
+      "width": 0.0005,
+      "soft": 0.0005,
+      "keep": 0.62,
+      "seed": 77
+    },
+    "pen": {
+      "cupR": 0.019,
+      "cupH": 0.026,
+      "spout": 0.03,
+      "spoutR": 0.0027,
+      "handleLen": 0.2,
+      "handleR": 0.0058,
+      "yaw": -0.75,
+      "tilt": 0.62
+    },
+    "bar": {
+      "len": 1.62,
+      "w": 0.022,
+      "h": 0.024,
+      "lift": 0.012,
+      "glow": "#ff8a3a",
+      "glowStrength": 2.2,
+      "heat": "#ff9a4a"
+    },
+    "frame": {
+      "board": 0.045,
+      "boardH": 0.07,
+      "overhang": 0.17,
+      "tackEvery": 0.06,
+      "tackR": 0.0055
+    },
+    "trough": {
+      "w": 0.1,
+      "h": 0.055,
+      "wall": 0.006,
+      "level": 0.04,
+      "empty": 0.012,
+      "indigo": "#1d2e5e",
+      "brown": "#5e3412"
+    },
+    "table": {
+      "w": 4.2,
+      "d": 3.2,
+      "wallZ": -1.5
+    },
+    "wood": {
+      "size": 1024,
+      "boards": 6,
+      "seed": 23,
+      "grainFreq": 22,
+      "grainWarp": 1.3,
+      "contrast": 0.2,
+      "dark": "#cdb28a",
+      "mid": "#ddc6a2",
+      "light": "#ecdcc0",
+      "seam": "#bfa27a"
+    },
+    "caption": {
+      "x": 84,
+      "y": 922,
+      "h": 92,
+      "cap": 42,
+      "maxW": 980,
+      "font": "Optima, \"Gill Sans\", \"Avenir Next\", \"Helvetica Neue\", Arial, sans-serif",
+      "weight": 700,
+      "plate": "#203765",
+      "ink": "#f7eedb",
+      "accent": "#e0a23a",
+      "dots": "#f7eedb",
+      "shadow": "rgba(20,24,40,0.35)",
+      "roll": 0.3,
+      "lead": 0.2
+    },
+    "sound": {
+      "bed": {
+        "gain": 0.42,
+        "root": 98,
+        "brightness": 650
+      },
+      "pen": {
+        "gain": 0.3
+      },
+      "hiss": {
+        "gain": 0.22
+      },
+      "swell": {
+        "gain": 0.55
+      },
+      "wick": {
+        "gain": 0.2
+      },
+      "fill": {
+        "gain": 0.26
+      },
+      "sizzle": {
+        "gain": 0.42
+      },
+      "bell": {
+        "gain": 0.4,
+        "base": 0.5
+      },
+      "chord": {
+        "gain": 0.5
+      }
+    },
+    "sfx": {
+      "enter": "pop",
+      "exit": "whooshOut",
+      "move": "whoosh",
+      "land": "thud",
+      "emphasis": "chime",
+      "ui": "tick",
+      "bed": "pad"
+    },
+    "motion": [
+      "Wax pen: the spout tip follows each planned stroke on the cloth (arc-length reveal), hopping between strokes; the first leaf is drawn at drawing speed, the rest in a time-lapse sweep.",
+      "Dye: a precomputed arrival-time field (shortest wicking time from the trough edge, faster along weft bands, blocked by wax) — the shader shows dye where t > arrival; nothing accumulates.",
+      "Second wax fills the leaves; a brown bath wicks in from the other edge; blue + brown reads nearly black.",
+      "A hot bar sweeps the cloth and the wax melts flat behind it, uncovering cream lines and blue leaves with fine crackle veins."
+    ]
+  },
+  "scene": {
+    "id": "194-batik",
+    "style": "batik",
+    "duration": 15,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "beats": [
+      {
+        "id": "wax",
+        "t": 0,
+        "dur": 3,
+        "label": "Hot wax draws the pattern"
+      },
+      {
+        "id": "dye",
+        "t": 3,
+        "dur": 3,
+        "label": "Dye floods the cloth"
+      },
+      {
+        "id": "again",
+        "t": 6,
+        "dur": 3,
+        "label": "Wax again, dye again"
+      },
+      {
+        "id": "lift",
+        "t": 9,
+        "dur": 3,
+        "label": "Lift the wax away"
+      },
+      {
+        "id": "done",
+        "t": 12,
+        "dur": 3,
+        "label": "Wax first, then dye"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "pos": [
+          0.5269,
+          0.5397,
+          0.6036
+        ],
+        "target": [
+          0.48,
+          0.085,
+          0.215
+        ],
+        "fov": 34
+      },
+      {
+        "t": 1.62,
+        "pos": [
+          0.5268,
+          0.508,
+          0.5396
+        ],
+        "target": [
+          0.5,
+          0.085,
+          0.205
+        ],
+        "fov": 34,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 2.98,
+        "pos": [
+          -0.67,
+          0.5503,
+          0.3997
+        ],
+        "target": [
+          -0.5,
+          0.085,
+          -0.15
+        ],
+        "fov": 34,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 5.55,
+        "pos": [
+          0.25,
+          0.5503,
+          0.3997
+        ],
+        "target": [
+          0.42,
+          0.085,
+          -0.15
+        ],
+        "fov": 34,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 6.75,
+        "pos": [
+          0.2431,
+          1.2029,
+          1.0835
+        ],
+        "target": [
+          -0.0205,
+          0.0123,
+          0.0929
+        ],
+        "fov": 34,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 8.7,
+        "pos": [
+          0.2431,
+          1.2029,
+          1.0835
+        ],
+        "target": [
+          -0.0205,
+          0.0123,
+          0.0929
+        ],
+        "fov": 34
+      },
+      {
+        "t": 9.45,
+        "pos": [
+          -0.1102,
+          0.6981,
+          0.9223
+        ],
+        "target": [
+          0,
+          0.085,
+          0.14
+        ],
+        "fov": 34,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 11.4,
+        "pos": [
+          -0.0391,
+          0.8164,
+          0.537
+        ],
+        "target": [
+          0.02,
+          0.085,
+          -0.2
+        ],
+        "fov": 34,
+        "ease": "inOutSine"
+      },
+      {
+        "t": 13,
+        "pos": [
+          0,
+          1.3973,
+          0.2784
+        ],
+        "target": [
+          0,
+          0.0804,
+          0.024
+        ],
+        "fov": 34,
+        "ease": "inOutCubic"
+      },
+      {
+        "t": 15,
+        "pos": [
+          0,
+          1.3973,
+          0.2784
+        ],
+        "target": [
+          0,
+          0.0804,
+          0.024
+        ],
+        "fov": 34
+      }
+    ],
+    "objects": [],
+    "score": [
+      {
+        "t": 0,
+        "type": "pad",
+        "root": 98,
+        "chord": [
+          0,
+          7,
+          12,
+          14
+        ],
+        "dur": 15,
+        "attack": 0.5,
+        "release": 1.6,
+        "brightness": 650,
+        "gain": 0.42,
+        "seed": 7
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.5,
+        "gain": 0.4,
+        "t": 0.04,
+        "pan": 0,
+        "seed": 311
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.5164369491800106,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 0.05,
+        "pan": 0.17944444444444443,
+        "seed": 318
+      },
+      {
+        "type": "rustle",
+        "dur": 0.5164369491800106,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 0.05,
+        "pan": 0.17944444444444443,
+        "seed": 319
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.17723822376026832,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 0.5997088746679697,
+        "pan": 0.1944444444444444,
+        "seed": 325
+      },
+      {
+        "type": "rustle",
+        "dur": 0.17723822376026832,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 0.5997088746679697,
+        "pan": 0.1944444444444444,
+        "seed": 326
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 0.8985199216003315,
+        "pan": 0.21944444444444447,
+        "seed": 332
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 0.8985199216003315,
+        "pan": 0.21944444444444447,
+        "seed": 333
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 0.9923540612014844,
+        "pan": 0.21944444444444447,
+        "seed": 339
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 0.9923540612014844,
+        "pan": 0.21944444444444447,
+        "seed": 340
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 1.0917353114770092,
+        "pan": 0.26288888888888895,
+        "seed": 346
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 1.0917353114770092,
+        "pan": 0.26288888888888895,
+        "seed": 347
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 1.1804442069748649,
+        "pan": 0.26288888888888895,
+        "seed": 353
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 1.1804442069748649,
+        "pan": 0.26288888888888895,
+        "seed": 354
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 1.2762287321236268,
+        "pan": 0.3063333333333333,
+        "seed": 360
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 1.2762287321236268,
+        "pan": 0.3063333333333333,
+        "seed": 361
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 1.350866801731991,
+        "pan": 0.3063333333333333,
+        "seed": 367
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 1.350866801731991,
+        "pan": 0.3063333333333333,
+        "seed": 368
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.12,
+        "speed": 0.45,
+        "pitch": 1.7,
+        "gain": 0.3,
+        "t": 1.5494853907657251,
+        "pan": 0.17000000000000004,
+        "seed": 374
+      },
+      {
+        "type": "rustle",
+        "dur": 0.12,
+        "density": 0.9,
+        "pitch": 1.9,
+        "gain": 0.105,
+        "t": 1.5494853907657251,
+        "pan": 0.17000000000000004,
+        "seed": 375
+      },
+      {
+        "type": "rustle",
+        "dur": 1.04,
+        "density": 0.95,
+        "pitch": 1.8,
+        "gain": 0.22,
+        "t": 1.58,
+        "pan": 0,
+        "seed": 381
+      },
+      {
+        "type": "penScratch",
+        "dur": 1.04,
+        "speed": 1.6,
+        "pitch": 1.5,
+        "gain": 0.17600000000000002,
+        "t": 1.58,
+        "pan": 0,
+        "seed": 382
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.8500000000000001,
+        "q": 0.8,
+        "pitch": 0.42,
+        "gain": 0.55,
+        "t": 2.1,
+        "pan": 0,
+        "seed": 388
+      },
+      {
+        "type": "rumble",
+        "dur": 1.4,
+        "pitch": 0.9,
+        "gain": 0.24750000000000003,
+        "t": 2.1,
+        "pan": 0,
+        "seed": 389
+      },
+      {
+        "type": "bubble",
+        "pitch": 0.8,
+        "gain": 0.14,
+        "t": 2.205,
+        "pan": 0,
+        "seed": 390
+      },
+      {
+        "type": "bubble",
+        "pitch": 1.1,
+        "gain": 0.11,
+        "t": 2.3275,
+        "pan": 0,
+        "seed": 391
+      },
+      {
+        "type": "bubble",
+        "pitch": 0.95,
+        "gain": 0.1,
+        "t": 2.4325,
+        "pan": 0,
+        "seed": 392
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.45999999999999985,
+        "q": 1.2,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 2.62,
+        "pan": 0,
+        "seed": 395
+      },
+      {
+        "type": "rustle",
+        "dur": 2.6,
+        "density": 0.55,
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 2.72,
+        "pan": 0,
+        "seed": 402
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.6674199270850172,
+        "gain": 0.4,
+        "t": 3,
+        "pan": 0,
+        "seed": 409
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.4100000000000003,
+        "q": 1.2,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 5.5,
+        "pan": 0,
+        "seed": 416
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 5.86,
+        "pan": 0.17777777777777787,
+        "seed": 423
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 5.86,
+        "pan": 0.17777777777777787,
+        "seed": 424
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.7491535384383408,
+        "gain": 0.4,
+        "t": 6,
+        "pan": 0,
+        "seed": 430
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.066768209031805,
+        "pan": -0.08888888888888893,
+        "seed": 437
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.066768209031805,
+        "pan": -0.08888888888888893,
+        "seed": 438
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.2735364180636095,
+        "pan": -0.35555555555555557,
+        "seed": 444
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.2735364180636095,
+        "pan": -0.35555555555555557,
+        "seed": 445
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.411057678151853,
+        "pan": -0.044444444444444425,
+        "seed": 451
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.411057678151853,
+        "pan": -0.044444444444444425,
+        "seed": 452
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.617825887183658,
+        "pan": 0.22222222222222215,
+        "seed": 458
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.617825887183658,
+        "pan": 0.22222222222222215,
+        "seed": 459
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.75309894274582,
+        "pan": 0.17777777777777787,
+        "seed": 465
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.75309894274582,
+        "pan": 0.17777777777777787,
+        "seed": 466
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.8499999999999996,
+        "q": 0.8,
+        "pitch": 0.42,
+        "gain": 0.55,
+        "t": 6.95,
+        "pan": 0,
+        "seed": 472
+      },
+      {
+        "type": "rumble",
+        "dur": 1.4,
+        "pitch": 0.9,
+        "gain": 0.24750000000000003,
+        "t": 6.95,
+        "pan": 0,
+        "seed": 473
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 6.959867151777624,
+        "pan": -0.08888888888888893,
+        "seed": 479
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 6.959867151777624,
+        "pan": -0.08888888888888893,
+        "seed": 480
+      },
+      {
+        "type": "bubble",
+        "pitch": 0.8,
+        "gain": 0.14,
+        "t": 7.055,
+        "pan": 0,
+        "seed": 474
+      },
+      {
+        "type": "penScratch",
+        "dur": 0.1,
+        "speed": 0.7,
+        "pitch": 1.3,
+        "gain": 0.26,
+        "t": 7.166635360809429,
+        "pan": -0.35555555555555557,
+        "seed": 486
+      },
+      {
+        "type": "squish",
+        "dur": 0.22,
+        "pitch": 1.9,
+        "gain": 0.14300000000000002,
+        "t": 7.166635360809429,
+        "pan": -0.35555555555555557,
+        "seed": 487
+      },
+      {
+        "type": "bubble",
+        "pitch": 1.1,
+        "gain": 0.11,
+        "t": 7.1775,
+        "pan": 0,
+        "seed": 475
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.5000000000000003,
+        "q": 1.2,
+        "pitch": 1.1,
+        "gain": 0.16,
+        "t": 7.25,
+        "pan": 0,
+        "seed": 493
+      },
+      {
+        "type": "bubble",
+        "pitch": 0.95,
+        "gain": 0.1,
+        "t": 7.2825,
+        "pan": 0,
+        "seed": 476
+      },
+      {
+        "type": "rustle",
+        "dur": 1.12,
+        "density": 0.55,
+        "pitch": 0.55,
+        "gain": 0.2,
+        "t": 7.48,
+        "pan": 0,
+        "seed": 500
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 0.5800000000000007,
+        "q": 1,
+        "pitch": 0.7,
+        "gain": 0.2,
+        "t": 8.6,
+        "pan": 0,
+        "seed": 507
+      },
+      {
+        "type": "rustle",
+        "dur": 2.369999999999999,
+        "density": 1,
+        "pitch": 1.15,
+        "gain": 0.42,
+        "t": 8.98,
+        "pan": 0,
+        "seed": 514
+      },
+      {
+        "type": "buzz",
+        "dur": 2.369999999999999,
+        "hz": 58,
+        "flicker": 0.6,
+        "pitch": 1,
+        "gain": 0.105,
+        "t": 8.98,
+        "pan": 0,
+        "seed": 515
+      },
+      {
+        "type": "chime",
+        "dur": 1.8,
+        "pitch": 0.8408964152537146,
+        "gain": 0.4,
+        "t": 9,
+        "pan": 0,
+        "seed": 521
+      },
+      {
+        "type": "whoosh",
+        "dir": "out",
+        "dur": 0.5799999999999997,
+        "q": 1,
+        "pitch": 0.75,
+        "gain": 0.2,
+        "t": 11.35,
+        "pan": 0,
+        "seed": 528
+      },
+      {
+        "type": "chime",
+        "dur": 2.6,
+        "pitch": 0.5,
+        "gain": 0.5,
+        "t": 12.05,
+        "pan": 0,
+        "seed": 535
+      },
+      {
+        "type": "chime",
+        "dur": 2.6,
+        "pitch": 0.6674199270850172,
+        "gain": 0.5,
+        "t": 12.16,
+        "pan": 0,
+        "seed": 536
+      },
+      {
+        "type": "chime",
+        "dur": 2.6,
+        "pitch": 0.8408964152537146,
+        "gain": 0.5,
+        "t": 12.270000000000001,
+        "pan": 0,
+        "seed": 537
+      },
+      {
+        "type": "chime",
+        "dur": 2.6,
+        "pitch": 1,
+        "gain": 0.5,
+        "t": 12.38,
+        "pan": 0,
+        "seed": 538
+      },
+      {
+        "type": "paper",
+        "dur": 1.2000000000000002,
+        "density": 0.22,
+        "pitch": 0.55,
+        "gain": 0.32,
+        "t": 12.9,
+        "pan": 0,
+        "seed": 542
+      },
+      {
+        "type": "whoosh",
+        "dir": "in",
+        "dur": 1.0499999999999998,
+        "q": 0.9,
+        "pitch": 0.6,
+        "gain": 0.14,
+        "t": 12.9,
+        "pan": 0,
+        "seed": 543
+      }
+    ],
+    "duck": [],
+    "notes": {
+      "title": "Wax first, then dye",
+      "planHash": "4107f12f",
+      "stats": {
+        "strokes": 72,
+        "dots": 241,
+        "leaves": 8,
+        "inkLength": 11.26
+      },
+      "framing": {
+        "ok": true,
+        "worst": {
+          "t": 6.766667,
+          "id": "cloth",
+          "ndc": 0.98
+        }
+      },
+      "mechanism": "wax-plan.js: seeded diamond-lattice motif -> wax strokes and dots with laid times (hero leaf at drawing speed, the rest in a time-lapse sweep); wax bake (height + laid time per texel, two passes); dye = Dijkstra arrival-time field from one edge, faster along weft bands, blocked by the wax laid before that bath; crackle = warped seeded Voronoi edges inside the wax; melt line, troughs and ripple closed-form in t."
+    }
+  }
+}
