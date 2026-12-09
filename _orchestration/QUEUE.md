@@ -193,5 +193,29 @@ The owner asked to study the map and graphics techniques in Vox's explainer vide
 9 news-explainer map styles added (176–184), all DONE above. 184 was sent back once (faint engraving, angular coasts). 180–184 were stopped once by the 5-hour usage limit and resumed from their saved work.
 Index (`references/style-index.json`, `STYLES.md`), `gallery.html` (links line re-inserted) and `contact-sheet.jpg` rebuilt for 184 styles.
 `scripts/build-index.mjs` got one category rule ("news-explainer maps", by id). `SKILL.md` updated (count, description list, one good-for row, a 176–184 paragraph, Limits heading). Skill copied into `skill/`. Privacy grep of the new folders, `skill/`, `_orchestration/` and `gallery.html` found nothing; none of the nine style folders contains the word "Vox".
-Not watched in motion; audio measured, not heard. Runs 8 and 9 (166–184) are NOT committed or pushed (waiting for the owner's yes). `_ALL VIDEOS/` reels stop at 165.
+Not watched in motion; audio measured, not heard. Runs 8 and 9 (166–184) were committed and pushed on 2026-12-08 as b150639.
 `VOX-STYLE-NOTES.md` is kept local on the owner's instruction (listed in `.git/info/exclude`, not in the repo). `_ALL VIDEOS/` now has flat copies of 166–184, `Breakout 166-184` (plain, numbered, and a 960×540 phone copy) and `Master Video 01-184` (plain + numbered), built by `build-reels-166-184.sh`.
+
+## Run 10 (2026-12-08): 185–187, three twists on collage-atlas
+
+Plans: `STYLE-PLANS-185-187.md`; launch prompt: `LAUNCH-185-187.md`. Three Opus 5.5 builders at extra-high effort, all at once. No fix rounds.
+
+| # | id | Twist | Status |
+|---|---|---|---|
+| 185 | collage-globe | engraving wrapped on a turning paper globe; red tape bands and pin flags | DONE — passed checks, stills reviewed by orchestrator (10.8 MB, CRF 25, audio mean −24.1 / max −2.6 dB; bands running round the ball read well; final wide shows four of five bands, flags end edge-on, dark desk) |
+| 186 | paper-tear | the paper chart is torn away in curling strips over a glowing charcoal map | DONE — passed checks, stills reviewed by orchestrator (9.5 MB, CRF 24, audio mean −22.1 / max −1.4 dB; tear, curl and cables lighting behind the rip read clearly; final shot mostly dark) |
+| 187 | cutout-compare | scissors cut Greenland out of a Mercator sheet; it slides south and shrinks | DONE — passed checks, stills reviewed by orchestrator (9.8 MB, CRF 25, audio mean −23.8 / max −2.7 dB; cut, hole and shrink read; 14 copies spill past the coast, "14×" small) |
+
+Run 10 closed 2026-12-08 — the atlas is at 187. Index, gallery (links line re-inserted), contact sheet, `SKILL.md` and `skill/` updated. Not watched in motion; audio measured, not heard. NOT committed or pushed.
+
+## Run 11 (2026-12-08): 188–190, regular styles
+
+Plans: `STYLE-PLANS-188-190.md`; launch prompt: `LAUNCH-188-190.md`. Three Opus 5.5 builders at extra-high effort, all at once. No fix rounds. 188 was stopped once by the 5-hour usage limit and resumed from its saved work.
+
+| # | id | Signature mechanic | Status |
+|---|---|---|---|
+| 188 | ant-farm | tunnels dug grain by grain through banded sand between two panes; traffic converges on one road | DONE — passed checks, stills reviewed by orchestrator (6.7 MB, CRF 22, audio mean −21.8 / max −1.9 dB; cross-section fork and store room read well; ants small in wides and bunched at the fork; labels 2 and 5 are 28 and 29 characters) |
+| 189 | nixie-tubes | ten stacked wire numerals per glass tube, one cathode glowing; counter lands on 000190 | DONE — passed checks, stills reviewed by orchestrator (9.2 MB, CRF 22, audio mean −21.3 / max −1.9 dB; glass, stack and glow read; back-of-stack digits partly hidden, one-frame ghost per switch) |
+| 190 | slide-puzzle | fifteen wooden tiles and one gap; a real 28-move solution completes a sunrise picture | DONE — passed checks, stills reviewed by orchestrator (5.0 MB, CRF 22, audio mean −25.2 / max −1.6 dB; bright, fills the frame; beat-3 top-down crops the bottom row; label 3 shortened to fit 26 characters) |
+
+Run 11 closed 2026-12-08 — the atlas is at 190. Index, gallery (links line re-inserted), contact sheet, `SKILL.md` and `skill/` updated. Not watched in motion; audio measured, not heard. Runs 10 and 11 (185–190) are NOT committed or pushed.

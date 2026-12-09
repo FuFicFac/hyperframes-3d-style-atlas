@@ -22,7 +22,7 @@ const demoPath = (p) => { const r = relative(ROOT, p); return r.startsWith("..")
 
 const CATEGORY_RULES = [
   // run 9 (176–184): news-explainer map graphics, grouped by id
-  ["news-explainer maps", /^(relief-atlas|slate-network|flow-line|contested-hatch|region-lift|chip-chain|choropleth-ring|marked-record|collage-atlas)\b/i],
+  ["news-explainer maps", /^(relief-atlas|slate-network|flow-line|contested-hatch|region-lift|chip-chain|choropleth-ring|marked-record|collage-atlas|collage-globe|paper-tear|cutout-compare)\b/i],
   // run 8 (166–175): map and journey styles, grouped by id so keyword guesses do not scatter them
   ["maps / journeys", /^(flight-arcs|treasure-map|trail-profile|folding-map|map-projection|isochrone|nautical-chart|strip-map|sat-nav|day-night-map)\b/i],
   // two physics-demo styles whose descriptions trip the "pixel" and "reference" keywords below
