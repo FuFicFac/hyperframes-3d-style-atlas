@@ -30,7 +30,7 @@ def playlist(key, group):
     lines = ['#EXTM3U', '#EXT-X-VERSION:6', f"#EXT-X-TARGETDURATION:{max(v['seconds'] for v in group)}",
              f"#EXT-X-MEDIA-SEQUENCE:{group[0]['number']}", '#EXT-X-PLAYLIST-TYPE:VOD', '#EXT-X-INDEPENDENT-SEGMENTS']
     for i, v in enumerate(group):
-        if i and v['number'] in (85, 113):
+        if i and v['number'] in (85, 113, 125):
             lines.append('#EXT-X-DISCONTINUITY')
         lines.extend([f"#EXTINF:{v['seconds']:.6f},", segment(v)])
     (REELS / f'{key}.m3u8').write_text('\n'.join(lines + ['#EXT-X-ENDLIST', '']))
@@ -47,7 +47,7 @@ def card(v, start):
     slug, cat = escape(v['slug']), escape(v['category'])
     path = escape(media(v))
     return f'''  <article id="style-{n:02d}" class="card" data-cat="{cat}">
-    <div class="vid" role="button" tabindex="0" aria-label="Play or pause {name}" aria-pressed="false"><video src="{path}.mp4" poster="{path}.jpg" muted loop playsinline preload="none"></video><span class="badge">{n:02d}</span></div>
+    <div class="vid" role="button" tabindex="0" aria-label="Play or pause {name}" aria-pressed="false"><video data-preview="reels/scene-{n:02d}.m3u8" data-original="https://raw.githubusercontent.com/FuFicFac/hyperframes-3d-style-atlas/d940c6dd108df0103ce42e12e3ecaadcddfb7cc6/{path}.mp4" poster="{path}.jpg" muted loop playsinline preload="none"></video><span class="badge">{n:02d}</span></div>
     <div class="meta"><div class="row"><span class="name">{name}</span><span class="id">{slug.split('-', 1)[1]}</span></div>
       <div class="cat">{cat}</div><p class="desc">{escape(v['description'])}</p><p class="topic">Demo: {escape(v['topic'])}</p>
       <p class="watch"><a href="reels.html?style={n}&amp;only=1" data-film="{n:02d} · {name}" aria-label="Play {name} with sound">▶ Play with sound</a><a href="reels.html?style={n}" data-film="{n:02d} · {name} in the full film">In the full film · {clock(start)}</a></p>
@@ -57,9 +57,10 @@ def card(v, start):
 cards, options = [], []
 elapsed = 0
 for video in videos:
-    for path in [DIST / (media(video) + ext) for ext in ('.mp4', '.jpg')] + [REELS / segment(video)]:
+    for path in (DIST / (media(video) + '.jpg'), REELS / segment(video)):
         if not path.is_file():
             raise FileNotFoundError(path)
+    playlist(f"scene-{video['number']:02d}", [video])
     cards.append(card(video, elapsed))
     n = video['number']
     options.append(f'<option value="{n}" data-start="{elapsed}" data-seconds="{video["seconds"]}">{n:02d} · {escape(video["name"])}</option>')
